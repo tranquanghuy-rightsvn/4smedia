@@ -55,3 +55,13 @@ test('/ket-qua shows recent days with a see-all link; ?all=1 shows everything', 
   assert.ok(all.length > short.length);
   assert.match(page('/ket-qua').body, /ket-qua\?all=1/);
 });
+
+import { view as jobs } from '../../assets/js/pages/jobs.js';
+test('every job slug renders its title; list shows all jobs', () => {
+  const list = jobs({ store, params: ['tuyen-dung'] }).body;
+  for (const j of db.jobs) {
+    assert.ok(list.includes(`/tuyen-dung/${j.slug}`));
+    assert.match(jobs({ store, params: ['tuyen-dung', j.slug] }).body, new RegExp(j.title));
+  }
+  assert.match(jobs({ store, params: ['tuyen-dung', 'x'] }).body, /Không tìm thấy/);
+});

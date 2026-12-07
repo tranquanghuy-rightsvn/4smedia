@@ -1556,3 +1556,28 @@ main#view > .slider { margin-top: -20px; margin-bottom: 20px; }
   .cl-sum { grid-area: sum; grid-column: 2 / 4; } .cl-x { grid-area: x; }
   .qr-box { flex-direction: column; align-items: flex-start; }
 }
+/* ---- jobs ---- */
+.job-list { border: 1px solid var(--line); border-radius: var(--r); background: var(--turf-a); }
+.job-list li + li { border-top: 1px solid var(--line); }
+.job-row { display: grid; grid-template-columns: minmax(0, 1fr) auto 20px; gap: 20px; align-items: center; padding: 18px; transition: background-color .15s; }
+.job-row:hover { background: var(--turf-hover); }
+.job-row > svg { width: 20px; height: 20px; color: var(--muted); }
+.job-main { display: grid; gap: 4px; }
+.job-main b { font: 800 22px/1.1 var(--display); text-transform: uppercase; }
+.job-main small { color: var(--muted); font-size: 14px; }
+.job-meta, .job-tags { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: flex-end; font-size: 13px; }
+.job-meta span, .job-tags span { padding: 4px 8px; border-radius: 2px; background: var(--turf-b); color: var(--muted); font-weight: 600; }
+.job-meta strong, .job-tags strong { color: var(--gold); font-weight: 700; }
+.job-tags { justify-content: flex-start; }
+.job-grid { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 28px; align-items: start; }
+.job-body { display: grid; gap: 10px; padding: 22px; border: 1px solid var(--line); border-radius: var(--r); background: var(--turf-a); line-height: 1.6; }
+.job-body h2 { margin-top: 8px; font: 800 22px/1.1 var(--display); text-transform: uppercase; }
+.job-body h2:first-child { margin-top: 0; }
+.job-body ul { display: grid; gap: 6px; padding-left: 20px; list-style: disc; }
+.apply-ok { padding: 18px; border-radius: var(--r); background: var(--turf-b); font-weight: 600; }
+@media (max-width: 900px) {
+  .job-grid { grid-template-columns: minmax(0, 1fr); }
+  .job-row { grid-template-columns: minmax(0, 1fr) 20px; }
+  .job-meta { grid-column: 1; justify-content: flex-start; }
+  .job-row > svg { grid-row: 1 / 3; grid-column: 2; }
+}
