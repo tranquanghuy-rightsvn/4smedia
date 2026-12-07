@@ -20,4 +20,8 @@ function render() {
 render();
 initBehaviours(document);
 // Keep cart badges in sync when another tab changes the cart.
-addEventListener('storage', e => { if (e.key === '4s.cart') render(); });
+addEventListener('storage', e => {
+  if (e.key !== '4s.cart') return;
+  const n = JSON.parse(e.newValue || '[]').reduce((s, l) => s + l.qty, 0);
+  for (const b of document.querySelectorAll('[data-cart-count]')) { b.textContent = n; b.hidden = !n; }
+});

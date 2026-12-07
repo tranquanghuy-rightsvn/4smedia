@@ -71,9 +71,15 @@ function drawer(store, m) {
 }
 
 const num = v => (v === '' || v == null ? null : Math.max(0, Number(v)));
+// Only http(s) links are accepted; banners may also point inside the site.
+export const cleanUrl = (v, local = false) => { v = String(v || '').trim(); return /^https?:\/\//i.test(v) || (local && /^\/(?!\/)/.test(v)) ? v : null; };
+
 export function readMatchForm(fd, m) {
   const g = k => fd.get(k);
-  const patch = { id: m.id, status: g('status'), live: fd.has('live'), matchDate: g('matchDate') || m.matchDate, matchTime: g('matchTime') || '', pitch: (g('pitch') || '').trim(), youtubeUrl: (g('youtubeUrl') || '').trim() || null, photosUrl: (g('photosUrl') || '').trim() || null };
+  const patch = { id: m.id, status: g('status'), live: fd.has('live'), pitch: (g('pitch') || '').trim(), youtubeUrl: cleanUrl(g('youtubeUrl')), photosUrl: cleanUrl(g('photosUrl')) };
+  // Date/time only when edited, so untouched matches keep moving with the demo calendar.
+  if (g('matchDate') && g('matchDate') !== m.matchDate) patch.matchDate = g('matchDate');
+  if (g('matchTime') != null && g('matchTime') !== (m.matchTime || '')) patch.matchTime = g('matchTime');
   if (fd.has('s0a')) {
     const sets = [];
     for (let i = 0; i < 5; i++) { const a = num(g(`s${i}a`)), b = num(g(`s${i}b`)); if (a != null && b != null) sets.push([a, b]); }
@@ -167,15 +173,15 @@ export function mount(root, { store }) {
     if (form.matches('[data-add-friendly]')) {
       const d = Object.fromEntries(fd), err = form.querySelector('[data-co-err]');
       if (!d.homeLabel?.trim() || !d.awayLabel?.trim()) { err.textContent = 'Nhập tên hai đội.'; err.hidden = false; return; }
-      state.added = store.addFriendly({ sport: d.sport, homeLabel: d.homeLabel.trim(), awayLabel: d.awayLabel.trim(), matchDate: d.matchDate, matchTime: d.matchTime, pitch: d.pitch.trim(), youtubeUrl: d.youtubeUrl.trim() || null, photosUrl: d.photosUrl.trim() || null });
+      state.added = store.addFriendly({ sport: d.sport, homeLabel: d.homeLabel.trim(), awayLabel: d.awayLabel.trim(), matchDate: d.matchDate, matchTime: d.matchTime, pitch: d.pitch.trim(), youtubeUrl: cleanUrl(d.youtubeUrl), photosUrl: cleanUrl(d.photosUrl) });
       render(); toast('Đã thêm trận giao hữu'); return;
     }
     if (form.matches('[data-save-t]')) {
-      store.saveTournament({ id: Number(form.dataset.saveT), watchUrl: (fd.get('watchUrl') || '').trim() || null, photosUrl: (fd.get('photosUrl') || '').trim() || null, ...(form.live ? { live: fd.has('live') } : {}) });
+      store.saveTournament({ id: Number(form.dataset.saveT), watchUrl: cleanUrl(fd.get('watchUrl')), photosUrl: cleanUrl(fd.get('photosUrl')), ...(form.live ? { live: fd.has('live') } : {}) });
       toast('Đã lưu giải đấu'); return;
     }
     if (form.matches('[data-save-b]')) {
-      store.saveBanner({ id: Number(form.dataset.saveB), title: fd.get('title').trim(), sub: fd.get('sub').trim(), href: fd.get('href').trim() });
+      store.saveBanner({ id: Number(form.dataset.saveB), title: fd.get('title').trim(), sub: fd.get('sub').trim(), href: cleanUrl(fd.get('href'), true) || '/shop' });
       toast('Đã lưu banner');
     }
   });

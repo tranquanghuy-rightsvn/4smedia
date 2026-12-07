@@ -53,7 +53,7 @@ function results(store, q) {
   return html`<div class="pt-wrap list-page">${title('Kết quả', 'Tỉ số các trận đã kết thúc, kèm link xem lại và ảnh trận đấu.')}
     <div class="list-tools">${sportChips(store, '/ket-qua', q)}
       <label class="pick"><span>Giải đấu</span><select data-nav-select>${safe(`<option value="${navUrl('/ket-qua', q, 'giai', null)}">Tất cả giải</option>`)}${ts.map(t => html`<option value="${navUrl('/ket-qua', q, 'giai', t.id)}"${t.id === tid ? safe(' selected') : ''}>${t.short || t.name}</option>`)}</select></label></div>
-    <div class="list-board">${list.length ? byDate(list, store, true) : empty('Chưa có kết quả.')}</div>${more ? html`<p class="list-more"><a class="btn" href="${navUrl('/ket-qua', q, 'all', 1)}">Xem tất cả kết quả</a></p>` : ''}</div>`;
+    <div class="list-board">${list.length ? byDate(list, store) : empty('Chưa có kết quả.')}</div>${more ? html`<p class="list-more"><a class="btn" href="${navUrl('/ket-qua', q, 'all', 1)}">Xem tất cả kết quả</a></p>` : ''}</div>`;
 }
 
 function navUrl(base, q, key, val) {

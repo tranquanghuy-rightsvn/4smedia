@@ -60,6 +60,7 @@ export function createStore(seed, { now = Date.now(), storage = globalThis.local
   const hasScore = m => (m.homeScore != null && m.awayScore != null) || (Array.isArray(m.sets) && m.sets.length > 0);
   function matchState(m) {
     if (m.live || m.status === 'Đang diễn ra') return 'live';
+    if (m.status === 'Sắp diễn ra') return m.matchDate && m.matchDate < today ? 'unplayed' : 'upcoming';
     if (hasScore(m) || m.status === 'Đã kết thúc') return 'finished';
     return m.matchDate && m.matchDate < today ? 'unplayed' : 'upcoming';
   }

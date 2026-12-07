@@ -136,7 +136,7 @@ export function mount(root, { store, refresh = () => location.reload(), go = u =
     if (add) { store.cartAdd(Number(add.dataset.add), 1); badge(); toast('Đã thêm vào giỏ hàng'); return; }
     const st = e.target.closest('[data-step]');
     if (st) {
-      const inp = st.parentElement.querySelector('input'), max = Number(inp.max) || 99;
+      const inp = st.parentElement.querySelector('input'), max = inp.max === '' ? 99 : Number(inp.max);
       inp.value = Math.min(max, Math.max(1, (Number(inp.value) || 1) + Number(st.dataset.step)));
       inp.dispatchEvent(new Event('change', { bubbles: true })); return;
     }
@@ -145,7 +145,7 @@ export function mount(root, { store, refresh = () => location.reload(), go = u =
   });
   root.addEventListener('change', e => {
     const line = e.target.closest('[data-line]');
-    if (line && e.target.matches('input[type=number]')) { store.cartSet(Number(line.dataset.line), Math.max(1, Number(e.target.value) || 1)); badge(); refresh(); return; }
+    if (line && e.target.matches('input[type=number]')) { store.cartSet(Number(line.dataset.line), e.target.value === '' ? 1 : Math.max(0, Math.floor(Number(e.target.value)) || 0)); badge(); refresh(); return; }
     if (e.target.name === 'pay') { const qr = root.querySelector('[data-qr]'); if (qr) qr.hidden = e.target.value !== 'bank'; }
   });
   root.addEventListener('submit', e => {

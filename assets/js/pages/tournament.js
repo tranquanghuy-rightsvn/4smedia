@@ -69,7 +69,7 @@ function setsPage(t, store, slug) {
 // ---- pickleball: event page, no matches ----
 function eventPage(t, store) {
   const id = ytId(t.watchUrl);
-  const btns = html`<p class="th-btns">${t.watchUrl ? html`<a class="btn btn-live" href="${t.watchUrl}" target="_blank" rel="noopener">${icon('play')}${t.live ? 'Xem trực tiếp' : 'Xem lại'}</a>` : ''}${t.photosUrl ? html`<a class="btn btn-gold" href="${t.photosUrl}" target="_blank" rel="noopener">${icon('photo')}Xem ảnh</a>` : ''}</p>`;
+  const btns = html`<p class="th-btns">${t.watchUrl ? html`<a class="btn btn-live" href="${t.watchUrl}" target="_blank" rel="noopener">${icon('play')}${t.live ? 'Xem trực tiếp' : t.endDate < store.today ? 'Xem lại' : 'Xem trực tiếp'}</a>` : ''}${t.photosUrl ? html`<a class="btn btn-gold" href="${t.photosUrl}" target="_blank" rel="noopener">${icon('photo')}Xem ảnh</a>` : ''}</p>`;
   return html`${hero(t, store, btns)}<div class="pt-wrap ev-grid">
     ${id ? html`<div class="player"><iframe src="https://www.youtube-nocookie.com/embed/${id}" title="${t.name}" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>` : ''}
     <section class="panel"><header class="panel-head"><h2>Thông tin giải</h2></header><p class="ev-info">${t.info || ''}</p></section></div>`;
