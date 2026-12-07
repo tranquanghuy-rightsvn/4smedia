@@ -227,7 +227,7 @@ function schedulePanel(M) {
       H('div', { className: 'home' }, raw(teamName(M, m.homeTeamId, m.homeLabel)), raw(teamBadge(M, m.homeTeamId))),
       H('strong', { className: 'match-score-main' }, H('span', null, m.homeScore === null ? 'VS' : `${m.homeScore} – ${m.awayScore}`), m.homePenalty !== null && H('small', null, 'Luân lưu ', m.homePenalty, ' – ', m.awayPenalty)),
       H('div', { className: 'away' }, raw(teamBadge(M, m.awayTeamId)), raw(teamName(M, m.awayTeamId, m.awayLabel))),
-      m.youtubeUrl ? H('a', { className: 'op-live', href: m.youtubeUrl, target: '_blank', rel: 'noopener noreferrer' }, icon('Truyền thông'), 'Xem trên YouTube')
+      m.youtubeUrl || (done(m) && m.photosUrl) ? H('span', { className: 'op-links' }, m.youtubeUrl && H('a', { className: 'op-live', href: '/truc-tiep/' + m.id }, icon('Truyền thông'), done(m) ? 'Xem lại' : 'Xem live'), done(m) && m.photosUrl && H('a', { className: 'op-photos', href: m.photosUrl, target: '_blank', rel: 'noopener' }, 'Ảnh trận'))
         : m.broadcastType === 'livestream' ? H('span', { className: 'op-live' }, 'Livestream')
           : done(m) ? null : H('a', { className: 'op-book', href: 'https://zalo.me/0905056188', target: '_blank', rel: 'noopener noreferrer', title: 'Liên hệ Zalo 0905 056 188 để đặt livestream', 'aria-label': `Đặt livestream trận ${M.tname(m.homeTeamId, m.homeLabel)} gặp ${M.tname(m.awayTeamId, m.awayLabel)} qua Zalo 0905 056 188` }, 'Đặt Livestream')),
     H('span', { className: 'op-pitch' }, m.pitch),
@@ -489,7 +489,7 @@ export function matchModal(M, m) {
       m.homePenalty != null && H('p', { className: 'public-result-penalty' }, 'Luân lưu: ', m.homePenalty, ' – ', m.awayPenalty),
       H('div', { className: 'public-result-events' }, H('section', null, H('h3', null, M.tname(m.homeTeamId, m.homeLabel)), H('ul', null, side(m.homeTeamId))),
         H('section', null, H('h3', null, M.tname(m.awayTeamId, m.awayLabel)), H('ul', null, side(m.awayTeamId)))),
-      H('footer', null, m.matchDate.split('-').reverse().join('/'), ' · ', m.matchTime, ' · ', m.pitch, ' · ', m.status, m.youtubeUrl && [' · ', H('a', { href: m.youtubeUrl, target: '_blank', rel: 'noopener noreferrer' }, 'Xem trên YouTube')]))));
+      H('footer', null, m.matchDate.split('-').reverse().join('/'), ' · ', m.matchTime, ' · ', m.pitch, ' · ', m.status, m.youtubeUrl && [' · ', H('a', { href: '/truc-tiep/' + m.id }, 'Xem trên YouTube')]))));
 }
 export function scorerModal(M, key) {
   const s = M.scorers.find(x => scorerKey(x) === key); if (!s) return '';
@@ -527,7 +527,7 @@ export { cardsTab };
 export function notFound(text, id) {
   return h('main', { className: 'public-detail media-detail' }, H('div', { className: 'public-detail-loading' }, text, id ? [' ', H('a', { href: url(id) }, 'Về giải đấu')] : H('button', { 'data-home': '' }, 'Quay lại trang chủ')));
 }
-export function page(M) {
+export function tournamentBody(M) {
   const { V, st } = M, id = V.id, P = st.playerId ? M.players.find(p => p.id === st.playerId && p.approvalStatus === 'approved') : null, match = st.matchId ? M.matches.find(m => m.id === st.matchId) : null;
   if (st.tab === 'Đội bóng' && !M.D.teamListVisible || st.teamId && !M.team(st.teamId) || st.matchId && !match || st.playerId && !P)
     return notFound(st.matchId ? 'Không tìm thấy trận đấu.' : 'Danh sách đội bóng không khả dụng.', id);
@@ -535,15 +535,6 @@ export function page(M) {
   const left = pos('left'), right = pos('right'), roster = M.players.filter(p => p.teamId === st.teamId && p.approvalStatus === 'approved' && p.memberType !== 'staff');
   const date = s => s.split('-').reverse().join('/');
   return h('main', { className: 'public-detail media-detail op-detail' },
-    H('nav', { className: 'op-header', 'aria-label': 'Điều hướng giải đấu' },
-      H('button', { className: 'op-back', 'aria-label': 'Về trang chủ', 'data-go': '/' }, icon('back'), H('span', null, 'Trang chủ')),
-      H('a', { className: 'op-brand', href: '/' }, H('img', { src: BRAND.logo, alt: '', width: '36', height: '36' }), H('span', null, H('b', null, '4S'), ' ', H('strong', null, BRAND.strong))),
-      H('div', { className: 'op-header-links' }, H('button', { 'data-go': '/giai-dau' }, 'Giải đấu'), H('button', { 'data-go': '/truyen-thong' }, 'Truyền thông'), H('button', { 'data-tab-go': 'Thông tin giải đấu' }, 'Thông tin giải')),
-      H('button', { className: 'op-icon-button op-search-btn', 'aria-label': 'Tìm trận đấu', 'aria-expanded': String(!!st.search), 'data-search': '' }, icon('search')),
-      H('button', { className: 'op-icon-button op-account', 'aria-label': 'Đăng nhập', 'data-go': '/dang-nhap' }, icon('account')),
-      H('button', { className: 'op-icon-button op-menu', 'aria-label': 'Mở menu', 'aria-expanded': String(!!st.menu), 'data-menu': '' }, icon('menu')),
-      st.menu && H('div', { className: 'op-menu-list' }, H('button', { 'data-go': '/giai-dau' }, 'Danh sách giải đấu'), H('button', { 'data-go': '/truyen-thong' }, 'Truyền thông'), H('button', { 'data-tab-go': 'Thông tin giải đấu' }, 'Thông tin giải'), H('button', { 'data-go': '/dang-nhap' }, 'Đăng nhập'))),
-    st.search && H('div', { className: 'op-search' }, H('label', { htmlFor: 'op-query' }, 'Tìm trận theo tên đội hoặc sân'), H('input', { id: 'op-query', type: 'search', value: st.query || '', placeholder: 'Ví dụ: CEO Friends' })),
     H('header', { className: 'op-hero', id: 'top' }, H('div', { className: 'op-hero-inner' }, H('div', null,
       (() => { const k = tState(V, M.matches); return H('span', { className: `op-status ${k === 'finished' ? 'done' : k === 'active' ? 'on' : ''}` }, T_STATE[k]); })(), H('h1', null, V.name),
       H('div', { className: 'op-hero-meta' }, H('span', null, icon('Lịch thi đấu'), date(V.startDate), ' – ', date(V.endDate)), V.venue && H('span', null, icon('pin'), V.venue)))),
@@ -558,10 +549,7 @@ export function page(M) {
         raw(strip(M.S.partners.filter(p => p.positions.includes('strip') && partnerOn(p, id, M.page)))?.__html || ''),
         raw(tabBody(M)))),
       right.length > 0 && H('aside', { className: 'sponsor-sidebar right' }, carousel(right, 'NHÀ TÀI TRỢ ĐỒNG HÀNH', true))),
-    H('nav', { className: 'op-mobile-dock', 'aria-label': 'Điều hướng nhanh' },
-      H('button', { 'data-go': '/' }, icon('Trang chủ'), 'Trang chủ'), H('button', { 'data-go': '/giai-dau' }, icon('Vua phá lưới'), 'Giải đấu'),
-      H('button', { 'aria-current': st.tab === 'Lịch thi đấu' ? 'page' : null, 'data-dock': url(id, 'Lịch thi đấu') }, icon('Lịch thi đấu'), 'Lịch'),
-      H('button', { 'aria-current': st.tab === 'Bảng xếp hạng' ? 'page' : null, 'data-dock': url(id, 'Bảng xếp hạng') }, icon('Bảng xếp hạng'), 'BXH'),
-      H('button', { 'data-go': '/truyen-thong' }, icon('Truyền thông'), 'Truyền thông')),
     match && raw(matchModal(M, match)), st.scorer && raw(scorerModal(M, st.scorer)));
 }
+
+export const page = tournamentBody;
