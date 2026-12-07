@@ -1,7 +1,7 @@
 // /lich-thi-dau, /ket-qua, /bang-xep-hang, /giao-huu, /highlight, /truyen-thong
-import { model, setImages, img as teamImg } from '../render.js';
+import { model, setImages, img as teamImg, fold } from '../render.js';
 import { html, str, safe, icon, dmyy } from '../html.js';
-import { crest, matchCard } from '../ui/match.js';
+import { crest, matchCard, side } from '../ui/match.js';
 
 const queryOf = (path, query) => query || Object.fromEntries(new URLSearchParams((path || '').split('?')[1] || ''));
 const sportOk = (store, s) => store.sports.some(x => x.slug === s) ? s : null;
@@ -29,6 +29,13 @@ const empty = text => html`<p class="empty">${text}</p>`;
 
 function schedule(store, q) {
   const sport = sportOk(store, q.mon) || undefined;
+  const needle = fold(q.q || '');
+  if (needle) {
+    const hit = store.matches({ sport }).filter(m => store.matchState(m) !== 'unplayed'
+      && fold(`${side(m, 'home', store).name} ${side(m, 'away', store).name} ${store.tournament(m.tournamentId)?.name || ''} ${m.pitch || ''}`).includes(needle));
+    return html`<div class="pt-wrap list-page">${title(`Kết quả tìm “${q.q}”`, `${hit.length} trận khớp với tên đội, giải đấu hoặc sân.`)}
+    <div class="list-board">${hit.length ? byDate(hit, store) : empty('Không tìm thấy trận phù hợp.')}</div></div>`;
+  }
   const list = [...store.matches({ sport, state: 'live' }), ...store.matches({ sport, state: 'upcoming' })];
   return html`<div class="pt-wrap list-page">${title('Lịch thi đấu', 'Trận đang diễn ra và sắp tới của tất cả các giải, bấm Xem live để xem ngay trên web.')}
     ${sportChips(store, '/lich-thi-dau', q)}<div class="list-board">${list.length ? byDate(list, store) : empty('Chưa có trận nào sắp diễn ra.')}</div></div>`;

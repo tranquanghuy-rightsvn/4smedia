@@ -1,5 +1,5 @@
 // 4S Media — shared renderer for tournament pages.
-// Used by the static generator (Node) and by app.js in the browser to re-render on interaction.
+// Used by the static generator (Node) and by pages/tournament.js in the browser to re-render on interaction.
 
 // ---------- tiny HTML builder ----------
 const ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' };

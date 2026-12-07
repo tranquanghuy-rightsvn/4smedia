@@ -49,7 +49,7 @@ export function buttons(m, store, cls = 'btn btn-sm') {
 
 const cardIcons = c => html`<span class="mc-cards" aria-label="Thẻ phạt">${c.y ? html`<span class="ycard" title="Thẻ vàng">${c.y}</span>` : ''}${c.r ? html`<span class="rcard" title="Thẻ đỏ">${c.r}</span>` : ''}</span>`;
 
-export function matchCard(m, store) {
+export function matchCard(m, store, { ctx = true } = {}) {
   const h = side(m, 'home', store), a = side(m, 'away', store);
   const sc = scoreOf(m, store);
   const btns = buttons(m, store);
@@ -60,7 +60,7 @@ export function matchCard(m, store) {
     hasCards ? html`<span class="mc-cardline">${cardIcons(m.cards.home || {})}<small>Thẻ</small>${cardIcons(m.cards.away || {})}</span>` : '',
   ].filter(Boolean);
   return str(html`<article class="mc mc-${sc.state}" data-mid="${m.id}" data-state="${sc.state}" data-sport="${m.sport}" data-date="${m.matchDate || ''}"${m.friendly ? html` data-friendly` : ''}>
-  <header class="mc-top"><span class="mc-ctx">${contextLabel(m, store)}</span><span class="mc-when">${dmy(m.matchDate)} · ${m.matchTime || ''}${m.pitch ? ' · ' + m.pitch : ''}</span></header>
+  <header class="mc-top">${ctx ? html`<span class="mc-ctx">${contextLabel(m, store)}</span>` : ''}<span class="mc-when">${dmy(m.matchDate)} · ${m.matchTime || ''}${m.pitch ? ' · ' + m.pitch : ''}</span></header>
   <div class="mc-body">
     <span class="mc-team mc-home"><b>${h.name}</b>${crest(h)}</span>
     <span class="mc-score">${sc.state === 'live' ? html`<em>LIVE</em>` : ''}<strong>${sc.text || 'VS'}</strong>${m.round && !m.friendly ? html`<small>${m.round}</small>` : ''}</span>

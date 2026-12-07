@@ -21,6 +21,7 @@ export function initBehaviours(root = document) {
   if (board) applyBoard(board);
 
   root.addEventListener('click', e => {
+    const board = root.querySelector('[data-board]');
     const f = e.target.closest('[data-filter]');
     if (f && board) {
       for (const b of root.querySelectorAll('[data-filter]')) b.setAttribute('aria-pressed', String(b === f));

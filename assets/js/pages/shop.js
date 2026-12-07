@@ -101,7 +101,7 @@ function success(store, q) {
   const o = store.orders().find(x => x.code === q.ma);
   if (!o) return html`<div class="pt-wrap shop">${head('Không tìm thấy đơn hàng')}<p><a class="btn btn-gold" href="/shop">Về Shop</a></p></div>`;
   const sub = o.lines.reduce((s, l) => s + l.price * l.qty, 0), ship = shippingFee(sub);
-  return html`<div class="pt-wrap shop"><div class="done">${icon('shield')}<h1>Đặt hàng thành công</h1><p>Mã đơn <b>${o.code}</b>. 4S Media sẽ gọi xác nhận qua số ${o.form.phone || ''} trong ít phút.</p>
+  return html`<div class="pt-wrap shop"><div class="shop-done">${icon('shield')}<h1>Đặt hàng thành công</h1><p>Mã đơn <b>${o.code}</b>. 4S Media sẽ gọi xác nhận qua số ${o.form.phone || ''} trong ít phút.</p>
     <ul class="sum-lines">${o.lines.map(l => html`<li><span>${l.name} × ${l.qty}</span><b>${money(l.price * l.qty)}</b></li>`)}<li><span>Phí giao hàng</span><b>${ship ? money(ship) : 'Miễn phí'}</b></li><li class="sum-total"><span>Tổng cộng</span><b>${money(sub + ship)}</b></li></ul>
     <p class="done-pay">${o.form.pay === 'bank' ? 'Thanh toán: Chuyển khoản' : 'Thanh toán: COD khi nhận hàng'}</p>
     <a class="btn btn-gold" href="/shop">Tiếp tục mua sắm</a></div></div>`;

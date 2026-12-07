@@ -126,5 +126,5 @@ export function view({ store, params = [] }) {
 }
 
 const safeRaw = s => safe(s);
-const safeCard = (m, store) => safe(matchCard(m, store));
+const safeCard = (m, store) => safe(matchCard(m, store, { ctx: false }));
 const safeEv = (t, store) => safe(eventCard(t, store));
