@@ -48,3 +48,31 @@ test('upcoming shows VS', () => {
   const up = store.matches({ state: 'upcoming' })[0];
   assert.match(matchCard(up, store), />VS</);
 });
+
+import { ytId, view as liveView } from '../../assets/js/pages/live.js';
+
+test('ytId parses the four URL forms', () => {
+  for (const u of ['https://www.youtube.com/watch?v=abcDEF12345&t=3', 'https://youtu.be/abcDEF12345', 'https://www.youtube.com/live/abcDEF12345?si=x', 'https://www.youtube.com/embed/abcDEF12345'])
+    assert.equal(ytId(u), 'abcDEF12345', u);
+  assert.equal(ytId('https://example.com'), null);
+});
+
+test('watch page embeds nocookie player', () => {
+  const out = liveView({ store, params: ['truc-tiep', '190'] }).body;
+  assert.match(out, /<iframe[^>]+src="https:\/\/www\.youtube-nocookie\.com\/embed\/[\w-]{11}"[^>]*allowfullscreen/);
+  assert.match(out, /title="/);
+});
+
+test('watch page without video shows fallback', () => {
+  const s = createStore(db, { now: Date.parse(db.anchor + 'T12:00:00+07:00'), storage: null });
+  s.saveMatch({ id: 190, youtubeUrl: null });
+  const out = liveView({ store: s, params: ['truc-tiep', '190'] }).body;
+  assert.match(out, /Trận đấu chưa có link phát sóng/);
+  assert.doesNotMatch(out, /<iframe/);
+});
+
+test('unknown match id renders not-found', () => {
+  const out = liveView({ store, params: ['truc-tiep', '9001'] }).body;
+  assert.match(out, /Không tìm thấy trận đấu/);
+  assert.match(out, /href="\/"/);
+});

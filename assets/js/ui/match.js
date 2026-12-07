@@ -70,14 +70,16 @@ export function matchCard(m, store) {
 </article>`);
 }
 
+export function miniCard(m, store) {
+  const h = side(m, 'home', store), a = side(m, 'away', store), sc = scoreOf(m, store);
+  const [hs, as] = sc.state !== 'upcoming' && sc.text ? sc.text.split(' - ') : ['', ''];
+  const inner = html`<span class="sl-top">${sc.state === 'live' ? html`<em>LIVE</em>` : html`<span>${dmy(m.matchDate)} · ${m.matchTime || ''}</span>`}<small>${contextLabel(m, store)}</small></span>
+      <span class="sl-row">${crest(h, 22)}<b>${h.short}</b><strong>${hs}</strong></span>
+      <span class="sl-row">${crest(a, 22)}<b>${a.short}</b><strong>${as}</strong></span>`;
+  return m.youtubeUrl ? html`<a class="sl-card${sc.state === 'live' ? ' is-live' : ''}" href="/truc-tiep/${m.id}">${inner}</a>` : html`<div class="sl-card">${inner}</div>`;
+}
+
 export function matchSlider(list, store) {
   if (!list.length) return '';
-  return str(html`<section class="slider" aria-label="Trận sắp và đang diễn ra"><div class="slider-track" tabindex="0">${list.map(m => {
-    const h = side(m, 'home', store), a = side(m, 'away', store), sc = scoreOf(m, store);
-    const href = m.youtubeUrl ? `/truc-tiep/${m.id}` : null;
-    const inner = html`<span class="sl-top">${sc.state === 'live' ? html`<em>LIVE</em>` : html`<span>${dmy(m.matchDate)} · ${m.matchTime || ''}</span>`}<small>${contextLabel(m, store)}</small></span>
-      <span class="sl-row">${crest(h, 22)}<b>${h.short}</b><strong>${sc.state === 'live' && sc.text ? sc.text.split(' - ')[0] : ''}</strong></span>
-      <span class="sl-row">${crest(a, 22)}<b>${a.short}</b><strong>${sc.state === 'live' && sc.text ? sc.text.split(' - ')[1] : ''}</strong></span>`;
-    return href ? html`<a class="sl-card${sc.state === 'live' ? ' is-live' : ''}" href="${href}">${inner}</a>` : html`<div class="sl-card">${inner}</div>`;
-  })}</div></section>`);
+  return str(html`<section class="slider" aria-label="Trận sắp và đang diễn ra"><div class="slider-track" tabindex="0">${list.map(m => miniCard(m, store))}</div></section>`);
 }
