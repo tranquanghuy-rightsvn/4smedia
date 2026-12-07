@@ -31,6 +31,14 @@ export function initBehaviours(root = document) {
       for (const b of root.querySelectorAll('[data-chip]')) { const on = b === c; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', String(on)); }
       board.dataset.chipActive = c.dataset.chip; applyBoard(board); return;
     }
+    const hl = e.target.closest('[data-hl]');
+    if (hl) {
+      const f = document.createElement('iframe');
+      f.src = `https://www.youtube-nocookie.com/embed/${hl.dataset.hl}?autoplay=1&rel=0`;
+      f.title = hl.getAttribute('aria-label') || 'Video';
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+      f.className = 'hl-frame'; hl.replaceWith(f); return;
+    }
     const m = e.target.closest('[data-menu-toggle]');
     if (m) {
       e.preventDefault();
@@ -41,6 +49,8 @@ export function initBehaviours(root = document) {
   });
 
   root.addEventListener('change', e => {
+    const nav = e.target.closest('[data-nav-select]');
+    if (nav) { location.assign(nav.value); return; }
     const sel = e.target.closest('[data-rank-pick]');
     if (!sel) return;
     const panel = sel.closest('.panel');

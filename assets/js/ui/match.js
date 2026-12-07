@@ -59,7 +59,7 @@ export function matchCard(m, store) {
     sc.detail ? html`<span class="mc-sets">${sc.detail}</span>` : '',
     hasCards ? html`<span class="mc-cardline">${cardIcons(m.cards.home || {})}<small>Thẻ</small>${cardIcons(m.cards.away || {})}</span>` : '',
   ].filter(Boolean);
-  return str(html`<article class="mc mc-${sc.state}" data-state="${sc.state}" data-sport="${m.sport}" data-date="${m.matchDate || ''}"${m.friendly ? html` data-friendly` : ''}>
+  return str(html`<article class="mc mc-${sc.state}" data-mid="${m.id}" data-state="${sc.state}" data-sport="${m.sport}" data-date="${m.matchDate || ''}"${m.friendly ? html` data-friendly` : ''}>
   <header class="mc-top"><span class="mc-ctx">${contextLabel(m, store)}</span><span class="mc-when">${dmy(m.matchDate)} · ${m.matchTime || ''}${m.pitch ? ' · ' + m.pitch : ''}</span></header>
   <div class="mc-body">
     <span class="mc-team mc-home"><b>${h.name}</b>${crest(h)}</span>
