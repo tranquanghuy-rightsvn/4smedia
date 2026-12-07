@@ -3,3 +3,5 @@
 .impeccable/
 node_modules/
 .env*
+.superpowers/
+_preview.html

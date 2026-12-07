@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a2e20">
+<title>Bóng chuyền – lịch, tỉ số, trực tiếp | 4S Media</title>
+<meta name="description" content="Bóng chuyền – lịch, tỉ số, trực tiếp – Lịch thi đấu, tỉ số trực tiếp, livestream và hình ảnh bóng đá, pickleball, tennis, bóng chuyền phong trào Đà Nẵng – 4S Media.">
+<link rel="canonical" href="https://4smedia.vn/the-thao/bong-chuyen/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="4S Media">
+<meta property="og:title" content="Bóng chuyền – lịch, tỉ số, trực tiếp | 4S Media">
+<meta property="og:description" content="Bóng chuyền – lịch, tỉ số, trực tiếp – Lịch thi đấu, tỉ số trực tiếp, livestream và hình ảnh bóng đá, pickleball, tennis, bóng chuyền phong trào Đà Nẵng – 4S Media.">
+<meta property="og:url" content="https://4smedia.vn/the-thao/bong-chuyen/">
+<meta property="og:image" content="https://4smedia.vn/assets/img/4smedia-logo.png">
+<link rel="icon" href="/assets/img/4s-mark.webp">
+<link rel="preload" href="/assets/fonts/BarlowCondensed-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/BeVietnamPro-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/BeVietnamPro-400-vietnamese.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/data/db.json" as="fetch" crossorigin>
+<link rel="stylesheet" href="/assets/css/style.css">
+<script type="module" src="/assets/js/router.js"></script>
+</head>
+<body>
+<div id="shell"><a class="skip-link" href="#view">Bỏ qua tới nội dung</a>
+<header class="pt-top" data-floodlit>
+  <div class="pt-wrap pt-top-row">
+    <a class="pt-brand" href="/" aria-label="4S Media – Trang chủ"><img src="/assets/img/4s-mark.webp" alt="" width="34" height="34"><span><b>4S</b> MEDIA</span></a>
+    <nav class="pt-nav" id="menu" aria-label="Điều hướng chính"><a href="/lich-thi-dau">Lịch thi đấu</a><a href="/ket-qua">Kết quả</a><a href="/highlight">Highlight</a><a href="/bang-xep-hang">BXH</a><a href="/giao-huu">Giao hữu</a><a href="/shop">Shop</a><a href="/tuyen-dung">Tuyển dụng</a></nav>
+    <div class="pt-actions">
+      <form class="pt-search" role="search" action="/lich-thi-dau" data-search>
+        <label class="sr-only" for="pt-q">Tìm đội, giải đấu</label><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Zm-2 5 6 6"></svg>
+        <input id="pt-q" name="q" type="search" placeholder="Tìm đội, giải đấu" autocomplete="off">
+      </form>
+      <a class="pt-cart" href="/shop/gio-hang" aria-label="Giỏ hàng"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11h10.2L20 7H6.2M9 20a1 1 0 1 0 0-.01M17 20a1 1 0 1 0 0-.01"/></svg><span data-cart-count hidden>0</span></a>
+      <button class="pt-menu" type="button" aria-controls="menu" aria-expanded="false" data-menu-toggle aria-label="Mở menu"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"></svg></button>
+    </div>
+  </div>
+</header>
+<div class="pt-sports" data-floodlit>
+  <div class="pt-wrap pt-sports-row">
+    <nav class="sport-tabs" aria-label="Môn thể thao"><a class="sport-tab" href="/the-thao/bong-da"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM12 8l3.5 2.5-1.3 4h-4.4l-1.3-4zM12 8V3.5m3.5 7 4.8-1.6m-6.1 5.6 2.7 4m-7.1-4-2.7 4m1.4-7.6L3.7 8.9"/></svg><span>Bóng đá</span><span class="live-dot">Live</span></a><a class="sport-tab" href="/the-thao/pickleball"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h6a4 4 0 0 1 4 4v5a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4Zm3 13v5m8-4a2 2 0 1 0 0 .01"/></svg><span>Pickleball</span><span class="live-dot">Live</span></a><a class="sport-tab" href="/the-thao/tennis"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM5.6 5.6a9 9 0 0 1 0 12.8M18.4 5.6a9 9 0 0 0 0 12.8"/></svg><span>Tennis</span><span class="live-dot">Live</span></a><a class="sport-tab is-active" href="/the-thao/bong-chuyen" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM12 3a9 9 0 0 1 0 9m0 0a9 9 0 0 1-7.8 4.5M12 12a9 9 0 0 0 7.8 4.5"/></svg><span>Bóng chuyền</span><span class="live-dot">Live</span></a></nav>
+    <div class="pt-ctas">
+      <a class="btn btn-live" href="/truc-tiep/5006"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM10 8.5v7l5.5-3.5z"/></svg>Xem trực tiếp</a>
+      <a class="btn btn-ghost" href="https://zalo.me/0905056188" target="_blank" rel="noopener">Đặt livestream</a>
+    </div>
+  </div>
+</div>
+<aside class="ad-row pt-wrap" aria-label="Quảng cáo dụng cụ thể thao"><a class="ad" href="/shop/vot-pickleball-carbon"><img src="/assets/img/shop/banner-pickleball.svg" alt="Vợt Pickleball Carbon – giảm 14%" width="1200" height="240" loading="lazy"><span class="ad-copy"><b>Vợt Pickleball Carbon – giảm 14%</b><small>Chỉ còn 1.590.000đ · Giao nhanh Đà Nẵng</small></span></a><a class="ad" href="/shop/ao-dau-4s-home"><img src="/assets/img/shop/banner-football.svg" alt="Đồng phục đội bóng in tên số" width="1200" height="240" loading="lazy"><span class="ad-copy"><b>Đồng phục đội bóng in tên số</b><small>Từ 179.000đ/áo · Miễn phí in cho đơn 10 áo</small></span></a></aside>
+<main id="view" tabindex="-1"><section class="slider" aria-label="Trận sắp và đang diễn ra"><div class="slider-track" tabindex="0"><a class="sl-card is-live" href="/truc-tiep/6005"><span class="sl-top"><em>LIVE</em><small>Bóng chuyền Hải Châu</small></span>
+      <span class="sl-row"><i class="crest crest-txt" style="background:#7d5f14;color:#fff;width:22px;height:22px" aria-hidden="true">BÌ</i><b>Hiên</b><strong>2</strong></span>
+      <span class="sl-row"><i class="crest crest-txt" style="background:#0b6e6e;color:#fff;width:22px;height:22px" aria-hidden="true">TH</i><b>Thang</b><strong>1</strong></span></a><a class="sl-card" href="/truc-tiep/6006"><span class="sl-top"><span>02/12 · 20:30</span><small>Bóng chuyền Hải Châu</small></span>
+      <span class="sl-row"><i class="crest crest-txt" style="background:#b81f27;color:#fff;width:22px;height:22px" aria-hidden="true">TH</i><b>Bình</b><strong></strong></span>
+      <span class="sl-row"><i class="crest crest-txt" style="background:#5b2a86;color:#fff;width:22px;height:22px" aria-hidden="true">NA</i><b>Dương</b><strong></strong></span></a><div class="sl-card"><span class="sl-top"><span>03/12 · 19:00</span><small>Bóng chuyền Hải Châu</small></span>
+      <span class="sl-row"><i class="crest crest-txt" style="background:#0e3b29;color:#fff;width:22px;height:22px" aria-hidden="true">PH</i><b>Ninh</b><strong></strong></span>
+      <span class="sl-row"><i class="crest crest-txt" style="background:#1f4e9c;color:#fff;width:22px;height:22px" aria-hidden="true">HÒ</i><b>Cường</b><strong></strong></span></div><div class="sl-card"><span class="sl-top"><span>04/12 · 19:00</span><small>Bóng chuyền Hải Châu</small></span>
+      <span class="sl-row"><i class="crest crest-txt" style="background:#7d5f14;color:#fff;width:22px;height:22px" aria-hidden="true">BÌ</i><b>Hiên</b><strong></strong></span>
+      <span class="sl-row"><i class="crest crest-txt" style="background:#b81f27;color:#fff;width:22px;height:22px" aria-hidden="true">TH</i><b>Bình</b><strong></strong></span></div><div class="sl-card"><span class="sl-top"><span>06/12 · 19:30</span><small>Bóng chuyền Hải Châu</small></span>
+      <span class="sl-row"><i class="crest crest-txt" style="background:#b81f27;color:#fff;width:22px;height:22px" aria-hidden="true">TH</i><b>Bình</b><strong></strong></span>
+      <span class="sl-row"><i class="crest crest-txt" style="background:#1f4e9c;color:#fff;width:22px;height:22px" aria-hidden="true">HÒ</i><b>Cường</b><strong></strong></span></div><div class="sl-card"><span class="sl-top"><span>07/12 · 19:00</span><small>Giao hữu</small></span>
+      <span class="sl-row"><i class="crest crest-txt" style="background:#4f6a5b;color:#fff;width:22px;height:22px" aria-hidden="true">NỮ</i><b>Nữ Hòa Khánh</b><strong></strong></span>
+      <span class="sl-row"><i class="crest crest-txt" style="background:#4f6a5b;color:#fff;width:22px;height:22px" aria-hidden="true">NỮ</i><b>Nữ Liên Chiểu</b><strong></strong></span></div></div></section>
+<div class="pt-wrap pt-grid">
+  <aside class="pt-col pt-left">
+    <nav class="panel filters" aria-label="Lọc trận"><ul><li><button type="button" data-filter="live" aria-pressed="true" class="f-live"><span>LIVE</span><b>1</b></button></li><li><button type="button" data-filter="today" aria-pressed=""><span>Hôm nay</span><b>2</b></button></li><li><button type="button" data-filter="tomorrow" aria-pressed=""><span>Ngày mai</span><b>1</b></button></li><li><button type="button" data-filter="results" aria-pressed=""><span>Kết quả</span><b>11</b></button></li><li><button type="button" data-filter="friendly" aria-pressed=""><span>Giao hữu</span><b>2</b></button></li><li><button type="button" data-filter="all" aria-pressed=""><span>Tất cả</span><b>17</b></button></li></ul></nav>
+    <section class="panel" aria-labelledby="tl-h"><header class="panel-head"><h2 id="tl-h">Giải đấu</h2><a href="/giai-dau">Tất cả</a></header>
+  <h3 class="tl-sport"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM12 3a9 9 0 0 1 0 9m0 0a9 9 0 0 1-7.8 4.5M12 12a9 9 0 0 0 7.8 4.5"/></svg>Bóng chuyền</h3><ul class="tl-list"><li><a href="/giai-dau/201"><i class="tl-dot" aria-hidden="true"></i><span>Bóng chuyền Hải Châu</span><em>Đang diễn ra</em></a></li><li><a href="/giai-dau/202"><i class="tl-dot" aria-hidden="true"></i><span>Bóng chuyền nữ Hòa Khánh</span></a></li></ul></section>
+  </aside>
+  <div class="pt-col" data-board data-filter-active="live">
+      <header class="page-title"><h1>Bóng chuyền</h1><p><b class="live-count">1</b> trận đang trực tiếp</p></header>
+      <div class="chips" role="group" aria-label="Lọc theo giải"><button type="button" class="chip is-on" data-chip="*" aria-pressed="true">Tất cả giải</button><button type="button" class="chip" data-chip="201" aria-pressed="false">Bóng chuyền Hải Châu</button><button type="button" class="chip" data-chip="202" aria-pressed="false">Bóng chuyền nữ Hòa Khánh</button><button type="button" class="chip" data-chip="gh" aria-pressed="false">Giao hữu</button></div>
+      <section class="mgroup" data-group="201"><h2 class="mgroup-head"><a href="/giai-dau/201"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM12 3a9 9 0 0 1 0 9m0 0a9 9 0 0 1-7.8 4.5M12 12a9 9 0 0 0 7.8 4.5"/></svg><span>Giải Bóng chuyền Hơi Phường Hải Châu 2026</span></a></h2>
+        <div class="mgroup-list"><div class="mrow" data-keys="all live today"><article class="mc mc-live" data-mid="6005" data-state="live" data-sport="bong-chuyen" data-date="2026-12-02">
+  <header class="mc-top"><span class="mc-when">02/12 · 19:00 · Nhà thi đấu A</span></header>
+  <div class="mc-body">
+    <span class="mc-team mc-home"><b>Bình Hiên</b><i class="crest crest-txt" style="background:#7d5f14;color:#fff;width:32px;height:32px" aria-hidden="true">BÌ</i></span>
+    <span class="mc-score"><em>LIVE</em><strong>2 - 1</strong><small>Vòng bảng</small></span>
+    <span class="mc-team mc-away"><i class="crest crest-txt" style="background:#0b6e6e;color:#fff;width:32px;height:32px" aria-hidden="true">TH</i><b>Thạch Thang</b></span>
+  </div>
+  <footer class="mc-foot"><span class="mc-meta"><span class="mc-sets">25-22 19-25 8-6</span></span><span class="mc-btns"><a class="btn btn-sm btn-live" href="/truc-tiep/6005"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM10 8.5v7l5.5-3.5z"/></svg>Xem live</a></span></footer>
+</article></div><div class="mrow" data-keys="all results"><article class="mc mc-finished" data-mid="6000" data-state="finished" data-sport="bong-chuyen" data-date="2026-11-27">
+  <header class="mc-top"><span class="mc-when">27/11 · 19:00 · Nhà thi đấu A</span></header>
+  <div class="mc-body">
+    <span class="mc-team mc-home"><b>Thanh Bình</b><i class="crest crest-txt" style="background:#b81f27;color:#fff;width:32px;height:32px" aria-hidden="true">TH</i></span>
+    <span class="mc-score"><strong>2 - 1</strong><small>Vòng bảng</small></span>
+    <span class="mc-team mc-away"><i class="crest crest-txt" style="background:#0e3b29;color:#fff;width:32px;height:32px" aria-hidden="true">PH</i><b>Phước Ninh</b></span>
+  </div>
+  <footer class="mc-foot"><span class="mc-meta"><span class="mc-sets">25-21 23-25 25-19</span></span><span class="mc-btns"><a class="btn btn-sm" href="/truc-tiep/6000"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v6h6M4.6 15a8 8 0 1 0 1.8-8.4L4 10"/></svg>Xem lại</a><a class="btn btn-sm" href="https://drive.google.com/drive/folders/4smedia-demo-006" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h4l2-2h6l2 2h4v14H3zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"/></svg>Ảnh trận</a></span></footer>
+</article></div><div class="mrow" data-keys="all results"><article class="mc mc-finished" data-mid="6001" data-state="finished" data-sport="bong-chuyen" data-date="2026-11-27">
+  <header class="mc-top"><span class="mc-when">27/11 · 20:30 · Nhà thi đấu A</span></header>
+  <div class="mc-body">
+    <span class="mc-team mc-home"><b>Hòa Cường</b><i class="crest crest-txt" style="background:#1f4e9c;color:#fff;width:32px;height:32px" aria-hidden="true">HÒ</i></span>
+    <span class="mc-score"><strong>2 - 0</strong><small>Vòng bảng</small></span>
+    <span class="mc-team mc-away"><i class="crest crest-txt" style="background:#7d5f14;color:#fff;width:32px;height:32px" aria-hidden="true">BÌ</i><b>Bình Hiên</b></span>
+  </div>
+  <footer class="mc-foot"><span class="mc-meta"><span class="mc-sets">25-17 25-22</span></span><span class="mc-btns"></span></footer>
+</article></div><div class="mrow" data-keys="all results"><article class="mc mc-finished" data-mid="6002" data-state="finished" data-sport="bong-chuyen" data-date="2026-11-29">
+  <header class="mc-top"><span class="mc-when">29/11 · 19:00 · Nhà thi đấu A</span></header>
+  <div class="mc-body">
+    <span class="mc-team mc-home"><b>Nam Dương</b><i class="crest crest-txt" style="background:#5b2a86;color:#fff;width:32px;height:32px" aria-hidden="true">NA</i></span>
+    <span class="mc-score"><strong>2 - 1</strong><small>Vòng bảng</small></span>
+    <span class="mc-team mc-away"><i class="crest crest-txt" style="background:#0b6e6e;color:#fff;width:32px;height:32px" aria-hidden="true">TH</i><b>Thạch Thang</b></span>
+  </div>
+  <footer class="mc-foot"><span class="mc-meta"><span class="mc-sets">18-25 25-23 15-13</span></span><span class="mc-btns"><a class="btn btn-sm" href="/truc-tiep/6002"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v6h6M4.6 15a8 8 0 1 0 1.8-8.4L4 10"/></svg>Xem lại</a><a class="btn btn-sm" href="https://drive.google.com/drive/folders/4smedia-demo-007" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h4l2-2h6l2 2h4v14H3zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"/></svg>Ảnh trận</a></span></footer>
+</article></div><div class="mrow" data-keys="all results"><article class="mc mc-finished" data-mid="6003" data-state="finished" data-sport="bong-chuyen" data-date="2026-11-30">
+  <header class="mc-top"><span class="mc-when">30/11 · 19:00 · Nhà thi đấu A</span></header>
+  <div class="mc-body">
+    <span class="mc-team mc-home"><b>Thanh Bình</b><i class="crest crest-txt" style="background:#b81f27;color:#fff;width:32px;height:32px" aria-hidden="true">TH</i></span>
+    <span class="mc-score"><strong>2 - 0</strong><small>Vòng bảng</small></span>
+    <span class="mc-team mc-away"><i class="crest crest-txt" style="background:#1f4e9c;color:#fff;width:32px;height:32px" aria-hidden="true">HÒ</i><b>Hòa Cường</b></span>
+  </div>
+  <footer class="mc-foot"><span class="mc-meta"><span class="mc-sets">25-23 25-20</span></span><span class="mc-btns"></span></footer>
+</article></div><div class="mrow" data-keys="all results"><article class="mc mc-finished" data-mid="6004" data-state="finished" data-sport="bong-chuyen" data-date="2026-12-01">
+  <header class="mc-top"><span class="mc-when">01/12 · 19:00 · Nhà thi đấu A</span></header>
+  <div class="mc-body">
+    <span class="mc-team mc-home"><b>Phước Ninh</b><i class="crest crest-txt" style="background:#0e3b29;color:#fff;width:32px;height:32px" aria-hidden="true">PH</i></span>
+    <span class="mc-score"><strong>1 - 2</strong><small>Vòng bảng</small></span>
+    <span class="mc-team mc-away"><i class="crest crest-txt" style="background:#5b2a86;color:#fff;width:32px;height:32px" aria-hidden="true">NA</i><b>Nam Dương</b></span>
+  </div>
+  <footer class="mc-foot"><span class="mc-meta"><span class="mc-sets">22-25 25-18 12-15</span></span><span class="mc-btns"><a class="btn btn-sm" href="/truc-tiep/6004"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v6h6M4.6 15a8 8 0 1 0 1.8-8.4L4 10"/></svg>Xem lại</a><a class="btn btn-sm" href="https://drive.google.com/drive/folders/4smedia-demo-008" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h4l2-2h6l2 2h4v14H3zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"/></svg>Ảnh trận</a></span></footer>
+</article></div><div class="mrow" data-keys="all today"><article class="mc mc-upcoming" data-mid="6006" data-state="upcoming" data-sport="bong-chuyen" data-date="2026-12-02">
+  <header class="mc-top"><span class="mc-when">02/12 · 20:30 · Nhà thi đấu A</span></header>
+  <div class="mc-body">
+    <span class="mc-team mc-home"><b>Thanh Bình</b><i class="crest crest-txt" style="background:#b81f27;color:#fff;width:32px;height:32px" aria-hidden="true">TH</i></span>
+    <span class="mc-score"><strong>VS</strong><small>Vòng bảng</small></span>
+    <span class="mc-team mc-away"><i class="crest crest-txt" style="background:#5b2a86;color:#fff;width:32px;height:32px" aria-hidden="true">NA</i><b>Nam Dương</b></span>
+  </div>
+  <footer class="mc-foot"><span class="mc-meta"></span><span class="mc-btns"><a class="btn btn-sm " href="/truc-tiep/6006"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM10 8.5v7l5.5-3.5z"/></svg>Xem live</a></span></footer>
+</article></div><div class="mrow" data-keys="all tomorrow"><article class="mc mc-upcoming" data-mid="6007" data-state="upcoming" data-sport="bong-chuyen" data-date="2026-12-03">
+  <header class="mc-top"><span class="mc-when">03/12 · 19:00 · Nhà thi đấu A</span></header>
+  <div class="mc-body">
+    <span class="mc-team mc-home"><b>Phước Ninh</b><i class="crest crest-txt" style="background:#0e3b29;color:#fff;width:32px;height:32px" aria-hidden="true">PH</i></span>
+    <span class="mc-score"><strong>VS</strong><small>Vòng bảng</small></span>
+    <span class="mc-team mc-away"><i class="crest crest-txt" style="background:#1f4e9c;color:#fff;width:32px;height:32px" aria-hidden="true">HÒ</i><b>Hòa Cường</b></span>
+  </div>
+  
+</article></div><div class="mrow" data-keys="all"><article class="mc mc-upcoming" data-mid="6008" data-state="upcoming" data-sport="bong-chuyen" data-date="2026-12-04">
+  <header class="mc-top"><span class="mc-when">04/12 · 19:00 · Nhà thi đấu A</span></header>
+  <div class="mc-body">
+    <span class="mc-team mc-home"><b>Bình Hiên</b><i class="crest crest-txt" style="background:#7d5f14;color:#fff;width:32px;height:32px" aria-hidden="true">BÌ</i></span>
+    <span class="mc-score"><strong>VS</strong><small>Vòng bảng</small></span>
+    <span class="mc-team mc-away"><i class="crest crest-txt" style="background:#b81f27;color:#fff;width:32px;height:32px" aria-hidden="true">TH</i><b>Thanh Bình</b></span>
+  </div>
+  
+</article></div><div class="mrow" data-keys="all"><article class="mc mc-upcoming" data-mid="6009" data-state="upcoming" data-sport="bong-chuyen" data-date="2026-12-06">
+  <header class="mc-top"><span class="mc-when">06/12 · 19:30 · Nhà thi đấu A</span></header>
+  <div class="mc-body">
+    <span class="mc-team mc-home"><b>Thanh Bình</b><i class="crest crest-txt" style="background:#b81f27;color:#fff;width:32px;height:32px" aria-hidden="true">TH</i></span>
+    <span class="mc-score"><strong>VS</strong><small>Chung kết</small></span>
+    <span class="mc-team mc-away"><i class="crest crest-txt" style="background:#1f4e9c;color:#fff;width:32px;height:32px" aria-hidden="true">HÒ</i><b>Hòa Cường</b></span>
+  </div>
+  
+</article></div></div></section><section class="mgroup" data-group="202"><h2 class="mgroup-head"><a href="/giai-dau/202"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM12 3a9 9 0 0 1 0 9m0 0a9 9 0 0 1-7.8 4.5M12 12a9 9 0 0 0 7.8 4.5"/></svg><span>Giải Bóng chuyền Nữ Công Nhân KCN Hòa Khánh</span></a></h2>
+        <div class="mgroup-list"><div class="mrow" data-keys="all results"><article class="mc mc-finished" data-mid="6050" data-state="finished" data-sport="bong-chuyen" data-date="2026-11-12">
+  <header class="mc-top"><span class="mc-when">12/11 · 18:00 · Nhà thi đấu A</span></header>
+  <div class="mc-body">
+    <span class="mc-team mc-home"><b>Dệt may Hòa Thọ</b><i class="crest crest-txt" style="background:#b81f27;color:#fff;width:32px;height:32px" aria-hidden="true">DỆ</i></span>
+    <span class="mc-score"><strong>2 - 0</strong><small>Vòng bảng</small></span>
+    <span class="mc-team mc-away"><i class="crest crest-txt" style="background:#0e3b29;color:#fff;width:32px;height:32px" aria-hidden="true">ĐI</i><b>Điện tử Foster</b></span>
+  </div>
+  <footer class="mc-foot"><span class="mc-meta"><span class="mc-sets">25-20 25-18</span></span><span class="mc-btns"></span></footer>
+</article></div><div class="mrow" data-keys="all results"><article class="mc mc-finished" data-mid="6051" data-state="finished" data-sport="bong-chuyen" data-date="2026-11-13">
+  <header class="mc-top"><span class="mc-when">13/11 · 18:00 · Nhà thi đấu A</span></header>
+  <div class="mc-body">
+    <span class="mc-team mc-home"><b>Thép Đà Nẵng</b><i class="crest crest-txt" style="background:#1f4e9c;color:#fff;width:32px;height:32px" aria-hidden="true">TH</i></span>
+    <span class="mc-score"><strong>2 - 1</strong><small>Vòng bảng</small></span>
+    <span class="mc-team mc-away"><i class="crest crest-txt" style="background:#7d5f14;color:#fff;width:32px;height:32px" aria-hidden="true">MA</i><b>Mabuchi</b></span>
+  </div>
+  <footer class="mc-foot"><span class="mc-meta"><span class="mc-sets">21-25 25-23 15-11</span></span><span class="mc-btns"></span></footer>
+</article></div><div class="mrow" data-keys="all results"><article class="mc mc-finished" data-mid="6052" data-state="finished" data-sport="bong-chuyen" data-date="2026-11-15">
+  <header class="mc-top"><span class="mc-when">15/11 · 18:00 · Nhà thi đấu A</span></header>
+  <div class="mc-body">
+    <span class="mc-team mc-home"><b>Dệt may Hòa Thọ</b><i class="crest crest-txt" style="background:#b81f27;color:#fff;width:32px;height:32px" aria-hidden="true">DỆ</i></span>
+    <span class="mc-score"><strong>2 - 1</strong><small>Vòng bảng</small></span>
+    <span class="mc-team mc-away"><i class="crest crest-txt" style="background:#1f4e9c;color:#fff;width:32px;height:32px" aria-hidden="true">TH</i><b>Thép Đà Nẵng</b></span>
+  </div>
+  <footer class="mc-foot"><span class="mc-meta"><span class="mc-sets">25-23 22-25 15-13</span></span><span class="mc-btns"></span></footer>
+</article></div><div class="mrow" data-keys="all results"><article class="mc mc-finished" data-mid="6053" data-state="finished" data-sport="bong-chuyen" data-date="2026-11-16">
+  <header class="mc-top"><span class="mc-when">16/11 · 18:00 · Nhà thi đấu A</span></header>
+  <div class="mc-body">
+    <span class="mc-team mc-home"><b>Điện tử Foster</b><i class="crest crest-txt" style="background:#0e3b29;color:#fff;width:32px;height:32px" aria-hidden="true">ĐI</i></span>
+    <span class="mc-score"><strong>2 - 0</strong><small>Vòng bảng</small></span>
+    <span class="mc-team mc-away"><i class="crest crest-txt" style="background:#7d5f14;color:#fff;width:32px;height:32px" aria-hidden="true">MA</i><b>Mabuchi</b></span>
+  </div>
+  <footer class="mc-foot"><span class="mc-meta"><span class="mc-sets">25-19 25-21</span></span><span class="mc-btns"></span></footer>
+</article></div><div class="mrow" data-keys="all results"><article class="mc mc-finished" data-mid="6054" data-state="finished" data-sport="bong-chuyen" data-date="2026-11-18">
+  <header class="mc-top"><span class="mc-when">18/11 · 19:00 · Nhà thi đấu A</span></header>
+  <div class="mc-body">
+    <span class="mc-team mc-home"><b>Dệt may Hòa Thọ</b><i class="crest crest-txt" style="background:#b81f27;color:#fff;width:32px;height:32px" aria-hidden="true">DỆ</i></span>
+    <span class="mc-score"><strong>2 - 0</strong><small>Chung kết</small></span>
+    <span class="mc-team mc-away"><i class="crest crest-txt" style="background:#0e3b29;color:#fff;width:32px;height:32px" aria-hidden="true">ĐI</i><b>Điện tử Foster</b></span>
+  </div>
+  <footer class="mc-foot"><span class="mc-meta"><span class="mc-sets">25-22 25-23</span></span><span class="mc-btns"><a class="btn btn-sm" href="/truc-tiep/6054"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v6h6M4.6 15a8 8 0 1 0 1.8-8.4L4 10"/></svg>Xem lại</a><a class="btn btn-sm" href="https://drive.google.com/drive/folders/4smedia-demo-009" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h4l2-2h6l2 2h4v14H3zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"/></svg>Ảnh trận</a></span></footer>
+</article></div></div></section><section class="mgroup" data-group="gh"><h2 class="mgroup-head"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg><span>Giao hữu</span></h2>
+        <div class="mgroup-list"><div class="mrow" data-keys="all results friendly"><article class="mc mc-finished" data-mid="7002" data-state="finished" data-sport="bong-chuyen" data-date="2026-11-30" data-friendly>
+  <header class="mc-top"><span class="mc-when">30/11 · 19:00 · Nhà thi đấu Hải Châu</span></header>
+  <div class="mc-body">
+    <span class="mc-team mc-home"><b>Hải Châu All Stars</b><i class="crest crest-txt" style="background:#4f6a5b;color:#fff;width:32px;height:32px" aria-hidden="true">HẢ</i></span>
+    <span class="mc-score"><strong>2 - 0</strong></span>
+    <span class="mc-team mc-away"><i class="crest crest-txt" style="background:#4f6a5b;color:#fff;width:32px;height:32px" aria-hidden="true">SƠ</i><b>Sơn Trà Veterans</b></span>
+  </div>
+  <footer class="mc-foot"><span class="mc-meta"><span class="mc-sets">25-20 25-23</span></span><span class="mc-btns"><a class="btn btn-sm" href="/truc-tiep/7002"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v6h6M4.6 15a8 8 0 1 0 1.8-8.4L4 10"/></svg>Xem lại</a><a class="btn btn-sm" href="https://drive.google.com/drive/folders/4smedia-demo-014" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h4l2-2h6l2 2h4v14H3zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"/></svg>Ảnh trận</a></span></footer>
+</article></div><div class="mrow" data-keys="all friendly"><article class="mc mc-upcoming" data-mid="7007" data-state="upcoming" data-sport="bong-chuyen" data-date="2026-12-07" data-friendly>
+  <header class="mc-top"><span class="mc-when">07/12 · 19:00 · Nhà văn hoá KCN Hòa Khánh</span></header>
+  <div class="mc-body">
+    <span class="mc-team mc-home"><b>Nữ Hòa Khánh</b><i class="crest crest-txt" style="background:#4f6a5b;color:#fff;width:32px;height:32px" aria-hidden="true">NỮ</i></span>
+    <span class="mc-score"><strong>VS</strong></span>
+    <span class="mc-team mc-away"><i class="crest crest-txt" style="background:#4f6a5b;color:#fff;width:32px;height:32px" aria-hidden="true">NỮ</i><b>Nữ Liên Chiểu</b></span>
+  </div>
+  
+</article></div></div></section>
+      <p class="empty" data-empty hidden>Không có trận nào trong mục này.</p>
+      
+    </div>
+  <aside class="pt-col pt-right"><section class="panel" aria-labelledby="rank-h">
+  <header class="panel-head"><h2 id="rank-h">Bảng xếp hạng</h2><a href="/bang-xep-hang">Tất cả</a></header>
+  <div class="mini-pick"><label class="sr-only" for="rank-pick">Chọn giải</label><select id="rank-pick" data-rank-pick><option value="201" selected>Bóng chuyền Hải Châu</option><option value="202">Bóng chuyền nữ Hòa Khánh (đã kết thúc)</option></select></div>
+  <table class="mini-rank" data-rank-table="201">
+      <thead><tr><th>#</th><th>VĐV / Đội</th><th>Tr</th><th>HS set</th><th>Th</th></tr></thead>
+      <tbody><tr class="lead"><td>1</td><td><span class="mr-team"><i class="crest crest-txt" style="background:#b81f27;color:#fff;width:20px;height:20px" aria-hidden="true">TH</i>Thanh Bình</span></td><td>2</td><td>+3</td><td><b>2</b></td></tr><tr><td>2</td><td><span class="mr-team"><i class="crest crest-txt" style="background:#5b2a86;color:#fff;width:20px;height:20px" aria-hidden="true">NA</i>Nam Dương</span></td><td>2</td><td>+2</td><td><b>2</b></td></tr><tr><td>3</td><td><span class="mr-team"><i class="crest crest-txt" style="background:#1f4e9c;color:#fff;width:20px;height:20px" aria-hidden="true">HÒ</i>Hòa Cường</span></td><td>2</td><td>0</td><td><b>1</b></td></tr><tr><td>4</td><td><span class="mr-team"><i class="crest crest-txt" style="background:#0b6e6e;color:#fff;width:20px;height:20px" aria-hidden="true">TH</i>Thạch Thang</span></td><td>1</td><td>-1</td><td><b>0</b></td></tr><tr><td>5</td><td><span class="mr-team"><i class="crest crest-txt" style="background:#0e3b29;color:#fff;width:20px;height:20px" aria-hidden="true">PH</i>Phước Ninh</span></td><td>2</td><td>-2</td><td><b>0</b></td></tr><tr><td>6</td><td><span class="mr-team"><i class="crest crest-txt" style="background:#7d5f14;color:#fff;width:20px;height:20px" aria-hidden="true">BÌ</i>Bình Hiên</span></td><td>1</td><td>-2</td><td><b>0</b></td></tr></tbody></table><table class="mini-rank" data-rank-table="202" hidden>
+      <thead><tr><th>#</th><th>VĐV / Đội</th><th>Tr</th><th>HS set</th><th>Th</th></tr></thead>
+      <tbody><tr class="lead"><td>1</td><td><span class="mr-team"><i class="crest crest-txt" style="background:#b81f27;color:#fff;width:20px;height:20px" aria-hidden="true">DỆ</i>Dệt may Hòa Thọ</span></td><td>3</td><td>+5</td><td><b>3</b></td></tr><tr><td>2</td><td><span class="mr-team"><i class="crest crest-txt" style="background:#1f4e9c;color:#fff;width:20px;height:20px" aria-hidden="true">TH</i>Thép Đà Nẵng</span></td><td>2</td><td>0</td><td><b>1</b></td></tr><tr><td>3</td><td><span class="mr-team"><i class="crest crest-txt" style="background:#0e3b29;color:#fff;width:20px;height:20px" aria-hidden="true">ĐI</i>Điện tử Foster</span></td><td>3</td><td>-2</td><td><b>1</b></td></tr><tr><td>4</td><td><span class="mr-team"><i class="crest crest-txt" style="background:#7d5f14;color:#fff;width:20px;height:20px" aria-hidden="true">MA</i>Mabuchi</span></td><td>2</td><td>-3</td><td><b>0</b></td></tr></tbody></table>
+  <p class="mini-more"><a href="/giai-dau/201/bang-xep-hang" data-rank-link="201">Xem BXH đầy đủ</a><a href="/giai-dau/202/bang-xep-hang" data-rank-link="202" hidden>Xem BXH đầy đủ</a></p>
+</section><section class="panel" aria-labelledby="hl-h"><header class="panel-head"><h2 id="hl-h">Highlight</h2><a href="/highlight">Xem thêm</a></header>
+  <ul class="mini-hl"><li><a href="/highlight#v14"><img src="https://i.ytimg.com/vi/yDqotGIG8aQ/mqdefault.jpg" alt="" width="120" height="68" loading="lazy"><span><b>Set 5 quyết định: bóng chuyền nữ Việt Nam lần đầu thắng Thái Lan</b><small>01/12/2026</small></span></a></li><li><a href="/highlight#v15"><img src="https://i.ytimg.com/vi/WQF_A6bsnlI/mqdefault.jpg" alt="" width="120" height="68" loading="lazy"><span><b>Thái Lan – Việt Nam: chung kết bóng chuyền nữ SEA Games 33</b><small>22/11/2026</small></span></a></li><li><a href="/highlight#v16"><img src="https://i.ytimg.com/vi/9kdKdTsQ9Qs/mqdefault.jpg" alt="" width="120" height="68" loading="lazy"><span><b>Nhật Bản – Việt Nam: màn trình diễn của Thanh Thúy</b><small>14/11/2026</small></span></a></li></ul></section></aside>
+</div></main>
+<footer class="pt-foot" data-floodlit>
+  <div class="pt-wrap pt-foot-grid">
+    <div class="pt-foot-brand"><img src="/assets/img/4smedia-logo.webp" alt="4S Media" width="120" height="120" loading="lazy"><p>Trọn vẹn từng khoảnh khắc</p></div>
+    <nav aria-label="Môn thể thao"><a href="/the-thao/bong-da">Bóng đá</a><a href="/the-thao/pickleball">Pickleball</a><a href="/the-thao/tennis">Tennis</a><a href="/the-thao/bong-chuyen">Bóng chuyền</a></nav>
+    <nav aria-label="Liên kết"><a href="/lich-thi-dau">Lịch thi đấu</a><a href="/ket-qua">Kết quả</a><a href="/highlight">Highlight</a><a href="/bang-xep-hang">BXH</a><a href="/giao-huu">Giao hữu</a><a href="/shop">Shop</a><a href="/tuyen-dung">Tuyển dụng</a><a href="/truyen-thong">Truyền thông</a></nav>
+    <div class="pt-foot-contact"><p>Livestream, hình ảnh và dữ liệu cho thể thao phong trào Đà Nẵng.</p><a href="https://zalo.me/0905056188" target="_blank" rel="noopener">Zalo 0905 056 188</a></div>
+  </div>
+  <div class="pt-wrap pt-foot-meta"><span>© 2026 4S Media</span><span>Đà Nẵng · Việt Nam</span></div>
+</footer>
+<nav class="pt-dock" data-floodlit aria-label="Điều hướng nhanh"><a href="/"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-7 9 7M5 9v12h5v-6h4v6h5V9"></svg><span>Trang chủ</span></a><a href="/lich-thi-dau"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v15H4zM8 3v6m8-6v6M4 11h16m-12 4h1m3 0h1m3 0h1m-9 3h1m3 0h1"></svg><span>Lịch</span></a><a href="/truc-tiep/5006"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM10 8.5v7l5.5-3.5z"/></svg><span>Live</span></a><a href="/shop"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11h10.2L20 7H6.2M9 20a1 1 0 1 0 0-.01M17 20a1 1 0 1 0 0-.01"/></svg><span>Shop</span></a><a href="#menu" data-menu-toggle><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"></svg><span>Menu</span></a></nav></div>
+</body>
+</html>
