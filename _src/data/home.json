@@ -1,0 +1,1573 @@
+{
+"counts": {
+"football": {
+"now": "2",
+"hot": "41",
+"commentator": "52",
+"today": "65",
+"tomorrow": "111",
+"all": "320"
+},
+"basketball": {
+"now": "8",
+"hot": "0",
+"commentator": "10",
+"today": "25",
+"tomorrow": "22",
+"all": "81"
+},
+"tennis": {
+"now": "3",
+"hot": "0",
+"commentator": "3",
+"today": "12",
+"tomorrow": "0",
+"all": "12"
+},
+"badminton": {
+"now": "0",
+"hot": "0",
+"commentator": "0",
+"today": "0",
+"tomorrow": "0",
+"all": "0"
+},
+"volleyball": {
+"now": "1",
+"hot": "0",
+"commentator": "5",
+"today": "5",
+"tomorrow": "1",
+"all": "8"
+},
+"esports": {
+"now": "0",
+"hot": "0",
+"commentator": "1",
+"today": "2",
+"tomorrow": "0",
+"all": "2"
+}
+},
+"leagues": {
+"football": {
+"chips": [
+[
+"vl7oqdehlyr510j",
+"SPA D1",
+"https://imgts.sportpulseapiz.com/football/competition/vl7oqdehlyr510j/image/small",
+"1"
+],
+[
+"z8yomo4h7wq0j6l",
+"UEFA CL",
+"https://imgts.sportpulseapiz.com/football/competition/z8yomo4h7wq0j6l/image/small",
+"18"
+],
+[
+"56ypq3nh0xmd7oj",
+"UEFA EL",
+"https://imgts.sportpulseapiz.com/football/competition/56ypq3nh0xmd7oj/image/small",
+"18"
+],
+[
+"p4jwq2gh754m0ve",
+"UEFA ECL",
+"https://imgts.sportpulseapiz.com/football/competition/p4jwq2gh754m0ve/image/small",
+"18"
+],
+[
+"l965mkyh32r1ge4",
+"ENG LCH",
+"https://imgts.sportpulseapiz.com/football/competition/l965mkyh32r1ge4/image/small",
+"12"
+]
+],
+"dd": [
+[
+"all",
+"Tất cả giải đấu",
+"https://static.xoilac86xg.cc/images/league.svg",
+"320"
+],
+[
+"vl7oqdehlyr510j",
+"La Liga",
+"https://imgts.sportpulseapiz.com/football/competition/vl7oqdehlyr510j/image/small",
+"1"
+],
+[
+"z8yomo4h7wq0j6l",
+"UEFA Champions League",
+"https://imgts.sportpulseapiz.com/football/competition/z8yomo4h7wq0j6l/image/small",
+"18"
+],
+[
+"56ypq3nh0xmd7oj",
+"UEFA Europa League",
+"https://imgts.sportpulseapiz.com/football/competition/56ypq3nh0xmd7oj/image/small",
+"18"
+],
+[
+"p4jwq2gh754m0ve",
+"UEFA Europa Conference",
+"https://imgts.sportpulseapiz.com/football/competition/p4jwq2gh754m0ve/image/small",
+"18"
+],
+[
+"l965mkyh32r1ge4",
+"Hạng Nhất Anh",
+"https://imgts.sportpulseapiz.com/football/competition/l965mkyh32r1ge4/image/small",
+"12"
+],
+[
+"z8yomo4hg66q0j6",
+"AFC Champions League Elite",
+"https://imgts.sportpulseapiz.com/football/competition/z8yomo4hg66q0j6/image/small",
+"2"
+],
+[
+"56ypq3nh7pdmd7o",
+"AFC Champions League 2",
+"https://imgts.sportpulseapiz.com/football/competition/56ypq3nh7pdmd7o/image/small",
+"8"
+],
+[
+"j1l4rjnh66nm7vx",
+"VĐQG Ả-rập Xê-út",
+"https://imgts.sportpulseapiz.com/football/competition/j1l4rjnh66nm7vx/image/small",
+"3"
+],
+[
+"kdj2ryohnkq1zpg",
+"La Liga 2",
+"https://imgts.sportpulseapiz.com/football/competition/kdj2ryohnkq1zpg/image/small",
+"3"
+],
+[
+"56ypq3nhz53md7o",
+"VĐQG Indonesia",
+"https://imgts.sportpulseapiz.com/football/competition/56ypq3nhz53md7o/image/small",
+"8"
+],
+[
+"56ypq3nh01nmd7o",
+"Ngoại hạng Ai Cập",
+"https://imgts.sportpulseapiz.com/football/competition/56ypq3nh01nmd7o/image/small",
+"10"
+],
+[
+"e4wyrn4hoeq86pv",
+"VĐQG Hy Lạp",
+"https://imgts.sportpulseapiz.com/football/competition/e4wyrn4hoeq86pv/image/small",
+"1"
+],
+[
+"z8yomo4h70vq0j6",
+"CAF Africa Cup of Nations",
+"https://imgts.sportpulseapiz.com/football/competition/z8yomo4h70vq0j6/image/small",
+"1"
+],
+[
+"j1l4rjnhx9m7vx5",
+"Hạng 2 Ý",
+"https://imgts.sportpulseapiz.com/football/competition/j1l4rjnhx9m7vx5/image/small",
+"10"
+],
+[
+"gx7lm7pho13m2wd",
+"Hạng Nhất Croatia",
+"https://imgts.sportpulseapiz.com/football/competition/gx7lm7pho13m2wd/image/small",
+"1"
+],
+[
+"56ypq3nhw9kmd7o",
+"Aruba Division Di Honor",
+"https://imgts.sportpulseapiz.com/football/competition/56ypq3nhw9kmd7o/image/small",
+"1"
+],
+[
+"l965mkyh2pwr1ge",
+"Asean Club Championship",
+"https://imgts.sportpulseapiz.com/football/competition/l965mkyh2pwr1ge/image/small",
+"6"
+],
+[
+"9vjxm8ghgzwr6od",
+"Azerbaijan First Division",
+"https://imgts.sportpulseapiz.com/football/competition/9vjxm8ghgzwr6od/image/small",
+"5"
+],
+[
+"56ypq3nhzn2md7o",
+"Bangladesh Federation Cup",
+"https://imgts.sportpulseapiz.com/football/competition/56ypq3nhzn2md7o/image/small",
+"3"
+],
+[
+"9dn1m1ghn43moep",
+"Brazilian Paulista Women League",
+"https://imgts.sportpulseapiz.com/football/competition/9dn1m1ghn43moep/image/small",
+"2"
+],
+[
+"56ypq3nh0d9md7o",
+"CAF U17 Championship",
+"https://imgts.sportpulseapiz.com/football/competition/56ypq3nh0d9md7o/image/small",
+"4"
+],
+[
+"8y39mp1hgpmojxg",
+"Chilean Cup",
+"https://imgts.sportpulseapiz.com/football/competition/8y39mp1hgpmojxg/image/small",
+"2"
+],
+[
+"gx7lm7phjpem2wd",
+"Chinese Workers’ Football League",
+"https://imgts.sportpulseapiz.com/football/competition/gx7lm7phjpem2wd/image/small",
+"10"
+],
+[
+"gpxwrxlhzjgryk0",
+"Copa Ecuador",
+"https://imgts.sportpulseapiz.com/football/competition/gpxwrxlhzjgryk0/image/small",
+"1"
+],
+[
+"gpxwrxlh33ryk0j",
+"Cúp Ba Lan",
+"https://imgts.sportpulseapiz.com/football/competition/gpxwrxlh33ryk0j/image/small",
+"2"
+],
+[
+"gpxwrxlhgpgryk0",
+"Cúp Hoàng Đế Nhật Bản",
+"https://imgts.sportpulseapiz.com/football/competition/gpxwrxlhgpgryk0/image/small",
+"8"
+],
+[
+"gy0or5jh33qwzv3",
+"Cúp League Trophy",
+"https://imgts.sportpulseapiz.com/football/competition/gy0or5jh33qwzv3/image/small",
+"7"
+],
+[
+"9dn1m1gh91moepl",
+"Cúp Síp",
+"https://imgts.sportpulseapiz.com/football/competition/9dn1m1gh91moepl/image/small",
+"1"
+],
+[
+"j1l4rjnhkdym7vx",
+"DR Congo Vodacom Ligue 1",
+"https://imgts.sportpulseapiz.com/football/competition/j1l4rjnhkdym7vx/image/small",
+"1"
+],
+[
+"kn54qllhey9qvy9",
+"Egyptian Division 2",
+"https://imgts.sportpulseapiz.com/football/competition/kn54qllhey9qvy9/image/small",
+"2"
+],
+[
+"8y39mp1hjzmojxg",
+"English Football League One",
+"https://imgts.sportpulseapiz.com/football/competition/8y39mp1hjzmojxg/image/small",
+"1"
+],
+[
+"z318q66hv8qo9jd",
+"English National League",
+"https://imgts.sportpulseapiz.com/football/competition/z318q66hv8qo9jd/image/small",
+"1"
+],
+[
+"gpxwrxlhjpryk0j",
+"English U21 Premier League",
+"https://imgts.sportpulseapiz.com/football/competition/gpxwrxlhjpryk0j/image/small",
+"1"
+],
+[
+"kjw2r09h26krz84",
+"FIFA Intercontinental Cup",
+"https://imgts.sportpulseapiz.com/football/competition/kjw2r09h26krz84/image/small",
+"1"
+],
+[
+"e4wyrn4h6zeq86p",
+"FRA LC W",
+"https://imgts.sportpulseapiz.com/football/competition/e4wyrn4h6zeq86p/image/small",
+"5"
+],
+[
+"4zp5rzghl0q82w1",
+"GCC Champions League",
+"https://imgts.sportpulseapiz.com/football/competition/4zp5rzghl0q82w1/image/small",
+"6"
+],
+[
+"kn54qllhz3qvy9d",
+"Giải Trẻ Ukrainian",
+"https://imgts.sportpulseapiz.com/football/competition/kn54qllhz3qvy9d/image/small",
+"1"
+],
+[
+"jednm9whk0ryox8",
+"Giao Hữu Quốc Tế",
+"https://imgts.sportpulseapiz.com/football/competition/jednm9whk0ryox8/image/small",
+"12"
+],
+[
+"v2y8m4zhp4ql074",
+"Hạng 2 Ba Lan",
+"https://imgts.sportpulseapiz.com/football/competition/v2y8m4zhp4ql074/image/small",
+"1"
+],
+[
+"gx7lm7phpnm2wdk",
+"Hạng 2 Bồ Đào Nha",
+"https://imgts.sportpulseapiz.com/football/competition/gx7lm7phpnm2wdk/image/small",
+"1"
+],
+[
+"gpxwrxlh84ryk0j",
+"Hạng 2 Colombia",
+"https://imgts.sportpulseapiz.com/football/competition/gpxwrxlh84ryk0j/image/small",
+"1"
+],
+[
+"kdj2ryohdkq1zpg",
+"Hạng 2 Hà Lan",
+"https://imgts.sportpulseapiz.com/football/competition/kdj2ryohdkq1zpg/image/small",
+"1"
+],
+[
+"z8yomo4h2kgq0j6",
+"Hạng 2 Indonesia",
+"https://imgts.sportpulseapiz.com/football/competition/z8yomo4h2kgq0j6/image/small",
+"1"
+],
+[
+"v2y8m4zhw4ql074",
+"Hạng 2 Romania",
+"https://imgts.sportpulseapiz.com/football/competition/v2y8m4zhw4ql074/image/small",
+"1"
+],
+[
+"kdj2ryohpeq1zpg",
+"Hạng Nhất Armenia",
+"https://imgts.sportpulseapiz.com/football/competition/kdj2ryohpeq1zpg/image/small",
+"1"
+],
+[
+"kdj2ryohx2q1zpg",
+"Hạng Nhất Ba Lan",
+"https://imgts.sportpulseapiz.com/football/competition/kdj2ryohx2q1zpg/image/small",
+"2"
+],
+[
+"p4jwq2gh44wm0ve",
+"Hạng Nhất Saudi Arabia",
+"https://imgts.sportpulseapiz.com/football/competition/p4jwq2gh44wm0ve/image/small",
+"6"
+],
+[
+"kjw2r09h59rz84o",
+"Hạng Nhất Serbia",
+"https://imgts.sportpulseapiz.com/football/competition/kjw2r09h59rz84o/image/small",
+"3"
+],
+[
+"9k82rekh2orepzj",
+"Hạng Nhất Síp",
+"https://imgts.sportpulseapiz.com/football/competition/9k82rekh2orepzj/image/small",
+"1"
+],
+[
+"gy0or5jho9qwzv3",
+"Hạng Nhất Ukraina",
+"https://imgts.sportpulseapiz.com/football/competition/gy0or5jho9qwzv3/image/small",
+"1"
+],
+[
+"z318q66hw9yqo9j",
+"Heritage Football Star League",
+"https://imgts.sportpulseapiz.com/football/competition/z318q66hw9yqo9j/image/small",
+"16"
+],
+[
+"gx7lm7ph9p8m2wd",
+"Indian Bangalore Super Division",
+"https://imgts.sportpulseapiz.com/football/competition/gx7lm7ph9p8m2wd/image/small",
+"1"
+],
+[
+"kn54qllh28pqvy9",
+"Indian League Division 1",
+"https://imgts.sportpulseapiz.com/football/competition/kn54qllh28pqvy9/image/small",
+"3"
+],
+[
+"d23xmvkh3k8qg8n",
+"Indian Super League",
+"https://imgts.sportpulseapiz.com/football/competition/d23xmvkh3k8qg8n/image/small",
+"5"
+],
+[
+"z8yomo4hy1q0j6l",
+"Israel B League",
+"https://imgts.sportpulseapiz.com/football/competition/z8yomo4hy1q0j6l/image/small",
+"1"
+],
+[
+"yl5ergphezr8k0o",
+"Italian Serie C PRO Cup",
+"https://imgts.sportpulseapiz.com/football/competition/yl5ergphezr8k0o/image/small",
+"1"
+],
+[
+"kn54qllhev6qvy9",
+"Jamaica Premier League",
+"https://imgts.sportpulseapiz.com/football/competition/kn54qllhev6qvy9/image/small",
+"2"
+],
+[
+"p3glrw7hwylqdyj",
+"Lebanese Premier League",
+"https://imgts.sportpulseapiz.com/football/competition/p3glrw7hwylqdyj/image/small",
+"1"
+],
+[
+"vl7oqdeh1yr510j",
+"Ligue 3",
+"https://imgts.sportpulseapiz.com/football/competition/vl7oqdeh1yr510j/image/small",
+"1"
+],
+[
+"z8yomo4h81q0j6l",
+"Montenegro First League",
+"https://imgts.sportpulseapiz.com/football/competition/z8yomo4h81q0j6l/image/small",
+"4"
+],
+[
+"p4jwq2ghv66m0ve",
+"Ngoại Hạng Đài Loan",
+"https://imgts.sportpulseapiz.com/football/competition/p4jwq2ghv66m0ve/image/small",
+"2"
+],
+[
+"l965mkyh31or1ge",
+"Northern Ireland Central Premier League",
+"https://imgts.sportpulseapiz.com/football/competition/l965mkyh31or1ge/image/small",
+"1"
+],
+[
+"l965mkyh37lr1ge",
+"Peruvian Liga 2",
+"https://imgts.sportpulseapiz.com/football/competition/l965mkyh37lr1ge/image/small",
+"1"
+],
+[
+"9dn1m1ghew6moep",
+"Spanish Tercera División RFEF",
+"https://imgts.sportpulseapiz.com/football/competition/9dn1m1ghew6moep/image/small",
+"1"
+],
+[
+"p4jwq2gh4vwm0ve",
+"Thai League Cup",
+"https://imgts.sportpulseapiz.com/football/competition/p4jwq2gh4vwm0ve/image/small",
+"13"
+],
+[
+"9dn1m1gh84pmoep",
+"U23 Bồ Đào Nha",
+"https://imgts.sportpulseapiz.com/football/competition/9dn1m1gh84pmoep/image/small",
+"5"
+],
+[
+"kn54qllhxjqvy9d",
+"UEFA Youth League",
+"https://imgts.sportpulseapiz.com/football/competition/kn54qllhxjqvy9d/image/small",
+"19"
+],
+[
+"9vjxm8ghgy0r6od",
+"Uganda Premier League",
+"https://imgts.sportpulseapiz.com/football/competition/9vjxm8ghgy0r6od/image/small",
+"1"
+],
+[
+"4zp5rzgh4eq82w1",
+"VĐQG Bắc Ireland",
+"https://imgts.sportpulseapiz.com/football/competition/4zp5rzgh4eq82w1/image/small",
+"1"
+],
+[
+"p4jwq2ghv7vm0ve",
+"VĐQG Campuchia",
+"https://imgts.sportpulseapiz.com/football/competition/p4jwq2ghv7vm0ve/image/small",
+"3"
+],
+[
+"56ypq3nhyymd7oj",
+"VĐQG Colombia",
+"https://imgts.sportpulseapiz.com/football/competition/56ypq3nhyymd7oj/image/small",
+"4"
+],
+[
+"jednm9whneryox8",
+"VĐQG Costa Rica",
+"https://imgts.sportpulseapiz.com/football/competition/jednm9whneryox8/image/small",
+"2"
+],
+[
+"jednm9whpkryox8",
+"VĐQG Georgia",
+"https://imgts.sportpulseapiz.com/football/competition/jednm9whpkryox8/image/small",
+"2"
+],
+[
+"kn54qllh2epqvy9",
+"VĐQG Malaysia",
+"https://imgts.sportpulseapiz.com/football/competition/kn54qllh2epqvy9/image/small",
+"1"
+],
+[
+"56ypq3nhzpzmd7o",
+"VĐQG Nữ Mexico",
+"https://imgts.sportpulseapiz.com/football/competition/56ypq3nhzpzmd7o/image/small",
+"2"
+],
+[
+"56ypq3nhlwmd7oj",
+"VĐQG Nữ Tây Ban Nha",
+"https://imgts.sportpulseapiz.com/football/competition/56ypq3nhlwmd7oj/image/small",
+"8"
+],
+[
+"vl7oqdehwxr510j",
+"VĐQG Peru",
+"https://imgts.sportpulseapiz.com/football/competition/vl7oqdehwxr510j/image/small",
+"1"
+],
+[
+"9dn1m1gh8domoep",
+"Women Empowerment League",
+"https://imgts.sportpulseapiz.com/football/competition/9dn1m1gh8domoep/image/small",
+"1"
+]
+],
+"real": "football"
+},
+"basketball": {
+"chips": [
+[
+"49vjxm8xt4q6odg",
+"NBA",
+"https://imgts.sportpulseapiz.com/basketball/competition/49vjxm8xt4q6odg/image/small",
+"18"
+],
+[
+"jednm9ktd5ryox8",
+"EUR",
+"https://imgts.sportpulseapiz.com/basketball/competition/jednm9ktd5ryox8/image/small",
+"2"
+],
+[
+"9d23xmv1t4mg8ny",
+"KOR",
+"https://imgts.sportpulseapiz.com/basketball/competition/9d23xmv1t4mg8ny/image/small",
+"3"
+],
+[
+"ngy0or5gteqwzv3",
+"CBA",
+"https://imgts.sportpulseapiz.com/basketball/competition/ngy0or5gteqwzv3/image/small",
+"10"
+],
+[
+"v2y8m4ptx1ml074",
+"VTB",
+"https://imgts.sportpulseapiz.com/basketball/competition/v2y8m4ptx1ml074/image/small",
+"2"
+]
+],
+"dd": [
+[
+"all",
+"Tất cả giải đấu",
+"https://static.xoilac86xg.cc/images/league.svg",
+"81"
+],
+[
+"49vjxm8xt4q6odg",
+"NBA",
+"https://imgts.sportpulseapiz.com/basketball/competition/49vjxm8xt4q6odg/image/small",
+"18"
+],
+[
+"jednm9ktd5ryox8",
+"EuroLeague",
+"https://imgts.sportpulseapiz.com/basketball/competition/jednm9ktd5ryox8/image/small",
+"2"
+],
+[
+"9d23xmv1t4mg8ny",
+"Korean Basketball League",
+"https://imgts.sportpulseapiz.com/basketball/competition/9d23xmv1t4mg8ny/image/small",
+"3"
+],
+[
+"ngy0or5gteqwzv3",
+"CBA",
+"https://imgts.sportpulseapiz.com/basketball/competition/ngy0or5gteqwzv3/image/small",
+"10"
+],
+[
+"v2y8m4ptx1ml074",
+"VTB United League",
+"https://imgts.sportpulseapiz.com/basketball/competition/v2y8m4ptx1ml074/image/small",
+"2"
+],
+[
+"kjw2r02t6xqz84o",
+"Basketball Champions League",
+"https://imgts.sportpulseapiz.com/basketball/competition/kjw2r02t6xqz84o/image/small",
+"1"
+],
+[
+"8y39mp4t92dmojx",
+"National Basketball Association G League",
+"https://imgts.sportpulseapiz.com/basketball/competition/8y39mp4t92dmojx/image/small",
+"4"
+],
+[
+"xkn54ql7t8rvy9d",
+"National Basketball League",
+"https://imgts.sportpulseapiz.com/basketball/competition/xkn54ql7t8rvy9d/image/small",
+"2"
+],
+[
+"7jednm9ktxryox8",
+"Liga Asociación de Clubs de Baloncesto",
+"https://imgts.sportpulseapiz.com/basketball/competition/7jednm9ktxryox8/image/small",
+"2"
+],
+[
+"kn54ql7tx8rvy9d",
+"Argentinian Liga Nacional de Bosquetbol",
+"https://imgts.sportpulseapiz.com/basketball/competition/kn54ql7tx8rvy9d/image/small",
+"2"
+],
+[
+"e4wyrn1t59q86pv",
+"Champions League Americas",
+"https://imgts.sportpulseapiz.com/basketball/competition/e4wyrn1t59q86pv/image/small",
+"2"
+],
+[
+"jednm9kte37ryox",
+"Chile Liga Nacional Basketball",
+"https://imgts.sportpulseapiz.com/basketball/competition/jednm9kte37ryox/image/small",
+"1"
+],
+[
+"kz8yomovtdq0j6l",
+"China National Basketball League",
+"https://imgts.sportpulseapiz.com/basketball/competition/kz8yomovtdq0j6l/image/small",
+"2"
+],
+[
+"p3glrwytoexqdyj",
+"China Taiwan University Basketball Association",
+"https://imgts.sportpulseapiz.com/basketball/competition/p3glrwytoexqdyj/image/small",
+"2"
+],
+[
+"l965mk8tgwm1ge4",
+"EuroCup Basketball",
+"https://imgts.sportpulseapiz.com/basketball/competition/l965mk8tgwm1ge4/image/small",
+"4"
+],
+[
+"yl5ergytl3r8k0o",
+"FIBA Europe Cup",
+"https://imgts.sportpulseapiz.com/basketball/competition/yl5ergytl3r8k0o/image/small",
+"6"
+],
+[
+"z318q6ntk53mo9j",
+"Liga Profesional de Baloncesto",
+"https://imgts.sportpulseapiz.com/basketball/competition/z318q6ntk53mo9j/image/small",
+"1"
+],
+[
+"9vjxm8xtl5q6odg",
+"National Collegiate Athletic Association",
+"https://imgts.sportpulseapiz.com/basketball/competition/9vjxm8xtl5q6odg/image/small",
+"6"
+],
+[
+"kjw2r02tldqz84o",
+"Novo Basquete Brasil",
+"https://imgts.sportpulseapiz.com/basketball/competition/kjw2r02tldqz84o/image/small",
+"5"
+],
+[
+"9vjxm8xtl7q6odg",
+"Russia Basketball Cup",
+"https://imgts.sportpulseapiz.com/basketball/competition/9vjxm8xtl7q6odg/image/small",
+"1"
+],
+[
+"p3glrwyto9eqdyj",
+"South Korea D-league",
+"https://imgts.sportpulseapiz.com/basketball/competition/p3glrwyto9eqdyj/image/small",
+"2"
+],
+[
+"gy0or5gt0gwqwzv",
+"The Asian Tournament",
+"https://imgts.sportpulseapiz.com/basketball/competition/gy0or5gt0gwqwzv/image/small",
+"2"
+],
+[
+"d23xmv1t34mg8ny",
+"Women National Basketball League",
+"https://imgts.sportpulseapiz.com/basketball/competition/d23xmv1t34mg8ny/image/small",
+"1"
+]
+],
+"real": "basketball"
+},
+"tennis": {
+"chips": [
+[
+"x7lm7nfk17gq2wd",
+"ATP",
+"https://imgts.sportpulseapiz.com/tennis/competition/x7lm7nfk17gq2wd/image/small",
+"2"
+],
+[
+"y0or5oflo3dmwzv",
+"ATP",
+"https://imgts.sportpulseapiz.com/tennis/competition/y0or5oflo3dmwzv/image/small",
+"3"
+],
+[
+"jednm9ef634ryox",
+"ATP",
+"https://imgts.sportpulseapiz.com/tennis/competition/jednm9ef634ryox/image/small",
+"1"
+],
+[
+"l965mk4fjj2r1ge",
+"UTR",
+"https://imgts.sportpulseapiz.com/tennis/competition/l965mk4fjj2r1ge/image/small",
+"6"
+]
+],
+"dd": [
+[
+"all",
+"Tất cả giải đấu",
+"https://static.xoilac86xg.cc/images/league.svg",
+"12"
+],
+[
+"x7lm7nfk17gq2wd",
+"ATP Challenger Copenhagen, Denmark Men Singles",
+"https://imgts.sportpulseapiz.com/tennis/competition/x7lm7nfk17gq2wd/image/small",
+"2"
+],
+[
+"y0or5oflo3dmwzv",
+"ATP Challenger Nonthaburi 3, Thailand Men Singles",
+"https://imgts.sportpulseapiz.com/tennis/competition/y0or5oflo3dmwzv/image/small",
+"3"
+],
+[
+"jednm9ef634ryox",
+"ATP Challenger Rio de Janeiro, Brazil Men Singles",
+"https://imgts.sportpulseapiz.com/tennis/competition/jednm9ef634ryox/image/small",
+"1"
+],
+[
+"l965mk4fjj2r1ge",
+"UTR Pro Match Series Men Singles",
+"https://imgts.sportpulseapiz.com/tennis/competition/l965mk4fjj2r1ge/image/small",
+"6"
+]
+],
+"real": "tennis"
+},
+"badminton": {
+"chips": [],
+"dd": [],
+"real": "badminton"
+},
+"volleyball": {
+"chips": [
+[
+"v2y8m4whj6pql07",
+"CLU",
+"https://imgts.sportpulseapiz.com/volleyball/competition/v2y8m4whj6pql07/image/small",
+"2"
+],
+[
+"4zp5rzdh7gkq82w",
+"CHA",
+"https://imgts.sportpulseapiz.com/volleyball/competition/4zp5rzdh7gkq82w/image/small",
+"1"
+],
+[
+"e4wyrn3he7zm86p",
+"LNS",
+"https://imgts.sportpulseapiz.com/volleyball/competition/e4wyrn3he7zm86p/image/small",
+"1"
+],
+[
+"8yomoxh7dvkm0j6",
+"SEA",
+"https://imgts.sportpulseapiz.com/volleyball/competition/8yomoxh7dvkm0j6/image/small",
+"2"
+],
+[
+"d23xmvzhod9qg8n",
+"SUP",
+"https://imgts.sportpulseapiz.com/volleyball/competition/d23xmvzhod9qg8n/image/small",
+"1"
+]
+],
+"dd": [
+[
+"all",
+"Tất cả giải đấu",
+"https://static.xoilac86xg.cc/images/league.svg",
+"8"
+],
+[
+"v2y8m4whj6pql07",
+"Club World Championship Women",
+"https://imgts.sportpulseapiz.com/volleyball/competition/v2y8m4whj6pql07/image/small",
+"2"
+],
+[
+"4zp5rzdh7gkq82w",
+"Champions League",
+"https://imgts.sportpulseapiz.com/volleyball/competition/4zp5rzdh7gkq82w/image/small",
+"1"
+],
+[
+"e4wyrn3he7zm86p",
+"LNSV Women",
+"https://imgts.sportpulseapiz.com/volleyball/competition/e4wyrn3he7zm86p/image/small",
+"1"
+],
+[
+"8yomoxh7dvkm0j6",
+"SEA V League",
+"https://imgts.sportpulseapiz.com/volleyball/competition/8yomoxh7dvkm0j6/image/small",
+"2"
+],
+[
+"d23xmvzhod9qg8n",
+"SuperLiga",
+"https://imgts.sportpulseapiz.com/volleyball/competition/d23xmvzhod9qg8n/image/small",
+"1"
+],
+[
+"pxwrxdhg907myk0",
+"TAURON Liga Women",
+"https://imgts.sportpulseapiz.com/volleyball/competition/pxwrxdhg907myk0/image/small",
+"1"
+]
+],
+"real": "volleyball"
+},
+"esports": {
+"chips": [
+[
+"y0or596uw30mwzv",
+"ESL",
+"https://imgts.sportpulseapiz.com/csgo/competition/y0or596uw30mwzv/image/small",
+"1"
+],
+[
+"zp5rz5pfjjgr82w",
+"S10",
+"https://imgts.sportpulseapiz.com/lol/competition/zp5rz5pfjjgr82w/image/small",
+"1"
+]
+],
+"dd": [],
+"real": "csgo"
+}
+},
+"slider": [
+{
+"id": "1l4rjnh98337m7v",
+"href": "/truc-tiep/al-gharafa-sports-club-vs-al-nassr-luc-2300-ngay-08-12-2026/",
+"hot": 1,
+"time": "Hôm nay, 23:00",
+"t": [
+[
+"Al-Gharafa Sports Club",
+"https://imgts.sportpulseapiz.com/football/team/l5ergpho0nlr8k0/image/small"
+],
+[
+"Al Nassr",
+"https://imgts.sportpulseapiz.com/football/team/318q66hoklkqo9j/image/small"
+]
+]
+},
+{
+"id": "zp5rzgh3jdnlq82",
+"href": "/truc-tiep/bengaluru-b-vs-fc-united-stars-luc-1525-ngay-08-12-2026/",
+"hot": 0,
+"time": "Hôm nay, 15:25",
+"t": [
+[
+"Bengaluru B",
+"https://imgts.sportpulseapiz.com/football/team/8yomo4h2v51q0j6/image/small"
+],
+[
+"FC United Stars",
+"https://imgts.sportpulseapiz.com/football/team/x7lm7phpzl8m2wd/image/small"
+]
+]
+},
+{
+"id": "4jwq2ghn3yxem0v",
+"href": "/truc-tiep/psm-makassar-vs-persik-kediri-luc-1530-ngay-08-12-2026/",
+"hot": 0,
+"time": "Hôm nay, 15:30",
+"t": [
+[
+"PSM Makassar",
+"https://imgts.sportpulseapiz.com/football/team/1l4rjnh6699m7vx/image/small"
+],
+[
+"Persik Kediri",
+"https://imgts.sportpulseapiz.com/football/team/8yomo4h741nq0j6/image/small"
+]
+]
+},
+{
+"id": "dj2ryoh7yyk2q1z",
+"href": "/truc-tiep/burapha-united-vs-rasisalai-united-luc-1700-ngay-08-12-2026/",
+"hot": 0,
+"time": "Hôm nay, 17:00",
+"t": [
+[
+"Burapha United",
+"https://imgts.sportpulseapiz.com/football/team/vjxm8ghpnx4r6od/image/small"
+],
+[
+"Rasisalai United",
+"https://imgts.sportpulseapiz.com/football/team/y39mp1hyxv8mojx/image/small"
+]
+]
+},
+{
+"id": "2y8m4zh5lk8xql0",
+"href": "/truc-tiep/baku-sporting-fk-vs-pfk-zaqatala-luc-1700-ngay-08-12-2026/",
+"hot": 0,
+"time": "Hôm nay, 17:00",
+"t": [
+[
+"Baku Sporting FK",
+"https://imgts.sportpulseapiz.com/football/team/dj2ryohn334q1zp/image/small"
+],
+[
+"PFK Zaqatala",
+"https://imgts.sportpulseapiz.com/football/team/z318q66h5pgqo9j/image/small"
+]
+]
+},
+{
+"id": "jw2r09h5ln6lrz8",
+"href": "/truc-tiep/dempo-vs-rajasthan-united-fc-luc-1730-ngay-08-12-2026/",
+"hot": 0,
+"time": "Hôm nay, 17:30",
+"t": [
+[
+"Dempo",
+"https://imgts.sportpulseapiz.com/football/team/x7lm7pho34wm2wd/image/small"
+],
+[
+"Rajasthan United FC",
+"https://imgts.sportpulseapiz.com/football/team/23xmvkhoy4vqg8n/image/small"
+]
+]
+},
+{
+"id": "23xmvkh67661qg8",
+"href": "/truc-tiep/barcelona-u19-vs-manchester-city-u19-luc-1800-ngay-08-12-2026/",
+"hot": 0,
+"time": "Hôm nay, 18:00",
+"t": [
+[
+"Barcelona U19",
+"https://imgts.sportpulseapiz.com/football/team/6ypq3nh0ngkmd7o/image/small"
+],
+[
+"Manchester City U19",
+"https://imgts.sportpulseapiz.com/football/team/1l4rjnh613nm7vx/image/small"
+]
+]
+},
+{
+"id": "x7lm7phj4jj2m2w",
+"href": "/truc-tiep/aek-athens-u19-vs-galatasaray-u19-luc-1800-ngay-08-12-2026/",
+"hot": 0,
+"time": "Hôm nay, 18:00",
+"t": [
+[
+"AEK Athens U19",
+"https://imgts.sportpulseapiz.com/football/team/1l4rjnhzjgpm7vx/image/small"
+],
+[
+"Galatasaray U19",
+"https://imgts.sportpulseapiz.com/football/team/l7oqdeh6lyzr510/image/small"
+]
+]
+},
+{
+"id": "965mkyhkpk8lr1g",
+"href": "/truc-tiep/villarreal-u19-vs-sabah-baku-u19-luc-1800-ngay-08-12-2026/",
+"hot": 0,
+"time": "Hôm nay, 18:00",
+"t": [
+[
+"Villarreal U19",
+"https://imgts.sportpulseapiz.com/football/team/e4wyrn4hjy0q86p/image/small"
+],
+[
+"Sabah Baku U19",
+"https://imgts.sportpulseapiz.com/football/team/ednm9wheg5zryox/image/small"
+]
+]
+},
+{
+"id": "8yomo4hykk79q0j",
+"href": "/truc-tiep/thap-luang-united-vs-bangkok-united-luc-1800-ngay-08-12-2026/",
+"hot": 0,
+"time": "Hôm nay, 18:00",
+"t": [
+[
+"Thap Luang United",
+"https://imgts.sportpulseapiz.com/football/team/4wyrn4hvy09q86p/image/small"
+],
+[
+"Bangkok United",
+"https://imgts.sportpulseapiz.com/football/team/8yomo4h7vpkq0j6/image/small"
+]
+]
+},
+{
+"id": "2y8m4zhvjj34ql0",
+"href": "/truc-tiep/khonkaen-fc-vs-sukhothai-fc-luc-1800-ngay-08-12-2026/",
+"hot": 0,
+"time": "Hôm nay, 18:00",
+"t": [
+[
+"Khonkaen FC",
+"https://imgts.sportpulseapiz.com/football/team/zp5rzghjkj3q82w/image/small"
+],
+[
+"Sukhothai FC",
+"https://imgts.sportpulseapiz.com/football/team/3glrw7h108nqdyj/image/small"
+]
+]
+},
+{
+"id": "965mkyhk6de8r1g",
+"href": "/truc-tiep/madura-united-vs-bali-united-luc-1900-ngay-08-12-2026/",
+"hot": 0,
+"time": "Hôm nay, 19:00",
+"t": [
+[
+"Madura United",
+"https://imgts.sportpulseapiz.com/football/team/3glrw7h1381qdyj/image/small"
+],
+[
+"Bali United",
+"https://imgts.sportpulseapiz.com/football/team/dn1m1ghe757moep/image/small"
+]
+]
+},
+{
+"id": "ednm9whw3yvwryo",
+"href": "/truc-tiep/isenmulang-kalteng-vs-persija-jakarta-luc-1900-ngay-08-12-2026/",
+"hot": 0,
+"time": "Hôm nay, 19:00",
+"t": [
+[
+"Isenmulang Kalteng",
+"https://imgts.sportpulseapiz.com/football/team/6ypq3nh16p9md7o/image/small"
+],
+[
+"Persija Jakarta",
+"https://imgts.sportpulseapiz.com/football/team/l5ergpho7p8r8k0/image/small"
+]
+]
+},
+{
+"id": "l5ergph419j8r8k",
+"href": "/truc-tiep/al-raed-sfc-vs-al-bukayriyah-luc-1915-ngay-08-12-2026/",
+"hot": 0,
+"time": "Hôm nay, 19:15",
+"t": [
+[
+"Al-Raed SFC",
+"https://imgts.sportpulseapiz.com/football/team/vjxm8gh47epr6od/image/small"
+],
+[
+"Al Bukayriyah",
+"https://imgts.sportpulseapiz.com/football/team/y0or5jhenvxqwzv/image/small"
+]
+]
+},
+{
+"id": "y39mp1h6l281moj",
+"href": "/truc-tiep/al-jabalain-vs-al-jandal-luc-1920-ngay-08-12-2026/",
+"hot": 0,
+"time": "Hôm nay, 19:20",
+"t": [
+[
+"Al-Jabalain",
+"https://imgts.sportpulseapiz.com/football/team/965mkyh7kzwr1ge/image/small"
+],
+[
+"Al-Jandal",
+"https://imgts.sportpulseapiz.com/football/team/1l4rjnh638em7vx/image/small"
+]
+]
+},
+{
+"id": "4jwq2ghnlnn8m0v",
+"href": "/truc-tiep/napoli-u19-vs-club-brugge-u19-luc-2000-ngay-08-12-2026/",
+"hot": 0,
+"time": "Hôm nay, 20:00",
+"t": [
+[
+"Napoli U19",
+"https://imgts.sportpulseapiz.com/football/team/23xmvkhowdeqg8n/image/small"
+],
+[
+"Club Brugge U19",
+"https://imgts.sportpulseapiz.com/football/team/jw2r09hnd66rz84/image/small"
+]
+]
+},
+{
+"id": "y0or5jh8788dqwz",
+"href": "/truc-tiep/as-roma-u19-vs-sporting-cp-u19-luc-2000-ngay-08-12-2026/",
+"hot": 0,
+"time": "Hôm nay, 20:00",
+"t": [
+[
+"AS Roma U19",
+"https://imgts.sportpulseapiz.com/football/team/4jwq2gh4l31m0ve/image/small"
+],
+[
+"Sporting CP U19",
+"https://imgts.sportpulseapiz.com/football/team/n54qllh2zlwqvy9/image/small"
+]
+]
+},
+{
+"id": "n54qllhnvnn6qvy",
+"href": "/truc-tiep/aston-villa-u19-vs-psg-u19-luc-2100-ngay-08-12-2026/",
+"hot": 0,
+"time": "Hôm nay, 21:00",
+"t": [
+[
+"Aston Villa U19",
+"https://imgts.sportpulseapiz.com/football/team/n54qllhe92wqvy9/image/small"
+],
+[
+"PSG U19",
+"https://imgts.sportpulseapiz.com/football/team/dn1m1gh4lg8moep/image/small"
+]
+]
+},
+{
+"id": "l7oqdehjy52nr51",
+"href": "/truc-tiep/kazma-vs-al-ettifaq-luc-2100-ngay-08-12-2026/",
+"hot": 0,
+"time": "Hôm nay, 21:00",
+"t": [
+[
+"Kazma",
+"https://imgts.sportpulseapiz.com/football/team/n54qllh2d7pqvy9/image/small"
+],
+[
+"Al-Ettifaq",
+"https://imgts.sportpulseapiz.com/football/team/kn54qllhlkwqvy9/image/small"
+]
+]
+},
+{
+"id": "1l4rjnh9v99wm7v",
+"href": "/truc-tiep/manchester-utd-u19-vs-rb-leipzig-u19-luc-2100-ngay-08-12-2026/",
+"hot": 0,
+"time": "Hôm nay, 21:00",
+"t": [
+[
+"Manchester Utd U19",
+"https://imgts.sportpulseapiz.com/football/team/y0or5jhlnx2qwzv/image/small"
+],
+[
+"RB Leipzig U19",
+"https://imgts.sportpulseapiz.com/football/team/6ypq3nh09npmd7o/image/small"
+]
+]
+},
+{
+"id": "n54qllhn09vyqvy",
+"href": "/truc-tiep/carrarese-vs-pisa-luc-2100-ngay-08-12-2026/",
+"hot": 0,
+"time": "Hôm nay, 21:00",
+"t": [
+[
+"Carrarese",
+"https://imgts.sportpulseapiz.com/football/team/pxwrxlhg2y2ryk0/image/small"
+],
+[
+"Pisa",
+"https://imgts.sportpulseapiz.com/football/team/1l4rjnh6kx8m7vx/image/small"
+]
+]
+},
+{
+"id": "x7lm7phxop9jm2w",
+"href": "/truc-tiep/samtredia-vs-spaeri-fc-luc-2100-ngay-08-12-2026/",
+"hot": 0,
+"time": "Hôm nay, 21:00",
+"t": [
+[
+"Samtredia",
+"https://imgts.sportpulseapiz.com/football/team/vjxm8gh4yeer6od/image/small"
+],
+[
+"Spaeri FC",
+"https://imgts.sportpulseapiz.com/football/team/l5ergphvkl8r8k0/image/small"
+]
+]
+},
+{
+"id": "1l4rjnh9wop1m7v",
+"href": "/truc-tiep/talaea-el-gaish-vs-wadi-degla-sc-luc-2200-ngay-08-12-2026/",
+"hot": 0,
+"time": "Hôm nay, 22:00",
+"t": [
+[
+"Talaea El Gaish",
+"https://imgts.sportpulseapiz.com/football/team/vjxm8gh4830r6od/image/small"
+],
+[
+"Wadi Degla SC",
+"https://imgts.sportpulseapiz.com/football/team/y0or5jhlkkyqwzv/image/small"
+]
+]
+},
+{
+"id": "4jwq2ghn3ydvm0v",
+"href": "/truc-tiep/bank-el-ahly-vs-el-gounah-luc-2200-ngay-08-12-2026/",
+"hot": 0,
+"time": "Hôm nay, 22:00",
+"t": [
+[
+"Bank El Ahly",
+"https://imgts.sportpulseapiz.com/football/team/vjxm8gh8243r6od/image/small"
+],
+[
+"El Gounah",
+"https://imgts.sportpulseapiz.com/football/team/y0or5jhl59lqwzv/image/small"
+]
+]
+},
+{
+"id": "zp5rzghg8ggkq82",
+"href": "/truc-tiep/bayern-munchen-u19-vs-slavia-praha-u19-luc-2200-ngay-08-12-2026/",
+"hot": 0,
+"time": "Hôm nay, 22:00",
+"t": [
+[
+"Bayern Munchen U19",
+"https://imgts.sportpulseapiz.com/football/team/2y8m4zh34ovql07/image/small"
+],
+[
+"Slavia Praha U19",
+"https://imgts.sportpulseapiz.com/football/team/jw2r09hl804rz84/image/small"
+]
+]
+},
+{
+"id": "y0or5jh941g9qwz",
+"href": "/truc-tiep/gagra-fc-vs-shturmi-luc-2200-ngay-08-12-2026/",
+"hot": 0,
+"time": "Hôm nay, 22:00",
+"t": [
+[
+"Gagra FC",
+"https://imgts.sportpulseapiz.com/football/team/318q66hoxe2qo9j/image/small"
+],
+[
+"Shturmi",
+"https://imgts.sportpulseapiz.com/football/team/8yomo4hv9l5q0j6/image/small"
+]
+]
+},
+{
+"id": "dj2ryoh7vz4yq1z",
+"href": "/truc-tiep/erbil-sc-vs-ajman-luc-2230-ngay-08-12-2026/",
+"hot": 0,
+"time": "Hôm nay, 22:30",
+"t": [
+[
+"Erbil SC",
+"https://imgts.sportpulseapiz.com/football/team/y0or5jhlejwqwzv/image/small"
+],
+[
+"Ajman",
+"https://imgts.sportpulseapiz.com/football/team/y0or5jhln8nqwzv/image/small"
+]
+]
+},
+{
+"id": "l7oqdehjy5dnr51",
+"href": "/truc-tiep/al-shabab-sc-seeb-vs-al-duhail-sports-club-luc-2230-ngay-08-12-2026/",
+"hot": 0,
+"time": "Hôm nay, 22:30",
+"t": [
+[
+"Al-Shabab SC (Seeb)",
+"https://imgts.sportpulseapiz.com/football/team/dn1m1gh4zojmoep/image/small"
+],
+[
+"Al Duhail Sports Club",
+"https://imgts.sportpulseapiz.com/football/team/dj2ryohk0o9q1zp/image/small"
+]
+]
+},
+{
+"id": "965mkyhkjg3xr1g",
+"href": "/truc-tiep/al-hussein-sc-vs-al-seeb-sc-luc-2300-ngay-08-12-2026/",
+"hot": 0,
+"time": "Hôm nay, 23:00",
+"t": [
+[
+"Al Hussein SC",
+"https://imgts.sportpulseapiz.com/football/team/l5ergpho3v6r8k0/image/small"
+],
+[
+"Al Seeb SC",
+"https://imgts.sportpulseapiz.com/football/team/2y8m4zh3j29ql07/image/small"
+]
+]
+},
+{
+"id": "23xmvkhyodz6qg8",
+"href": "/truc-tiep/shandong-taiyao-vs-nantong-luohua-luc-0900-ngay-08-12-2026/",
+"hot": 0,
+"time": "Hôm nay, 09:00",
+"t": [
+[
+"Shandong Taiyao",
+"https://imgts.sportpulseapiz.com/football/team/ednm9whe1jyryox/image/small"
+],
+[
+"Nantong Luohua",
+"https://imgts.sportpulseapiz.com/football/team/k82rekh1l55repz/image/small"
+]
+]
+}
+],
+"homeLeagues": [
+[
+"/giai-dau/eng-premier-league-jednm9whz0ryox8",
+"Anh",
+"https://imgts.sportpulseapiz.com/football/competition/jednm9whz0ryox8/image/small",
+"Anh"
+],
+[
+"/giai-dau/spa-la-liga-vl7oqdehlyr510j",
+"TBN",
+"https://imgts.sportpulseapiz.com/football/competition/vl7oqdehlyr510j/image/small",
+"TBN"
+],
+[
+"/giai-dau/ita-serie-a-4zp5rzghp5q82w1",
+"Ý",
+"https://imgts.sportpulseapiz.com/football/competition/4zp5rzghp5q82w1/image/small",
+"Ý"
+],
+[
+"/giai-dau/ger-bundesliga-gy0or5jhg6qwzv3",
+"Đức",
+"https://imgts.sportpulseapiz.com/football/competition/gy0or5jhg6qwzv3/image/small",
+"Đức"
+],
+[
+"/giai-dau/fra-ligue-1-yl5ergphnzr8k0o",
+"Pháp",
+"https://imgts.sportpulseapiz.com/football/competition/yl5ergphnzr8k0o/image/small",
+"Pháp"
+],
+[
+"/giai-dau/uefa-nations-league-d23xmvkh43oqg8n",
+"UEFA Nations League",
+"https://imgts.sportpulseapiz.com/football/competition/d23xmvkh43oqg8n/image/small",
+"UEFA Nations League"
+],
+[
+"/giai-dau/uefa-ucl-z8yomo4h7wq0j6l",
+"C1",
+"https://imgts.sportpulseapiz.com/football/competition/z8yomo4h7wq0j6l/image/small",
+"C1"
+],
+[
+"/giai-dau/uefa-europa-league-56ypq3nh0xmd7oj",
+"C2",
+"https://imgts.sportpulseapiz.com/football/competition/56ypq3nh0xmd7oj/image/small",
+"C2"
+],
+[
+"/giai-dau/uefa-ecl-p4jwq2gh754m0ve",
+"C3",
+"https://imgts.sportpulseapiz.com/football/competition/p4jwq2gh754m0ve/image/small",
+"C3"
+],
+[
+"/giai-dau/fifa-asean-cup-kn54qllhn80qvy9",
+"FIFA ASEAN Cup",
+"https://imgts.sportpulseapiz.com/football/competition/kn54qllhn80qvy9/image/small",
+"FIFA ASEAN Cup"
+],
+[
+"/giai-dau/vleague-p4jwq2gh4xwm0ve",
+"V League",
+"https://imgts.sportpulseapiz.com/football/competition/p4jwq2gh4xwm0ve/image/small",
+"V League"
+],
+[
+"/giai-dau/eng-efl-championship-l965mkyh32r1ge4",
+"Hạng Nhất Anh",
+"https://imgts.sportpulseapiz.com/football/competition/l965mkyh32r1ge4/image/small",
+"Hạng Nhất Anh"
+],
+[
+"/giai-dau/oca-asian-games-p3glrw7hv1qdyjv",
+"Asian Games 2026",
+"https://imgts.sportpulseapiz.com/football/competition/p3glrw7hv1qdyjv/image/small",
+"Asian Games 2026"
+],
+[
+"/giai-dau/fa-cup-9vjxm8gh8gr6odg",
+"FA Cup",
+"https://imgts.sportpulseapiz.com/football/competition/9vjxm8gh8gr6odg/image/small",
+"FA Cup"
+],
+[
+"/giai-dau/liga-portugal-9vjxm8ghx2r6odg",
+"BĐN",
+"https://imgts.sportpulseapiz.com/football/competition/9vjxm8ghx2r6odg/image/small",
+"BĐN"
+],
+[
+"/giai-dau/afc-champions-league-elite-z8yomo4hg66q0j6",
+"AFC",
+"https://imgts.sportpulseapiz.com/football/competition/z8yomo4hg66q0j6/image/small",
+"AFC"
+],
+[
+"/giai-dau/usa-mls-kn54qllhg2qvy9d",
+"MLS",
+"https://imgts.sportpulseapiz.com/football/competition/kn54qllhg2qvy9d/image/small",
+"MLS"
+],
+[
+"/giai-dau/ger-bundesliga-2-kn54qllhjzqvy9d",
+"Bundesliga 2",
+"https://imgts.sportpulseapiz.com/football/competition/kn54qllhjzqvy9d/image/small",
+"Bundesliga 2"
+],
+[
+"/giai-dau/uefa-wnl-p3glrw7hlvpqdyj",
+"UEFA WNL",
+"https://imgts.sportpulseapiz.com/football/competition/p3glrw7hlvpqdyj/image/small",
+"UEFA WNL"
+],
+[
+"/giai-dau/rus-premier-league-8y39mp1hwxmojxg",
+"Nga",
+"https://imgts.sportpulseapiz.com/football/competition/8y39mp1hwxmojxg/image/small",
+"Nga"
+],
+[
+"/giai-dau/aus-a-league-9k82rekhvz2repz",
+"Australia",
+"https://imgts.sportpulseapiz.com/football/competition/9k82rekhvz2repz/image/small",
+"Australia"
+],
+[
+"/giai-dau/jpn-j1-z318q66hl1qo9jd",
+"Nhật Bản",
+"https://imgts.sportpulseapiz.com/football/competition/z318q66hl1qo9jd/image/small",
+"Nhật Bản"
+],
+[
+"/giai-dau/kor-k1-gy0or5jhlxgqwzv",
+"Hàn Quốc",
+"https://imgts.sportpulseapiz.com/football/competition/gy0or5jhlxgqwzv/image/small",
+"Hàn Quốc"
+],
+[
+"/giai-dau/asean-championship-v2y8m4zhodql074",
+"ASEAN Championship",
+"https://imgts.sportpulseapiz.com/football/competition/v2y8m4zhodql074/image/small",
+"ASEAN Championship"
+],
+[
+"/giai-dau/csl-9k82rekh52repzj",
+"Trung Quốc",
+"https://imgts.sportpulseapiz.com/football/competition/9k82rekh52repzj/image/small",
+"Trung Quốc"
+]
+],
+"highlights": [
+{
+"href": "https://xoilac86xg.cc/highlight/sevilla-vs-malaga-0300-08-12/",
+"title": "Sevilla vs Malaga (03:00 – 08/12)",
+"img": "https://cdn.xoilac86xg.cc/2026/12/Anh-chup-man-hinh-2026-12-07-230717-1-1.png"
+},
+{
+"href": "https://xoilac86xg.cc/highlight/fiorentina-vs-cagliari-0245-08-12/",
+"title": "Fiorentina vs Cagliari (02:45 – 08/12)",
+"img": "https://cdn.xoilac86xg.cc/2026/12/Anh-chup-man-hinh-2026-12-07-230245-1-1.png"
+},
+{
+"href": "https://xoilac86xg.cc/highlight/venezia-vs-sassuolo-0030-08-12/",
+"title": "Venezia vs Sassuolo (00:30 – 08/12)",
+"img": "https://cdn.xoilac86xg.cc/2026/12/Anh-chup-man-hinh-2026-12-07-222023-1-1.png"
+},
+{
+"href": "https://xoilac86xg.cc/highlight/atletico-madrid-vs-real-betis-0300-07-12/",
+"title": "Atletico Madrid vs Real Betis (03:00 – 07/12)",
+"img": "https://cdn.xoilac86xg.cc/2026/12/Anh-chup-man-hinh-2026-12-07-060736-1.png"
+}
+],
+"sportsLive": {
+"football": 1,
+"basketball": 1,
+"tennis": 1,
+"badminton": 0,
+"volleyball": 1,
+"esports": 0
+}
+}

@@ -1,0 +1,28 @@
+<svg width="102" height="32" viewBox="0 0 102 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<mask id="mask0_55_1821" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="102" height="32">
+<rect width="102" height="32" rx="8" fill="#122D32"/>
+</mask>
+<g mask="url(#mask0_55_1821)">
+<rect x="0.5" y="0.5" width="101" height="31" rx="7.5" fill="url(#paint0_linear_55_1821)" stroke="url(#paint1_linear_55_1821)"/>
+<g filter="url(#filter0_f_55_1821)">
+<rect x="10" y="6" width="20" height="10" rx="5" transform="rotate(90 10 6)" fill="#AEFF4C"/>
+</g>
+<rect x="2" y="8" width="16" height="2" rx="1" transform="rotate(90 2 8)" fill="#C3F28A"/>
+</g>
+<defs>
+<filter id="filter0_f_55_1821" x="-36" y="-30" width="82" height="92" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="18" result="effect1_foregroundBlur_55_1821"/>
+</filter>
+<linearGradient id="paint0_linear_55_1821" x1="0" y1="17.5652" x2="102" y2="17.5652" gradientUnits="userSpaceOnUse">
+<stop stop-color="#345D32"/>
+<stop offset="0.474317" stop-color="#18362E"/>
+<stop offset="1" stop-color="#0E282C"/>
+</linearGradient>
+<linearGradient id="paint1_linear_55_1821" x1="0" y1="16" x2="102" y2="16" gradientUnits="userSpaceOnUse">
+<stop stop-color="#2E5046"/>
+<stop offset="0.5" stop-color="#2E5046" stop-opacity="0"/>
+</linearGradient>
+</defs>
+</svg>
