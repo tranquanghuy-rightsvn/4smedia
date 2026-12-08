@@ -168,4 +168,4 @@ export const BANNERS = [
   { id: 1, art: 'banner-pickleball', title: 'Vợt Pickleball Carbon – giảm 14%', sub: 'Chỉ còn 1.590.000đ · Giao nhanh Đà Nẵng', href: '/shop/vot-pickleball-carbon' },
   { id: 2, art: 'banner-football', title: 'Đồng phục đội bóng in tên số', sub: 'Từ 179.000đ/áo · Miễn phí in cho đơn 10 áo', href: '/shop/ao-dau-4s-home' },
   { id: 3, art: 'banner-shop', title: 'Shop thể thao 4S', sub: 'Bóng, giày, vợt, phụ kiện chính hãng', href: '/shop' },
-].map(b => ({ ...b, image: `/assets/img/shop/${b.art}.svg` }));
+].map((b, i) => ({ ...b, image: ['/assets/img/ads/ad-shop-wide.png', '/assets/img/ads/ad-kit-wide.png', '/assets/img/ads/ad-catfish.png'][i], imageMb: ['/assets/img/ads/ad-shop-mb.png', '/assets/img/ads/ad-kit-mb.png', '/assets/img/ads/ad-catfish.png'][i] }));

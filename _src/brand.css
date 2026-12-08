@@ -1,1 +1,81 @@
-/* brand overrides */
+/* ===== 4S Media additions on top of the xoilac shell ===== */
+
+/* Inner pages: old portal layout, dark tokens matched to the xoilac palette */
+.x-page {
+  --shell: #151515; --turf-a: #1f1f1f; --turf-b: #262626; --turf-hover: #2c2c2c; --dock: #1a1a1a;
+  --ink: #f1f1f1; --muted: #a5a8ab; --line: #333; --pitch: #0f2a17;
+  --gold: #2fb925; --gold-ink: #fff; --gold-hover: #27a01f;
+  --red: #e0262e; --red-deep: #3a1416; --on-red-deep: #ffb3b6; --yellow-card: #f2c230;
+  color-scheme: dark; background: transparent; color: var(--ink);
+  font: 400 15px/1.55 var(--ui); padding-bottom: 0;
+}
+.x-page main#view { padding: 16px 0 40px; min-height: 50vh; }
+.x-page .pt-wrap { width: 100%; }
+.x-page .main-grid-match img, .x-page .main-grid-match svg { display: inline-block; }
+.x-page .grid-matches_wrapper { margin-bottom: 16px; }
+.x-page a.btn:hover, .x-page button.btn:hover { color: var(--ink); }
+.x-page .btn-gold:hover, .x-page .btn-live:hover { color: #fff; }
+.x-page .page-title, .x-page .th h1 { color: #fff; }
+
+/* Match card: action links in the odds slot, optional red cards, pickleball event card */
+.x-acts { display: flex; gap: 6px; align-items: center; justify-content: flex-end; flex-wrap: wrap; height: 100%; }
+.x-act { display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 9px; border-radius: 12px; font-size: 12px; font-weight: 700; line-height: 1; white-space: nowrap; color: #fff; background: #333; position: relative; z-index: 2; }
+.x-act:hover { color: #fff; filter: brightness(1.15); }
+.x-act-live { background: #e0262e; }
+.x-act-live::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #fff; }
+.x-act-watch { background: #2fb925; }
+.x-act-replay { background: #3a3a3a; }
+.x-act-photo { background: #1f4fa8; }
+.gmd-match-footer__odds:has(.x-acts) { display: flex !important; align-items: center; justify-content: flex-end; min-width: 0; }
+.x-redcard { display: inline-block; width: 8px; height: 11px; border-radius: 1px; background: #e0262e; vertical-align: -1px; }
+.x-red { color: #fff; }
+
+.x-event .x-event-body { padding: 10px 12px 6px; text-align: center; }
+.x-event-name { margin: 0 0 4px; color: #fff; font-weight: 700; font-size: 15px; line-height: 1.35; }
+.x-event-venue, .x-event-info { margin: 0; color: #a5a8ab; font-size: 12.5px; line-height: 1.45; }
+.x-ev-state { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 11.5px; font-weight: 700; color: #fff; background: #3a3a3a; }
+.x-ev-live { background: #e0262e; }
+.x-ev-upcoming { background: #2fb925; }
+.x-empty { grid-column: 1 / -1; padding: 28px 12px; text-align: center; color: #a5a8ab; background: #1f1f1f; border-radius: 8px; }
+.grid-sentinel { height: 1px; }
+
+/* Cart badge in the header CTA */
+.menu-top-nc [data-cart-count] { display: inline-grid; place-items: center; min-width: 18px; height: 18px; margin-left: 6px; padding: 0 5px; border-radius: 9px; background: #e0262e; color: #fff; font-size: 11px; font-weight: 700; }
+.menu-top-nc [data-cart-count][hidden] { display: none; }
+
+/* Not found */
+.x-page .nf { padding: 60px 0; text-align: center; }
+.x-page .nf h1 { font-size: 28px; margin-bottom: 8px; }
+.x-page .nf p { color: var(--muted); margin-bottom: 16px; }
+.x-page .nf .btn { margin-inline: auto; }
+
+/* Skip link */
+.skip-link { position: absolute; left: 12px; top: -60px; z-index: 1000; background: #2fb925; color: #fff; padding: 8px 12px; border-radius: 4px; font-weight: 600; }
+.skip-link:focus { top: 10px; color: #fff; }
+
+/* Top scorers: team crest + goal counts (not in the scraped CSS) */
+.as-top-players-content-wrapper__body__list__item-score-value { display: flex; align-items: center; gap: 8px; }
+.as-top-players-content-wrapper__body__list__item-score-value > img { width: 1.25rem; height: 1.25rem; border-radius: 50%; object-fit: cover; flex: none; }
+.as-score-info { display: flex; align-items: center; gap: 4px; color: #fff; font: 600 13px/1 Barlow, sans-serif; }
+.as-score-info svg { width: 14px; height: 14px; }
+
+/* Top nav: keep each item on one line */
+.top-bar-navbar-nav .nav-link { white-space: nowrap; }
+
+/* Inner pages render the site title as a div (one h1 per page) — same look as the home h1 */
+.top-bar div.top-bar-title { color: rgb(243, 180, 27); font-family: Barlow; font-size: 16px; font-weight: 700; line-height: 20px; text-transform: uppercase; margin: 0; }
+@media (max-width: 1199.98px) { .top-bar div.top-bar-title { font-size: 12px; } }
+@media (max-width: 991.98px) { .top-bar div.top-bar-title { font-size: 14px; max-width: 248px; } }
+
+/* Restore the outline-only gradient borders: serialization lost the composite keyword. */
+.nav-mobile .nav-item.active .nav-link::before,
+.t-incident-tennis .tib-row-team::before,
+.as-parent-standing-xoilac86 .as-nav-tabs-btn .as-nav-item.active::before {
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box exclude, linear-gradient(#fff 0 0);
+}
+
+/* Uniform (đồng phục) banner runs taller than the 60px shop strip. */
+#header .block-int.x-ad-kit img, .main .block-int.x-ad-kit img { height: auto !important; aspect-ratio: 1330 / 140; }
+#header .ads-header-mobile .block-int.x-ad-kit img, .ads-header-mobile .block-int.x-ad-kit img { height: auto !important; aspect-ratio: 450 / 110; }

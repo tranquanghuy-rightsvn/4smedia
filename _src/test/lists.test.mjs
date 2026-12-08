@@ -7,7 +7,7 @@ import { view } from '../../assets/js/pages/lists.js';
 const db = JSON.parse(readFileSync(new URL('../../assets/data/db.json', import.meta.url)));
 const store = createStore(db, { now: Date.parse(db.anchor + 'T12:00:00+07:00'), storage: null });
 const page = path => view({ store, path, params: path.split('?')[0].split('/').filter(Boolean) });
-const ids = body => [...body.matchAll(/data-mid="(\d+)"/g)].map(x => Number(x[1]));
+const ids = body => [...body.matchAll(/data-fid="(\d+)"/g)].map(x => Number(x[1]));
 
 test('/ket-qua lists only finished matches', () => {
   const body = page('/ket-qua').body, list = ids(body);

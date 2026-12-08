@@ -24,7 +24,7 @@ const ROUTES = [
 export const DESC = 'Lịch thi đấu, tỉ số trực tiếp, livestream và hình ảnh bóng đá, pickleball, tennis, bóng chuyền phong trào Đà Nẵng – 4S Media.';
 
 const missing = () => ({
-  body: str(html`<div class="pt-wrap nf"><h1>Không tìm thấy trang</h1><p>Trang này không tồn tại hoặc đã được chuyển đi.</p><p><a class="btn btn-gold" href="/">Về trang chủ</a></p></div>`),
+  body: str(html`<div class="nf"><h1>Không tìm thấy trang</h1><p>Trang này không tồn tại hoặc đã được chuyển đi.</p><p><a class="btn btn-gold" href="/">Về trang chủ</a></p></div>`),
   title: 'Không tìm thấy trang', active: '',
 });
 

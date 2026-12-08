@@ -47,28 +47,55 @@ export function buttons(m, store, cls = 'btn btn-sm') {
   return out;
 }
 
-const cardIcons = c => html`<span class="mc-cards" aria-label="Thẻ phạt">${c.y ? html`<span class="ycard" title="Thẻ vàng">${c.y}</span>` : ''}${c.r ? html`<span class="rcard" title="Thẻ đỏ">${c.r}</span>` : ''}</span>`;
+import { matchCard as xCard } from '../tpl.js';
 
-export function matchCard(m, store, { ctx = true } = {}) {
-  const h = side(m, 'home', store), a = side(m, 'away', store);
-  const sc = scoreOf(m, store);
-  const btns = buttons(m, store);
-  const hasCards = m.cards && (m.cards.home?.y || m.cards.home?.r || m.cards.away?.y || m.cards.away?.r);
-  const foot = [
-    m.ht ? html`<span>HT ${m.ht[0]}-${m.ht[1]}</span>` : '',
-    sc.detail ? html`<span class="mc-sets">${sc.detail}</span>` : '',
-    hasCards ? html`<span class="mc-cardline">${cardIcons(m.cards.home || {})}<small>Thẻ</small>${cardIcons(m.cards.away || {})}</span>` : '',
-  ].filter(Boolean);
-  return str(html`<article class="mc mc-${sc.state}" data-mid="${m.id}" data-state="${sc.state}" data-sport="${m.sport}" data-date="${m.matchDate || ''}"${m.friendly ? html` data-friendly` : ''}>
-  <header class="mc-top">${ctx ? html`<span class="mc-ctx">${contextLabel(m, store)}</span>` : ''}<span class="mc-when">${dmy(m.matchDate)} · ${m.matchTime || ''}${m.pitch ? ' · ' + m.pitch : ''}</span></header>
-  <div class="mc-body">
-    <span class="mc-team mc-home"><b>${h.name}</b>${crest(h)}</span>
-    <span class="mc-score">${sc.state === 'live' ? html`<em>LIVE</em>` : ''}<strong>${sc.text || 'VS'}</strong>${m.round && !m.friendly ? html`<small>${m.round}</small>` : ''}</span>
-    <span class="mc-team mc-away">${crest(a)}<b>${a.name}</b></span>
-  </div>
-  ${foot.length || btns.length ? html`<footer class="mc-foot"><span class="mc-meta">${foot}</span><span class="mc-btns">${btns}</span></footer>` : ''}
-</article>`);
+export const SP_KEY = { 'bong-da': 'football', tennis: 'tennis', 'bong-chuyen': 'volleyball', pickleball: 'pickleball' };
+const DEF_LEAGUE = '/assets/img/ts/football/competition/default-league.png';
+
+// Team logo or a generated initials badge (data-URI SVG) so the xoilac <img> slot always has art.
+export function teamLogo(s) {
+  if (s.logo) return s.logo;
+  const tone = badgeTone(s.color);
+  const letters = s.name.replace(/^(FC|CLB|AE)\s+/i, '').trim().split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase() || '?';
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="31" fill="${tone.background}"/><text x="32" y="41" font-family="Arial,sans-serif" font-weight="700" font-size="24" fill="${tone.color}" text-anchor="middle">${letters}</text></svg>`;
+  return 'data:image/svg+xml,' + encodeURIComponent(svg);
 }
+
+// Store match -> xoilac card model (tpl.js matchCard).
+export function toX(m, store) {
+  const h = side(m, 'home', store), a = side(m, 'away', store);
+  const t = m.friendly ? null : store.tournament(m.tournamentId);
+  const state = store.matchState(m);
+  const sets = Array.isArray(m.sets) && m.sets.length ? m.sets : null;
+  const won = sets ? setsWon(sets) : null;
+  const sc = sets ? won.map(String) : m.homeScore != null && m.awayScore != null ? [String(m.homeScore), String(m.awayScore)] : null;
+  const pad = r => [...r, '-', '-', '-', '-', '-'].slice(0, 5);
+  const c = m.cards && (m.cards.home || m.cards.away);
+  const acts = buttons(m, store).length ? actLinks(m, store) : [];
+  return {
+    id: m.id, x: 1, sp: SP_KEY[m.sport] || 'football', st: state, on: state === 'live' ? 1 : 0, done: state === 'finished',
+    el: sets ? `Set ${sets.length}` : 'Đang đá', tm: m.matchTime || '',
+    dt: `${m.matchTime || ''} - ${dmy(m.matchDate)}`,
+    lg: m.friendly ? 'Giao hữu' : t?.name || '', ls: m.friendly ? 'Giao hữu' : t?.short || '', ll: t?.logo || DEF_LEAGUE,
+    hid: m.homeTeamId ?? '', aid: m.awayTeamId ?? '', href: `/truc-tiep/${m.id}`,
+    h: [h.name, teamLogo(h)], a: [a.name, teamLogo(a)], bg: m.sport === 'tennis' ? 1 : 0,
+    sc, ht: m.ht ? `${m.ht[0]} - ${m.ht[1]}` : '',
+    cards: c ? [`${m.cards.home?.y || 0} - ${m.cards.away?.y || 0}`, `${m.cards.home?.r || 0} - ${m.cards.away?.r || 0}`] : null,
+    sets: sets ? [pad(sets.map(s => s[0])), pad(sets.map(s => s[1]))] : null, pt: ['', ''], acts,
+  };
+}
+
+// [href, label, kind, external] for the card's action strip.
+export function actLinks(m, store) {
+  const state = store.matchState(m), out = [];
+  if (m.youtubeUrl && (state === 'live' || state === 'upcoming')) out.push([`/truc-tiep/${m.id}`, 'Xem live', state === 'live' ? 'live' : 'watch']);
+  if (m.youtubeUrl && state === 'finished') out.push([`/truc-tiep/${m.id}`, 'Xem lại', 'replay']);
+  if (m.photosUrl && state === 'finished') out.push([m.photosUrl, 'Ảnh trận', 'photo', 1]);
+  return out;
+}
+
+export const matchCard = (m, store) => xCard(toX(m, store));
+export const matchGrid = (list, store) => `<div class="grid-matches_wrapper"><div class="grid-matches">${list.map(m => matchCard(m, store)).join('')}</div></div>`;
 
 export function miniCard(m, store) {
   const h = side(m, 'home', store), a = side(m, 'away', store), sc = scoreOf(m, store);

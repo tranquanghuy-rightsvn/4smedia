@@ -4,6 +4,7 @@
 import { loadStore } from './store.js';
 import { layout } from './ui/layout.js';
 import { initBehaviours } from './ui/behave.js';
+import { initShell } from './ui/shell.js';
 import { resolve, fullTitle } from './routes.js';
 
 const store = await loadStore();
@@ -12,13 +13,14 @@ const shell = document.getElementById('shell');
 function render() {
   const { view, mod } = resolve(store, location.pathname + location.search, location.hash);
   if (view.redirect) return location.replace(view.redirect);
-  shell.innerHTML = layout({ active: view.active ?? location.pathname, sport: view.sport, store }, view.body);
+  shell.innerHTML = layout({ active: view.active ?? location.pathname, sport: view.sport || '', home: view.home, store }, view.body);
   document.title = fullTitle(view.title);
   mod?.mount?.(document.getElementById('view'), { store, refresh: render, go: u => location.assign(u) });
 }
 
 render();
 initBehaviours(document);
+initShell();
 // Keep cart badges in sync when another tab changes the cart.
 addEventListener('storage', e => {
   if (e.key !== '4s.cart') return;

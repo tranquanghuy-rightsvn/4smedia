@@ -121,10 +121,10 @@ const SERVICES = [
 
 function media() {
   return html`<section class="hx-media media-page" id="media" data-floodlit aria-labelledby="hx-media-title">
-    <img class="hx-media-bg" src="/assets/img/v2-stadium.webp" alt="" width="1200" height="800">
+    <img class="hx-media-bg" src="/assets/brand/v2-stadium.webp" alt="" width="1200" height="800">
     <div class="pt-wrap hx-media-grid">
       <div class="hx-media-copy">
-        <img class="hx-media-logo" src="/assets/img/4smedia-logo.webp" alt="4S Media" width="640" height="638">
+        <img class="hx-media-logo" src="/assets/brand/logo.png" alt="4S Media" width="480" height="100">
         <h1 id="hx-media-title">Trọn vẹn từng khoảnh khắc trên sân của bạn</h1>
         <p>4S Media lo phần hình ảnh và dữ liệu để ban tổ chức tập trung vào trận đấu.</p>
         <a class="hx-cta" href="https://zalo.me/0905056188" target="_blank" rel="noopener noreferrer">Liên hệ hợp tác qua Zalo ${icon('arrow')}</a>

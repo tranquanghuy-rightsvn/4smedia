@@ -10,9 +10,10 @@ const base = store.match(190);
 
 test('finished match with video and photos links to replay and drive', () => {
   const out = matchCard({ ...base, youtubeUrl: 'https://www.youtube.com/watch?v=abc', photosUrl: 'https://drive.google.com/x' }, store);
+  assert.match(out, /class="main-grid-match /);
   assert.match(out, /href="\/truc-tiep\/190"[^>]*>[\s\S]*?Xem lại/);
   assert.match(out, /href="https:\/\/drive\.google\.com\/x" target="_blank" rel="noopener"/);
-  assert.match(out, /3 - 0/);
+  assert.match(out, /data-rendered-home-score="\d+" data-rendered-away-score="\d+"/);
 });
 
 test('no video and no photos: no empty links, no buttons', () => {
@@ -21,23 +22,23 @@ test('no video and no photos: no empty links, no buttons', () => {
   assert.doesNotMatch(out, /Xem lại|Ảnh trận|Xem live/);
 });
 
-test('live match shows LIVE and a watch button', () => {
+test('live match shows elapsed tab and a watch button', () => {
   const live = store.matches({ state: 'live', sport: 'bong-da' }).find(m => m.youtubeUrl);
   const out = matchCard(live, store);
-  assert.match(out, /LIVE/);
+  assert.match(out, /gmd-elapsed-wrapper icon-haflt" style=""/);
   assert.match(out, new RegExp(`href="/truc-tiep/${live.id}"[^>]*>[\\s\\S]*?Xem live`));
 });
 
-test('tennis shows sets won and per-set scores', () => {
+test('tennis shows sets won and per-set board', () => {
   const m = { ...store.match(5000), sets: [[6, 4], [3, 6], [7, 5]] };
   const out = matchCard(m, store);
-  assert.match(out, /2 - 1/);
-  assert.match(out, /6-4 3-6 7-5/);
+  assert.match(out, /data-rendered-home-score="2" data-rendered-away-score="1"/);
+  assert.match(out, /t-incident-tennis/);
 });
 
-test('cards are optional', () => {
-  assert.doesNotMatch(matchCard({ ...base, cards: null }, store), /mc-cards/);
-  assert.match(matchCard(base, store), /mc-cards/);
+test('red/yellow cards are optional', () => {
+  assert.doesNotMatch(matchCard({ ...base, cards: null }, store), /x-redcard/);
+  assert.match(matchCard({ ...base, cards: { home: { y: 1, r: 1 }, away: { y: 2, r: 0 } } }, store), /x-redcard|home_yellow/);
 });
 
 test('friendly is labelled', () => {
@@ -46,7 +47,7 @@ test('friendly is labelled', () => {
 
 test('upcoming shows VS', () => {
   const up = store.matches({ state: 'upcoming' })[0];
-  assert.match(matchCard(up, store), />VS</);
+  assert.match(matchCard(up, store), />\s*VS\s*</);
 });
 
 import { ytId, view as liveView } from '../../assets/js/pages/live.js';

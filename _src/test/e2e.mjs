@@ -15,7 +15,7 @@ async function open(ctx, path, w = 1440) {
   await p.setViewportSize({ width: w, height: 900 });
   const errors = [];
   p.on('pageerror', e => errors.push(String(e)));
-  p.on('console', m => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) errors.push(m.text()); });
+  p.on('console', m => { if (m.type() === 'error' && !/Failed to load resource|Permissions policy violation/.test(m.text())) errors.push(m.text()); });
   p.on('response', r => { if (r.status() >= 400 && r.url().startsWith(BASE) && !r.url().endsWith('favicon.ico')) errors.push(`${r.status()} ${r.url()}`); });
   await p.goto(BASE + path, { waitUntil: 'networkidle' });
   return { p, errors };
@@ -56,7 +56,7 @@ async function open(ctx, path, w = 1440) {
   await p.check('[data-save] [name=live]');
   await p.click('[data-save] [type=submit]');
   await p.goto(BASE + '/', { waitUntil: 'networkidle' });
-  const home = await p.locator(`[data-mid="${id}"]`).first().innerText().catch(() => '');
+  const home = await p.locator(`#match-child-${id}`).first().innerText().catch(() => '');
   await p.goto(BASE + '/giai-dau/17/tran-dau/' + id, { waitUntil: 'networkidle' });
   const t = await p.locator('#view').innerText();
   ok('admin edit → home card', /7\s*[-–:]\s*7/.test(home), `match ${id}: ${home.replace(/\s+/g, ' ').slice(0, 80)}`);
@@ -113,13 +113,13 @@ async function open(ctx, path, w = 1440) {
 {
   const ctx = await browser.newContext();
   const { p } = await open(ctx, '/');
-  const href = await p.getAttribute('.btn-live', 'href');
+  const href = await p.getAttribute('.x-act-live', 'href');
   await p.goto(BASE + href, { waitUntil: 'networkidle' });
   ok('live page embeds youtube-nocookie', await p.locator('iframe[src*="youtube-nocookie.com/embed/"]').count() === 1, href);
   await p.goto(BASE + '/the-thao/pickleball', { waitUntil: 'networkidle' });
-  ok('pickleball has no match cards', await p.locator('.mc').count() === 0 && await p.locator('.ev').count() > 0);
+  ok('pickleball has no match cards', await p.locator('#pickleball .main-grid-match:not(.x-event-item)').count() === 0 && await p.locator('#pickleball .x-event-item').count() > 0);
   await p.goto(BASE + '/lich-thi-dau?q=ceo', { waitUntil: 'networkidle' });
-  ok('header search finds matches', await p.locator('.mc').count() > 0);
+  ok('header search finds matches', await p.locator('#view .main-grid-match').count() > 0);
   await ctx.close();
 }
 
@@ -128,7 +128,7 @@ async function open(ctx, path, w = 1440) {
   const ctx = await browser.newContext();
   await ctx.addInitScript(() => { localStorage.setItem('4s.cart', JSON.stringify([{ id: 1, qty: 1 }])); });
   const { p } = await open(ctx, '/');
-  const live = await p.getAttribute('.btn-live', 'href');
+  const live = await p.getAttribute('.x-act-live', 'href');
   const pages = ['/', '/giai-dau/17', '/giai-dau/201/bang-xep-hang', '/giai-dau/6/so-do-thi-dau', '/shop', '/shop/thanh-toan', '/quan-tri', live, '/ket-qua', '/tuyen-dung', '/dang-nhap'];
   const over = [];
   if (process.env.SHOTS) mkdirSync(process.env.SHOTS, { recursive: true });

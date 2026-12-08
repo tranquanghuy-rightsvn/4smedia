@@ -24,7 +24,7 @@ const IMG = {};
 export const setImages = m => Object.assign(IMG, m);
 export const img = u => IMG[u] || u;
 
-export const BRAND = { name: '4S Media', logo: '/assets/img/4s-mark.webp', full: '/assets/img/4smedia-logo.webp', first: '4S ', strong: 'MEDIA', tag: 'Trọn vẹn từng khoảnh khắc' };
+export const BRAND = { name: '4S Media', logo: '/assets/brand/4s-mark.png', full: '/assets/brand/logo.png', first: '4S ', strong: 'MEDIA', tag: 'Trọn vẹn từng khoảnh khắc' };
 
 // ---------- icons ----------
 const ICON = {
