@@ -79,3 +79,15 @@
 /* Uniform (đồng phục) banner runs taller than the 60px shop strip. */
 #header .block-int.x-ad-kit img, .main .block-int.x-ad-kit img { height: auto !important; aspect-ratio: 1330 / 140; }
 #header .ads-header-mobile .block-int.x-ad-kit img, .ads-header-mobile .block-int.x-ad-kit img { height: auto !important; aspect-ratio: 450 / 110; }
+
+/* Photo albums (Google Drive) */
+.x-page .ph { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: var(--r); overflow: hidden; background: var(--pitch); }
+.x-page .ph img { width: 100%; height: 100%; object-fit: cover; transition: transform .3s; }
+.x-page .ph:hover img { transform: scale(1.03); }
+.x-page .ph::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 45%, rgba(0,0,0,.75)); }
+.x-page .ph-open { position: absolute; left: 10px; bottom: 10px; z-index: 1; display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 6px; background: #2FB925; color: #fff; font-size: 13px; font-weight: 700; }
+.x-page .ph-open svg, .x-ph-badge svg { width: 16px; height: 16px; }
+.x-page .ph-score { position: absolute; right: 10px; top: 10px; z-index: 1; padding: 3px 9px; border-radius: 6px; background: rgba(0,0,0,.75); color: #fff; font: 700 15px/1.2 Barlow, sans-serif; font-variant-numeric: tabular-nums; }
+.x-photos .post-item-image a { position: relative; display: block; height: 100%; }
+.x-ph-badge { position: absolute; left: 10px; bottom: 10px; display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px; border-radius: 6px; background: #2FB925; color: #fff; font-size: 12px; font-weight: 700; }
+.x-photos .caption svg { width: 18px; height: 18px; color: #2FB925; flex: none; }

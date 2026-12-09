@@ -6,6 +6,8 @@ import { I } from '../ui/icons.js';
 import { SPORTS, IMG, sportBySlug } from '../ui/layout.js';
 import { toX, side, teamLogo } from '../ui/match.js';
 import { titleArrow } from './home-copy.js';
+import { albums } from './lists.js';
+import { html, str, icon } from '../html.js';
 
 const DEF_LEAGUE = '/assets/img/ts/football/competition/default-league.png';
 const FILTERS = ['now', 'hot', 'commentator', 'today', 'tomorrow', 'all'];
@@ -130,7 +132,6 @@ function slider(store) {
   }).join(' ')} </div> <div class="horiMatchControls"> <button id="prevHoriMatchBtn" disabled="" aria-label="Trước"> ${I.arrow} </button> <button id="nextHoriMatchBtn" aria-label="Sau"> ${I.arrow} </button> </div> </div> </div> </div>`;
 }
 
-const filterRow = (s, c, on) => `<div class="filter-row${on ? ' active' : ''}" id="filter-${s.key}"> <ul class="list-filter"> <li class="live_indicator-bg"> <a href="#" class="now" data-filter="now"> <img src="${IMG}/front/live-indicator.svg" alt="Live"> <span class="num">${c.now}</span> </a> </li> <li> <a href="#" class="hot" data-filter="hot"> <img src="${IMG}/front/fire.svg" alt=""> <span class="pc">Trận Hot</span> <span class="sp">Hot</span> <span class="num">${c.hot}</span> </a> </li> <li> <a href="#" class="commentator" data-filter="commentator"> <img src="${IMG}/front/mic.svg" alt=""> <span class="pc">Có livestream</span> <span class="sp">Live</span> <span class="num">${c.commentator}</span> </a> </li> <li> <a href="#" class="today" data-filter="today"> <img src="${IMG}/front/calendar.svg" alt=""> Hôm nay <span class="num">${c.today}</span></a> </li> <li> <a href="#" class="tomorrow" data-filter="tomorrow"> <img src="${IMG}/front/calendar.svg" alt=""> Ngày mai <span class="num">${c.tomorrow}</span> </a> </li> <li><a href="#" class="active all" data-filter="all"> <img src="${IMG}/front/all.svg" alt=""> Tất cả <span class="num">${c.all}</span></a> </li> </ul> </div>`;
 
 const opt = (s, [id, name, img, n], active) => `<div class="custom-dropdown-option${active ? ' active' : ''}" data-sport="${s}" data-value="${esc(id)}"> <div class="league-name"> <img src="${esc(img)}" alt="" loading="lazy"> <span>${esc(name)}</span> </div> <span class="count"> <span class="count-num">${n}</span> </span> </div>`;
 const topRow = (s, D, on) => {
@@ -149,14 +150,22 @@ function right(store, D) {
   return `<div class="home-live-right"> <div class="features-app"><div class="api-sport api-sport-xoilac86"><div class="as-features-layout as-features-layout-xoilac86"><div class="as-features-layout__component as-features-layout__component-Standing"><div class="as-standing-page as-standing-page-xoilac86" data-sid="${c[0]}"><div class="as-standing-page__header"><span class="as-standing-page__header--title">Bảng xếp hạng</span><div class="as-standing-page__header--season"><div class="as-dropdown-toggle" data-dd="league"><div class="as-dropdown-toggle__select">${asHead(c[2], c[1], false, I)}<!----></div></div></div></div>${standingBody(standingFor(store, t), 'all', false, I)}</div></div></div></div></div> </div>`;
 }
 
-function left(store, D, sport) {
+function left(store) {
   const ts = store.tournaments();
-  return `<div class="home-live-left"> <div class="page_bars-left"> ${SPORTS.map(s => filterRow(s, D.counts[s.key], s.slug === sport)).join(' ')} </div> <div class="home-league"> <div class="title_box mb-3"> <h4> <a href="/giai-dau">GIẢI ĐẤU CHÍNH</a> </h4> </div> <div id="home-league-list" class="league-list"> ${ts.map(t => `<a href="/giai-dau/${t.id}" class="league-item" title="${esc(t.name)}"> <img src="${esc(tLogo(t))}" alt="" loading="lazy"> <span class="league-name">${esc(t.short || t.name)}</span> </a>`).join(' ')} </div> </div> </div>`;
+  return `<div class="home-live-left"> <div class="home-league"> <div class="title_box mb-3"> <h4> <a href="/giai-dau">GIẢI ĐẤU CHÍNH</a> </h4> </div> <div id="home-league-list" class="league-list"> ${ts.map(t => `<a href="/giai-dau/${t.id}" class="league-item" title="${esc(t.name)}"> <img src="${esc(tLogo(t))}" alt="" loading="lazy"> <span class="league-name">${esc(t.short || t.name)}</span> </a>`).join(' ')} </div> </div> </div>`;
 }
 
 function highlights(store) {
   const hl = store.highlights().slice(0, 4);
   return `<section class="highlights_box row"> <div class="col-md-12"> <div class="title_box mb-3"> <h4>Video Highlight</h4> ${titleArrow('/highlight')} </div> <div class="panel highlights_box-panel"> <div class="panel__body"> <div class="row highlights_box-items"> ${hl.map(h => { const img = `https://i.ytimg.com/vi/${h.youtubeId}/hqdefault.jpg`, href = `/highlight#hl-${h.id}`; return `<div class="col-lg-3 link highlights_box-item"> <div class="post-item-video"> <div class="post-item-image" style="background-image: url(${img});background-repeat: no-repeat;background-position: center;background-size: cover;"> <a href="${href}"> <img src="${img}" class="img-responsive img-post lazy" alt="${esc(h.title)}" style="opacity: 0;visibility: hidden;"> <div class="overlay"></div> </a> </div> <div class="caption"> <a href="${href}"> <span class="title_name">${esc(h.title)}</span> ${I.play} </a> </div> </div> </div>`; }).join(' ')} </div> </div> </div> </div> </section>`;
+}
+
+// Photo albums (Google Drive) in the same card layout as the highlights row.
+function photos(store) {
+  const list = albums(store).slice(0, 4);
+  if (!list.length) return '';
+  const cam = str(html`${icon('photo')}`);
+  return `<section class="highlights_box row x-photos"> <div class="col-md-12"> <div class="title_box mb-3"> <h4>Ảnh trận đấu</h4> ${titleArrow('/anh')} </div> <div class="panel highlights_box-panel"> <div class="panel__body"> <div class="row highlights_box-items"> ${list.map(a => `<div class="col-lg-3 link highlights_box-item"> <div class="post-item-video"> <div class="post-item-image" style="background-image: url(${a.cover});background-repeat: no-repeat;background-position: center;background-size: cover;"> <a href="${esc(a.url)}" target="_blank" rel="noopener" aria-label="Xem ảnh ${esc(a.title)} trên Google Drive"> <img src="${a.cover}" class="img-responsive img-post lazy" alt="" style="opacity: 0;visibility: hidden;"> <div class="overlay"></div> <span class="x-ph-badge">${cam} Drive</span> </a> </div> <div class="caption"> <a href="${esc(a.url)}" target="_blank" rel="noopener"> <span class="title_name">${esc(a.title)}${a.score ? ' · ' + esc(a.score) : ''}</span> ${cam} </a> </div> </div> </div>`).join(' ')} </div> </div> </div> </div> </section>`;
 }
 
 export function view({ store, params = [] }) {
@@ -166,7 +175,7 @@ export function view({ store, params = [] }) {
   if (!s) return null;
   const D = homeData(store);
   const body = `${slider(store)}
-<div class="container main pt-0"> <div class="content_page" role="document"> <main id="view" tabindex="-1"> <section id="matches" class="matches-section matches"> <div class="events_box row-grid as-hide-popup-chat"> ${left(store, D, slug)} <div class="home-live-center"> <div class="main-page"> <div class="page_bars-top"> ${SPORTS.map(x => topRow(x, D, x.slug === slug)).join(' ')} </div> <div class="panel"> <div class="panel__body"> <div class="tab-content"> ${SPORTS.map(x => pane(x, D, x.slug === slug)).join(' ')} </div> ${I.sprite} </div> </div> </div> </div> ${right(store, D)} </div> </section> ${highlights(store)} </main> </div> </div>`;
+<div class="container main pt-0"> <div class="content_page" role="document"> <main id="view" tabindex="-1"> <section id="matches" class="matches-section matches"> <div class="events_box row-grid as-hide-popup-chat"> ${left(store)} <div class="home-live-center"> <div class="main-page"> <div class="page_bars-top"> ${SPORTS.map(x => topRow(x, D, x.slug === slug)).join(' ')} </div> <div class="panel"> <div class="panel__body"> <div class="tab-content"> ${SPORTS.map(x => pane(x, D, x.slug === slug)).join(' ')} </div> ${I.sprite} </div> </div> </div> </div> ${right(store, D)} </div> </section> ${highlights(store)} ${photos(store)} </main> </div> </div>`;
   const title = sub ? `${s.name} trực tiếp hôm nay` : null;
   return { body, home: true, sport: slug, active: sub ? `/the-thao/${slug}` : '/', title };
 }
@@ -223,12 +232,6 @@ export function mount(root, { store }) {
     }, { rootMargin: '200px' });
     observer.observe(sentinel);
   };
-  $$('.list-filter a').forEach(a => a.addEventListener('click', e => {
-    e.preventDefault();
-    const row = a.closest('.filter-row'), key = row.id.replace('filter-', '');
-    $$('a', row).forEach(x => x.classList.toggle('active', x === a));
-    renderChunks(key, D.lists[key][a.dataset.filter] || []);
-  }));
   $$('.btn-loadmore').forEach(b => b.addEventListener('click', e => {
     e.preventDefault();
     const key = b.dataset.sport, page = +b.dataset.page, n = +b.dataset.number, all = D.lists[key].all;
@@ -247,7 +250,6 @@ export function mount(root, { store }) {
     $('img', trig).src = $('.league-name img', o)?.getAttribute('src') || `${IMG}/league.svg`;
     $('.custom-dropdown-content', row).classList.remove('show-dropdown');
     $$('.custom-dropdown-option', row).forEach(x => x.classList.toggle('active', x.dataset.value === o.dataset.value));
-    $$('.list-filter a').forEach(x => x.classList.remove('active'));
     const v = o.dataset.value;
     renderChunks(key, D.lists[key].all.filter(id => v === 'all' || (D.m[id].ev ? String(D.m[id].t.id) === v : D.m[id].tid === v)));
   }));

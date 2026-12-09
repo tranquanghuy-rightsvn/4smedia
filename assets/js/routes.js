@@ -14,7 +14,7 @@ const ROUTES = [
   [/^\/$|^\/the-thao\/[^/]+$/, home],
   [/^\/truc-tiep\/[^/]+$/, live],
   [/^\/(giai-dau|cau-lac-bo)(\/|$)/, tournament],
-  [/^\/(lich-thi-dau|ket-qua|bang-xep-hang|giao-huu|highlight|truyen-thong)$/, lists],
+  [/^\/(lich-thi-dau|ket-qua|bang-xep-hang|giao-huu|highlight|anh|truyen-thong)$/, lists],
   [/^\/shop(\/|$)/, shop],
   [/^\/tuyen-dung(\/|$)/, jobs],
   [/^\/quan-tri$/, admin],

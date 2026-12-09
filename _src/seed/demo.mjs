@@ -132,7 +132,7 @@ export const HIGHLIGHTS = [
   ['bong-chuyen', '9kdKdTsQ9Qs', 'Nhật Bản – Việt Nam: màn trình diễn của Thanh Thúy', -18],
 ].map(([sport, youtubeId, title, day], i) => ({ id: i + 1, sport, youtubeId, title, day }));
 
-// Products: art is drawn by _src/seed/shop-art.mjs into /assets/img/shop/{art}.svg
+// Products: real photos (square-cropped) at /assets/img/shop/{slug}.webp
 export const PRODUCTS = [
   ['bong-da', 'bong-da-san-7-pro', 'Bóng đá sân 7 4S Pro số 5', 450000, 389000, 'ball-football', 'Bóng khâu máy, vỏ PU chống nước, đạt chuẩn thi đấu sân cỏ nhân tạo.'],
   ['bong-da', 'giay-tf-strike', 'Giày đá bóng TF Strike', 890000, null, 'shoe', 'Đế TF cao su đúc, đinh dăm bám sân, form ôm chân người Việt.'],
@@ -141,15 +141,15 @@ export const PRODUCTS = [
   ['bong-da', 'bo-coc-tap-12', 'Bộ cọc và nấm tập luyện (12 món)', 260000, 215000, 'cones', 'Dụng cụ tập phản xạ, chuyền bóng, chạy chỗ cho đội phong trào.'],
   ['pickleball', 'vot-pickleball-carbon', 'Vợt Pickleball Carbon T700 16mm', 1850000, 1590000, 'paddle', 'Mặt carbon T700 tạo xoáy, lõi tổ ong 16mm kiểm soát tốt.'],
   ['pickleball', 'bong-pickleball-outdoor', 'Bóng Pickleball Outdoor 40 lỗ (hộp 6)', 320000, null, 'ball-pickle', 'Bóng thi đấu ngoài trời, độ nảy ổn định.'],
-  ['pickleball', 'tui-vot-pickleball', 'Túi đựng vợt Pickleball 2 ngăn', 490000, 420000, 'bag', 'Ngăn giày riêng, chống nước, quai đeo êm.'],
+  ['pickleball', 'combo-vot-pickleball', 'Combo vợt Pickleball + 2 bóng', 990000, 850000, 'combo', 'Vợt mặt sợi thủy tinh, cán bọc êm, kèm 2 bóng thi đấu ngoài trời. Phù hợp người mới chơi.'],
   ['tennis', 'vot-tennis-285g', 'Vợt Tennis Graphite 285g', 2650000, null, 'racket', 'Khung graphite, cân bằng nhẹ đầu, hợp người chơi phong trào.'],
   ['tennis', 'bong-tennis-hop-4', 'Bóng Tennis thi đấu (hộp 4)', 180000, 159000, 'ball-tennis', 'Bóng nỉ cao cấp, áp suất chuẩn ITF.'],
-  ['tennis', 'cuoc-tennis-poly', 'Cước Tennis Poly 1.25mm', 250000, null, 'string', 'Cước poly cho cú đánh xoáy mạnh, bền.'],
+  ['tennis', 'combo-vot-tennis', 'Combo vợt Tennis tập luyện + 2 bóng', 1290000, 1090000, 'combo', 'Vợt khung nhôm nhẹ, đã căng cước sẵn, kèm 2 bóng tập. Hợp người mới chơi phong trào.'],
   ['bong-chuyen', 'bong-chuyen-thi-dau', 'Bóng chuyền thi đấu da PU', 590000, 499000, 'ball-volley', 'Da PU mềm, cảm giác bóng tốt khi chuyền và đập.'],
   ['bong-chuyen', 'luoi-bong-chuyen', 'Lưới bóng chuyền tiêu chuẩn', 650000, null, 'net', 'Lưới dù sợi PE, có cáp thép, dài 9,5m.'],
   ['bong-chuyen', 'bao-goi-bong-chuyen', 'Bảo vệ gối bóng chuyền (đôi)', 210000, 175000, 'knee', 'Đệm mút dày, co giãn 4 chiều.'],
   ['bong-da', 'binh-nuoc-4s', 'Bình nước thể thao 4S 750ml', 120000, null, 'bottle', 'Nhựa Tritan không BPA, nắp bật một tay.'],
-].map(([sport, slug, name, price, salePrice, art, desc], i) => ({ id: i + 1, slug, sport, name, price, salePrice, image: `/assets/img/shop/${art}.svg`, art, desc, stock: 10 + (i * 7) % 40 }));
+].map(([sport, slug, name, price, salePrice, _kind, desc], i) => ({ id: i + 1, slug, sport, name, price, salePrice, image: `/assets/img/shop/${slug}.webp`, desc, stock: 10 + (i * 7) % 40 }));
 
 export const JOBS = [
   { slug: 'quay-phim-livestream', title: 'Quay phim livestream bóng đá', type: 'Bán thời gian', place: 'Đà Nẵng', salary: '350.000đ – 500.000đ / buổi',

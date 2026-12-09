@@ -56,7 +56,11 @@ const db = {
   anchor: S.ANCHOR,
   admin: S.ADMIN,
   sports: S.SPORTS,
-  tournaments: [...football, ...setT, ...pickle],
+  tournaments: [...football, ...setT, ...pickle].map(t => {
+    const local = kind => readdirSync(new URL('assets/img/tournaments/', root)).find(f => f.startsWith(`${t.id}-${kind}.`));
+    const c = local('cover'), l = local('logo');
+    return { ...t, cover: t.cover || (c && `/assets/img/tournaments/${c}`), logo: t.logo || (l && `/assets/img/tournaments/${l}`) };
+  }),
   friendlies: S.FRIENDLIES.map(dated),
   highlights: S.HIGHLIGHTS.map(({ day, ...h }) => ({ ...h, date: at(day) })),
   products: S.PRODUCTS.map(({ art, ...p }) => p),
@@ -65,6 +69,6 @@ const db = {
 };
 
 mkdirSync(new URL('assets/img/shop/', root), { recursive: true });
-for (const art of new Set([...S.PRODUCTS.map(p => p.art), ...S.BANNERS.map(b => b.art)])) writeFileSync(new URL(`assets/img/shop/${art}.svg`, root), drawArt(art));
+for (const art of new Set(S.BANNERS.map(b => b.art).filter(Boolean))) writeFileSync(new URL(`assets/img/shop/${art}.svg`, root), drawArt(art));
 writeFileSync(new URL('assets/data/db.json', root), JSON.stringify(db));
 console.log('db.json', db.tournaments.length, 'tournaments,', db.friendlies.length, 'friendlies,', db.products.length, 'products');

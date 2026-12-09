@@ -45,7 +45,7 @@ function page(path, view) {
 }
 
 // ---- route list ----
-const paths = new Set(['/', '/lich-thi-dau', '/ket-qua', '/bang-xep-hang', '/giao-huu', '/highlight', '/truyen-thong',
+const paths = new Set(['/', '/lich-thi-dau', '/ket-qua', '/bang-xep-hang', '/giao-huu', '/highlight', '/anh', '/truyen-thong',
   '/giai-dau', '/cau-lac-bo', '/shop', '/shop/gio-hang', '/shop/thanh-toan', '/shop/dat-hang-thanh-cong',
   '/tuyen-dung', '/quan-tri', '/dang-nhap', '/dang-ky', '/quen-mat-khau']);
 for (const s of store.sports) if (s.slug !== 'bong-da') paths.add('/the-thao/' + s.slug);

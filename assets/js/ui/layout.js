@@ -18,13 +18,13 @@ export const sportBySlug = s => SPORTS.find(x => x.slug === s);
 
 export const NAV = [
   ['lich-thi-dau', '/lich-thi-dau', 'Lịch Thi Đấu'], ['ket-qua', '/ket-qua', 'Kết Quả'], ['bxh', '/bang-xep-hang', 'BXH'],
-  ['giai-dau', '/giai-dau', 'Giải Đấu'], ['giao-huu', '/giao-huu', 'Giao Hữu'], ['highlight', '/highlight', 'Highlight'],
+  ['giai-dau', '/giai-dau', 'Giải Đấu'], ['giao-huu', '/giao-huu', 'Giao Hữu'], ['highlight', '/highlight', 'Highlight'], ['anh', '/anh', 'Xem Ảnh'],
   ['shop', '/shop', 'Shop Thể Thao'], ['tuyen-dung', '/tuyen-dung', 'Tuyển Dụng'],
 ];
 const MNAV = [
   ['/', 'trang-chu', 'Trang chủ'], ['/lich-thi-dau', 'lich-thi-dau', 'Lịch thi đấu'], ['/ket-qua', 'kqbd', 'Kết quả'],
   ['/bang-xep-hang', 'bang-xep-hang', 'Bảng xếp hạng'], ['/giai-dau', 'livescore', 'Giải đấu'], ['/giao-huu', 'lich-thi-dau', 'Giao hữu'],
-  ['/highlight', 'highlight', 'Highlight'], ['/truyen-thong', 'tin-tuc', 'Truyền thông'], ['/shop', 'lich-thi-dau', 'Shop thể thao'],
+  ['/highlight', 'highlight', 'Highlight'], ['/anh', 'highlight', 'Xem ảnh'], ['/truyen-thong', 'tin-tuc', 'Truyền thông'], ['/shop', 'lich-thi-dau', 'Shop thể thao'],
   ['/tuyen-dung', 'tin-tuc', 'Tuyển dụng'], ['/dang-nhap', 'trang-chu', 'Đăng nhập'],
 ];
 const SOCIAL = ['messages', 'facebook', 'twitter', 'behance', 'flickr', 'scoop', 'tumblr', 'okru', 'issuu', 'instagram'];

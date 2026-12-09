@@ -1,7 +1,8 @@
-// /lich-thi-dau, /ket-qua, /bang-xep-hang, /giao-huu, /highlight, /truyen-thong
+// /lich-thi-dau, /ket-qua, /bang-xep-hang, /giao-huu, /highlight, /anh, /truyen-thong
 import { model, setImages, img as teamImg, fold } from '../render.js';
 import { html, str, safe, icon, dmyy } from '../html.js';
-import { crest, matchCard, side } from '../ui/match.js';
+import { crest, matchCard, side, scoreOf, contextLabel } from '../ui/match.js';
+import { ytId } from './live.js';
 
 const queryOf = (path, query) => query || Object.fromEntries(new URLSearchParams((path || '').split('?')[1] || ''));
 const sportOk = (store, s) => store.sports.some(x => x.slug === s) ? s : null;
@@ -13,10 +14,10 @@ function title(h1, lead) {
 }
 
 // Sport chips as links that keep the other query params.
-function sportChips(store, base, q) {
+function sportChips(store, base, q, withPickle = false) {
   const link = slug => { const p = new URLSearchParams(q); slug ? p.set('mon', slug) : p.delete('mon'); const s = p.toString(); return base + (s ? '?' + s : ''); };
   const cur = sportOk(store, q.mon);
-  return html`<nav class="chips" aria-label="Lọc theo môn"><a class="chip" href="${link(null)}"${!cur ? safe(' aria-current="page"') : ''}>Tất cả</a>${store.sports.filter(s => s.slug !== 'pickleball').map(s => html`<a class="chip" href="${link(s.slug)}"${cur === s.slug ? safe(' aria-current="page"') : ''}>${icon(s.slug)}${s.name}</a>`)}</nav>`;
+  return html`<nav class="chips" aria-label="Lọc theo môn"><a class="chip" href="${link(null)}"${!cur ? safe(' aria-current="page"') : ''}>Tất cả</a>${store.sports.filter(s => withPickle || s.slug !== 'pickleball').map(s => html`<a class="chip" href="${link(s.slug)}"${cur === s.slug ? safe(' aria-current="page"') : ''}>${icon(s.slug)}${s.name}</a>`)}</nav>`;
 }
 
 function byDate(list, store, newestFirst) {
@@ -110,6 +111,33 @@ function highlights(store, q) {
     ${list.length ? '' : empty('Chưa có highlight.')}</div>`;
 }
 
+// Photo albums live on Google Drive: one per finished match with photos, one per pickleball event.
+const FALLBACK = ['/assets/brand/hero-s7-dem.webp', '/assets/brand/v2-stadium.webp'];
+export function albums(store, sport) {
+  const ms = store.matches({ state: 'finished' }).filter(m => m.photosUrl && (!sport || m.sport === sport)).map((m, i) => {
+    const t = store.tournament(m.tournamentId), y = ytId(m.youtubeUrl || '');
+    return { id: 'm' + m.id, url: m.photosUrl, date: m.matchDate, sport: m.sport, where: contextLabel(m, store),
+      title: `${side(m, 'home', store).name} vs ${side(m, 'away', store).name}`, score: scoreOf(m, store)?.text || '',
+      cover: y ? `https://i.ytimg.com/vi/${y}/hqdefault.jpg` : t?.cover || FALLBACK[i % 2] };
+  });
+  const ev = (!sport || sport === 'pickleball') ? store.tournaments('pickleball').filter(t => t.photosUrl).map((t, i) => {
+    const y = ytId(t.watchUrl || '');
+    return { id: 't' + t.id, url: t.photosUrl, date: t.endDate || t.startDate, sport: 'pickleball', where: 'Pickleball',
+      title: t.name, score: '', cover: y ? `https://i.ytimg.com/vi/${y}/hqdefault.jpg` : FALLBACK[i % 2] };
+  }) : [];
+  return [...ms, ...ev].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+}
+export const albumCard = (a, store) => html`<li class="ph-item"><a class="ph" href="${a.url}" target="_blank" rel="noopener" aria-label="Xem ảnh ${a.title} trên Google Drive"><img src="${a.cover}" alt="" width="480" height="270" loading="lazy">${a.score ? html`<span class="ph-score">${a.score}</span>` : ''}<span class="ph-open">${icon('photo')} Xem ảnh trên Drive</span></a><p class="hl-copy"><b>${a.title}</b><small>${a.where} · ${dmyy(a.date)}</small></p></li>`;
+
+function photos(store, q) {
+  const sport = sportOk(store, q.mon) || undefined;
+  const list = albums(store, sport);
+  return html`<div class="pt-wrap list-page">${title('Xem ảnh', 'Ảnh trận đấu, ảnh đội và ảnh trao giải được lưu trên Google Drive. Bấm vào album để mở thư mục ảnh.')}
+    ${sportChips(store, '/anh', q, true)}
+    <ul class="hl-grid ph-grid">${list.map(a => albumCard(a, store))}</ul>
+    ${list.length ? '' : empty('Chưa có album ảnh.')}</div>`;
+}
+
 const SERVICES = [
   ['Livestream bóng đá và sự kiện', 'Nhiều góc máy, đồ họa tỉ số trực tiếp, phát lên YouTube và Facebook.'],
   ['Chụp hình thể thao', 'Ảnh trận đấu, ảnh đội, ảnh trao giải giao trong ngày.'],
@@ -139,6 +167,7 @@ const PAGES = {
   'bang-xep-hang': ['Bảng xếp hạng', standings, '/bang-xep-hang'],
   'giao-huu': ['Giao hữu', friendlies, '/giao-huu'],
   highlight: ['Highlight', highlights, '/highlight'],
+  anh: ['Xem ảnh', photos, '/anh'],
   'truyen-thong': ['Truyền thông', () => media(), '/truyen-thong'],
 };
 
