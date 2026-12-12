@@ -3,7 +3,7 @@
 // links; admin manages everything else; root also manages accounts (in the CMS).
 import { html, str, safe, icon, dmy, money } from '../html.js';
 import { side } from '../ui/match.js';
-import { reloadStore } from '../store.js';
+import { reloadStore, MATCH_MINUTES } from '../store.js';
 import { CMS_URL } from '../config.js';
 
 const RANK = { editor: 1, admin: 2, root: 3 };
@@ -13,12 +13,12 @@ const TABS = [
   ['shop', 'Sản phẩm', 'admin'], ['don-hang', 'Đơn hàng', 'admin'], ['tuyen-dung', 'Tuyển dụng', 'admin'],
   ['highlight', 'Highlight', 'admin'], ['banner', 'Banner', 'admin'], ['tin-tuc', 'Tin tức', 'editor'], ['tai-khoan', 'Tài khoản', 'root'],
 ];
-const STATES = [['', 'Mọi trạng thái'], ['live', 'Đang diễn ra'], ['upcoming', 'Sắp diễn ra'], ['finished', 'Đã kết thúc'], ['unplayed', 'Chưa cập nhật']];
+// Match state is derived from date + time (store.clockState); admin only edits the schedule.
+const STATES = [['', 'Mọi trạng thái'], ['live', 'Đang diễn ra'], ['upcoming', 'Sắp diễn ra'], ['finished', 'Đã kết thúc']];
 const STATE_TXT = Object.fromEntries(STATES);
 const EV_TYPES = [['goal', 'Bàn thắng'], ['yellow', 'Thẻ vàng'], ['red', 'Thẻ đỏ']];
 const ORDER_ST = [['new', 'Mới'], ['confirmed', 'Đã xác nhận'], ['shipping', 'Đang giao'], ['done', 'Hoàn tất'], ['cancelled', 'Huỷ']];
 const sel = (a, b) => (String(a ?? '') === String(b ?? '') ? safe(' selected') : '');
-const chk = v => (v ? safe(' checked') : '');
 const can = (u, min) => !!u && (RANK[u.role] || 0) >= RANK[min];
 const sportName = (store, slug) => store.sports.find(s => s.slug === slug)?.name || slug;
 const isSets = m => Array.isArray(m.sets) || ['tennis', 'bong-chuyen'].includes(m.sport);
@@ -102,9 +102,6 @@ function drawer(store, m, state) {
   return html`<div class="adm-drawer" role="dialog" aria-modal="true" aria-labelledby="adm-dh"><div class="adm-drawer-bg" data-close-edit></div>
   <form class="co-form adm-panel" data-save="${m.id}"><header class="adm-dhead"><h2 id="adm-dh">${side(m, 'home', store).name} – ${side(m, 'away', store).name}</h2><button class="cl-x" type="button" data-close-edit aria-label="Đóng">${icon('close')}</button></header>
   <p class="adm-note">${m.friendly ? 'Giao hữu: không có thẻ, không tính điểm và vua phá lưới.' : store.tournament(m.tournamentId)?.name || ''}</p>
-  <fieldset><legend>Trạng thái</legend>
-    <label><span>Trạng thái</span><select name="status">${['Sắp diễn ra', 'Đang diễn ra', 'Đã kết thúc'].map(s => html`<option${sel(m.status, s)}>${s}</option>`)}</select></label>
-    <label class="radio"><input type="checkbox" name="live"${chk(m.live)}><span><b>Đang phát trực tiếp</b><small>Hiện nhãn LIVE và đưa lên đầu trang chủ</small></span></label></fieldset>
   ${sets ? html`<fieldset><legend>Tỉ số set</legend><div class="adm-sets">${setRows.map((s, i) => html`<label><span>Set ${i + 1}</span><span class="adm-pair"><input name="s${i}a" type="number" min="0" max="99" value="${s[0] ?? ''}" aria-label="Set ${i + 1} đội 1"><input name="s${i}b" type="number" min="0" max="99" value="${s[1] ?? ''}" aria-label="Set ${i + 1} đội 2"></span></label>`)}</div><small class="hint">Để trống set chưa đánh.</small></fieldset>`
     : html`<fieldset><legend>Tỉ số</legend><div class="adm-grid2">
       <label><span>${side(m, 'home', store).name}</span><input name="homeScore" type="number" min="0" value="${m.homeScore ?? ''}"></label><label><span>${side(m, 'away', store).name}</span><input name="awayScore" type="number" min="0" value="${m.awayScore ?? ''}"></label>
@@ -117,6 +114,7 @@ function drawer(store, m, state) {
     <p class="adm-actions">${EV_TYPES.map(([k, n]) => html`<button class="btn btn-sm" type="button" data-ev-add="${k}">+ ${n}</button>`)}</p></fieldset>` : ''}
   <fieldset><legend>Lịch và link</legend><div class="adm-grid2">
     <label><span>Ngày</span><input name="matchDate" type="date" value="${m.matchDate || ''}"></label><label><span>Giờ</span><input name="matchTime" type="time" value="${m.matchTime || ''}"></label></div>
+    <small class="hint">Trạng thái trên website tự tính theo ngày giờ này: tới giờ là "Đang diễn ra", sau ${MATCH_MINUTES} phút là "Đã kết thúc".</small>
     <label><span>Sân</span><input name="pitch" value="${m.pitch || ''}"></label>
     <label><span>Link YouTube (xem live / xem lại)</span><input name="youtubeUrl" type="url" value="${m.youtubeUrl || ''}" placeholder="https://www.youtube.com/watch?v=..."></label>
     <label><span>Link ảnh trận đấu (Google Drive)</span><input name="photosUrl" type="url" value="${m.photosUrl || ''}" placeholder="https://drive.google.com/..."></label></fieldset>
@@ -131,7 +129,7 @@ export const cleanUrl = (v, local = false) => { v = String(v || '').trim(); retu
 // Drawer form → PATCH body for /api/admin/matches/:id (and store.saveMatch in the demo).
 export function readMatchForm(fd, m) {
   const g = k => fd.get(k);
-  const patch = { id: m.id, status: g('status'), live: fd.has('live'), pitch: (g('pitch') || '').trim(), youtubeUrl: cleanUrl(g('youtubeUrl')), photosUrl: cleanUrl(g('photosUrl')) };
+  const patch = { id: m.id, pitch: (g('pitch') || '').trim(), youtubeUrl: cleanUrl(g('youtubeUrl')), photosUrl: cleanUrl(g('photosUrl')) };
   if (g('matchDate') && g('matchDate') !== m.matchDate) patch.matchDate = g('matchDate');
   if (g('matchTime') != null && g('matchTime') !== (m.matchTime || '')) patch.matchTime = g('matchTime');
   if (fd.has('s0a')) {
@@ -149,7 +147,6 @@ export function readMatchForm(fd, m) {
     const T = fd.getAll('ev_type'), S = fd.getAll('ev_side'), N = fd.getAll('ev_name'), U = fd.getAll('ev_num'), Mi = fd.getAll('ev_min');
     patch.events = T.map((t, i) => ({ eventType: t, side: S[i], playerName: String(N[i] || '').trim(), playerNumber: U[i] === '' ? null : Number(U[i]), minute: Mi[i] === '' ? null : Number(Mi[i]) })).filter(e => e.playerName);
   }
-  if (patch.live) patch.status = 'Đang diễn ra';
   return patch;
 }
 
@@ -160,7 +157,6 @@ function pickleTab(store) {
     <p class="hint">${dmy(t.startDate)} – ${dmy(t.endDate)}</p>
     <label><span>Link xem (YouTube)</span><input name="watchUrl" type="url" value="${t.watchUrl || ''}"></label>
     <label><span>Link ảnh (Google Drive)</span><input name="photosUrl" type="url" value="${t.photosUrl || ''}"></label>
-    <label class="radio"><input type="checkbox" name="live"${chk(t.live)}><span><b>Đang phát trực tiếp</b></span></label>
     <div class="adm-actions"><button class="btn btn-sm btn-gold" type="submit">Lưu</button><a class="btn btn-sm" href="/giai-dau/${t.id}" target="_blank" rel="noopener">Xem giải</a></div></fieldset></form></li>`)}</ul>`;
 }
 
@@ -380,7 +376,7 @@ export function mount(root, { store }) {
       return;
     }
     if (d.saveLinks) {
-      run(() => api('PATCH', `/admin/tournaments/${d.saveLinks}/links`, { watchUrl: fd.get('watchUrl'), photosUrl: fd.get('photosUrl'), live: fd.has('live') }), 'Đã lưu giải');
+      run(() => api('PATCH', `/admin/tournaments/${d.saveLinks}/links`, { watchUrl: fd.get('watchUrl'), photosUrl: fd.get('photosUrl') }), 'Đã lưu giải');
       return;
     }
     if (d.saveT !== undefined) {

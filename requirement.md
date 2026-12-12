@@ -24,6 +24,7 @@ Trang chủ · Giải đấu ▾ · Tin tức · Tuyển dụng · Shop thể th
 
 - **Kết quả** gộp vào Lịch thi đấu, thành tab "Đã đá". Link `/ket-qua` cũ chuyển về đó.
 - **Giao hữu** thành bộ lọc trong Lịch thi đấu. Link `/giao-huu` cũ chuyển về đó.
+- **Trạng thái trận tự tính theo giờ thật** (không nhập tay): trước giờ đá là "Sắp diễn ra", từ giờ đá tới 120 phút sau là "Đang diễn ra", sau đó là "Đã kết thúc". Trận chỉ có ngày, không có giờ: "Sắp diễn ra" cả ngày đó, sang ngày sau là "Đã kết thúc". Giải đấu và giải pickleball: đang diễn ra trong các ngày từ ngày bắt đầu tới ngày kết thúc. Trang quản trị chỉ cần nhập đúng lịch.
 - **Ảnh** và **Trực tiếp** được mở từ từng trận (nút "Xem live", "Xem lại", "Ảnh trận").
 - **Câu lạc bộ:** bỏ trang này. Link cũ chuyển về Giải đấu.
 
@@ -46,7 +47,7 @@ Trang chủ · Giải đấu ▾ · Tin tức · Tuyển dụng · Shop thể th
 |---|---|
 | **Root** | Mọi việc của Admin, cộng thêm quản lý tài khoản (tạo, xóa, đổi quyền) |
 | **Admin** | Tạo và sửa giải, trận, giao hữu, shop, tuyển dụng, highlight, banner |
-| **Editor** | Chỉ cập nhật trận: tỉ số, thẻ, người ghi bàn, trạng thái, link live và link ảnh |
+| **Editor** | Chỉ cập nhật trận: lịch (ngày giờ), tỉ số, thẻ, người ghi bàn, link live và link ảnh |
 
 ## Đã bỏ
 

@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { createStore } from '../../assets/js/store.js';
+import { createStore, clockState, MATCH_MINUTES } from '../../assets/js/store.js';
 
 const db = JSON.parse(readFileSync(new URL('../../assets/data/db.json', import.meta.url)));
 const fakeStorage = (init = {}) => { const m = new Map(Object.entries(init)); return { getItem: k => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, String(v)), removeItem: k => m.delete(k), m }; };
@@ -22,16 +22,40 @@ test('today follows Vietnam time, not UTC', () => {
   assert.equal(createStore(db, { now: Date.UTC(2026, 11, 2, 16, 30), storage: null }).today, '2026-12-02');
 });
 
-test('live matches across sports', () => {
-  const live = mk().matches({ state: 'live' });
+const evening = at(db.anchor, 18) + 45 * 60000; // 18:45 on the anchor day
+
+test('live matches across sports follow the clock', () => {
+  const live = mk(fakeStorage(), evening).matches({ state: 'live' });
   assert.ok(live.length >= 3);
   assert.ok(live.some(m => m.sport === 'bong-da') && live.some(m => m.sport !== 'bong-da'));
+  assert.ok(live.every(m => m.status === 'Đang diễn ra' && m.live));
 });
 
-test('match states', () => {
-  const s = mk();
-  assert.ok(s.matches({ state: 'finished' }).every(m => m.homeScore != null || m.sets));
-  assert.ok(s.matches({ state: 'upcoming' }).every(m => m.matchDate >= s.today));
+test('match states come from date + time, not the stored status', () => {
+  const now = evening, s = mk(fakeStorage(), now);
+  const start = m => Date.parse(`${m.matchDate}T${m.matchTime || '00:00'}:00+07:00`);
+  assert.ok(s.matches({ state: 'upcoming' }).every(m => m.matchDate >= s.today && (!m.matchTime || start(m) > now)));
+  assert.ok(s.matches({ state: 'finished' }).every(m => m.matchDate <= s.today));
+  assert.ok(s.matches({ state: 'finished' }).every(m => m.status === 'Đã kết thúc'));
+});
+
+test('clockState: upcoming, live window, finished; no time = whole day upcoming', () => {
+  const m = { matchDate: '2026-12-02', matchTime: '17:00' };
+  const t = (h, mi = 0) => Date.parse(`2026-12-02T${String(h).padStart(2, '0')}:${String(mi).padStart(2, '0')}:00+07:00`);
+  assert.equal(clockState(m, t(16, 59)), 'upcoming');
+  assert.equal(clockState(m, t(17)), 'live');
+  assert.equal(clockState(m, t(17) + MATCH_MINUTES * 60000 - 1), 'live');
+  assert.equal(clockState(m, t(17) + MATCH_MINUTES * 60000), 'finished');
+  assert.equal(clockState({ matchDate: '2026-12-02' }, t(23, 59)), 'upcoming');
+  assert.equal(clockState({ matchDate: '2026-12-02' }, t(23, 59) + 120000), 'finished');
+});
+
+test('tick() moves matches to live without reloading', () => {
+  const s = mk(fakeStorage(), at(db.anchor, 16) + 30 * 60000);
+  assert.equal(s.match(7003).status, 'Sắp diễn ra');
+  assert.equal(s.tick(at(db.anchor, 17) + 60000), true);
+  assert.equal(s.match(7003).status, 'Đang diễn ra');
+  assert.equal(s.tick(at(db.anchor, 17) + 120000), false);
 });
 
 test('override persists across stores', () => {

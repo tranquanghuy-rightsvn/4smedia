@@ -71,7 +71,7 @@ export function homeData(store) {
       const evs = store.tournaments('pickleball');
       for (const t of evs) m['e' + t.id] = { ev: 1, t: evStub(t, store) };
       const id = t => 'e' + t.id;
-      const live = evs.filter(t => t.live), today = evs.filter(t => t.startDate <= store.today && store.today <= t.endDate);
+      const today = evs.filter(t => t.startDate <= store.today && store.today <= t.endDate), live = today;
       const tom = evs.filter(t => t.startDate <= tomorrow && tomorrow <= t.endDate);
       lists[s.key] = { now: live.map(id), hot: live.map(id), commentator: evs.filter(t => t.watchUrl).map(id), today: today.map(id), tomorrow: tom.map(id), all: evs.map(id) };
       leagues[s.key] = evs.map(t => [String(t.id), t.short || t.name, tLogo(t), 1]);
@@ -107,7 +107,8 @@ export function homeData(store) {
 }
 
 function evStub(t, store) {
-  const state = t.live ? 'live' : t.endDate < store.today ? 'finished' : 'upcoming';
+  // Pickleball events follow their dates: live on the event days (admin only enters the schedule).
+  const state = t.startDate <= store.today && store.today <= t.endDate ? 'live' : t.endDate < store.today ? 'finished' : 'upcoming';
   return { id: t.id, name: t.name, short: t.short, venue: t.venue, info: t.info, start: t.startDate, end: t.endDate, state, watch: !!t.watchUrl, photos: t.photosUrl || '' };
 }
 

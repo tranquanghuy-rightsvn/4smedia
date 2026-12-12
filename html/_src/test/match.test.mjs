@@ -23,8 +23,9 @@ test('no video and no photos: no empty links, no buttons', () => {
 });
 
 test('live match shows elapsed tab and a watch button', () => {
-  const live = store.matches({ state: 'live', sport: 'bong-da' }).find(m => m.youtubeUrl);
-  const out = matchCard(live, store);
+  const evening = createStore(db, { now: Date.parse(db.anchor + 'T18:45:00+07:00'), storage: null });
+  const live = evening.matches({ state: 'live', sport: 'bong-da' }).find(m => m.youtubeUrl);
+  const out = matchCard(live, evening);
   assert.match(out, /gmd-elapsed-wrapper icon-haflt" style=""/);
   assert.match(out, new RegExp(`href="/truc-tiep/${live.id}"[^>]*>[\\s\\S]*?Xem live`));
 });

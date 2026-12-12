@@ -8,6 +8,18 @@ const DAY = 86400000;
 const ADDED_BASE = 9000;
 
 export const vnToday = now => new Date(now + 7 * 3600000).toISOString().slice(0, 10);
+
+// Match state on the site follows the clock, not a status typed in admin (requirement.md):
+// before kick-off = upcoming, kick-off .. +MATCH_MINUTES = live, after = finished.
+// A match with a date but no time is upcoming through its day and finished from the next day.
+export const MATCH_MINUTES = 120;
+const STATUS_TXT = { upcoming: 'Sắp diễn ra', live: 'Đang diễn ra', finished: 'Đã kết thúc' };
+export function clockState(m, now) {
+  if (!m.matchDate) return 'upcoming';
+  if (!/^\d{2}:\d{2}$/.test(m.matchTime || '')) return m.matchDate < vnToday(now) ? 'finished' : 'upcoming';
+  const start = Date.parse(`${m.matchDate}T${m.matchTime}:00+07:00`);
+  return now < start ? 'upcoming' : now < start + MATCH_MINUTES * 60000 ? 'live' : 'finished';
+}
 const daysBetween = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / DAY);
 const addDays = (iso, n) => new Date(Date.parse(iso) + n * DAY).toISOString().slice(0, 10);
 
@@ -69,8 +81,9 @@ export function cleanEvent(e, m) {
   return { matchId: m.id, teamId, playerId: 0, playerName: name, playerNumber: Number.isFinite(num) && num >= 0 ? num : null, eventType: e.eventType, minute: Number.isFinite(min) && min >= 0 ? min : null };
 }
 
-export function createStore(seed, { now = Date.now(), storage = globalThis.localStorage, news = seed.news || [], persistAdmin = true } = {}) {
-  const today = vnToday(now);
+export function createStore(seed, { now: now0 = Date.now(), storage = globalThis.localStorage, news = seed.news || [], persistAdmin = true } = {}) {
+  let now = now0;
+  let today = vnToday(now);
   const db = shiftDates(seed, daysBetween(seed.anchor, today));
   // With a real backend the admin overrides must not come from (or go to) this browser.
   const adminStorage = persistAdmin ? storage : null;
@@ -95,6 +108,7 @@ export function createStore(seed, { now = Date.now(), storage = globalThis.local
     for (const m of db.friendlies) M.push({ ...m, friendly: true, tournamentId: null });
     M = M.map(m => (isObj(ov.matches[m.id]) ? { ...m, ...ov.matches[m.id], id: m.id } : m));
     for (const m of ov.added) M.push({ friendly: true, tournamentId: null, ...m, ...(isObj(ov.matches[m.id]) ? ov.matches[m.id] : {}), id: m.id });
+    M = M.map(m => { const st = clockState(m, now); return { ...m, status: STATUS_TXT[st], live: st === 'live' }; });
     // Events (scorers, cards) per football tournament, with the matches edited in admin swapped in.
     E = new Map();
     for (const t of T) {
@@ -110,12 +124,12 @@ export function createStore(seed, { now = Date.now(), storage = globalThis.local
   }
   rebuild();
 
-  const hasScore = m => (m.homeScore != null && m.awayScore != null) || (Array.isArray(m.sets) && m.sets.length > 0);
-  function matchState(m) {
-    if (m.live || m.status === 'Đang diễn ra') return 'live';
-    if (m.status === 'Sắp diễn ra') return m.matchDate && m.matchDate < today ? 'unplayed' : 'upcoming';
-    if (hasScore(m) || m.status === 'Đã kết thúc') return 'finished';
-    return m.matchDate && m.matchDate < today ? 'unplayed' : 'upcoming';
+  const matchState = m => clockState(m, now);
+  // Called every minute in the browser: returns true when some match changed state.
+  function tick(t = Date.now()) {
+    const before = M.map(m => m.status).join();
+    now = t; today = vnToday(now); rebuild();
+    return M.map(m => m.status).join() !== before;
   }
   const order = (a, b) => `${a.matchDate || ''} ${a.matchTime || ''}`.localeCompare(`${b.matchDate || ''} ${b.matchTime || ''}`) || a.id - b.id;
 
@@ -233,7 +247,8 @@ export function createStore(seed, { now = Date.now(), storage = globalThis.local
   }
 
   return {
-    today,
+    get today() { return today; },
+    tick,
     sports: db.sports,
     admin: db.admin,
     tournaments: sport => T.filter(t => sport == null || t.sport === sport),

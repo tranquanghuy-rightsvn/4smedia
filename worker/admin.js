@@ -1,12 +1,12 @@
 // /api/admin/* — writes from /quan-tri. Roles (requirement.md):
-//   editor: update matches (score, sets, scorers/cards, status, live & photo links) and pickleball links
+//   editor: update matches (schedule, score, sets, scorers/cards, live & photo links) and pickleball links
+//   Match/event status is not stored as truth: the site derives it from date + time (store.clockState).
 //   admin:  everything else (tournaments, teams, matches, friendlies, shop, jobs, highlights, banners, orders, uploads)
 //   root:   admin + account management (done in the GAS CMS, sheet Users)
 import { json, fail, bad, body, HttpError, nowIso, isObj, str, optStr, int, date, time, url, color, slugify, randomHex } from './lib.js';
 import { requireRole } from './auth.js';
 import { bump, SPORT_SLUGS, ITEM_KINDS } from './data.js';
 
-const STATUSES = ['Sắp diễn ra', 'Đang diễn ra', 'Đã kết thúc'];
 const parse = r => (r ? JSON.parse(r.data) : null);
 const audit = (env, s, action, target) => env.DB.prepare('INSERT INTO audit (at, email, action, target) VALUES (?, ?, ?, ?)').bind(nowIso(), s.email, action, String(target ?? ''));
 
@@ -28,8 +28,6 @@ const nextId = async (env, table, floor = 1) => {
 // ---- match: fields an editor may change ----
 function matchPatch(b, m, sets) {
   const p = {};
-  if ('status' in b) { if (!STATUSES.includes(b.status)) throw bad('Trạng thái không hợp lệ'); p.status = b.status; }
-  if ('live' in b) p.live = !!b.live;
   if ('pitch' in b) p.pitch = str(b.pitch, 80);
   if ('matchDate' in b) { const d = date(b.matchDate); if (!d) throw bad('Ngày không hợp lệ'); p.matchDate = d; }
   if ('matchTime' in b) p.matchTime = time(b.matchTime) || '';
@@ -51,8 +49,6 @@ function matchPatch(b, m, sets) {
       p.homePenalty = hp != null && ap != null ? hp : null; p.awayPenalty = hp != null && ap != null ? ap : null;
     }
   }
-  if (p.live) p.status = 'Đang diễn ra';
-  if (p.status && p.status !== 'Đang diễn ra' && !('live' in b)) p.live = false;
   return p;
 }
 
@@ -167,7 +163,6 @@ async function tournamentLinks(env, s, id, b) {
   const t = await getTournament(env, id);
   const next = { ...t };
   for (const k of ['watchUrl', 'photosUrl']) if (k in b) { next[k] = b[k] ? url(b[k]) : null; if (b[k] && !next[k]) throw bad('Link phải bắt đầu bằng https://'); }
-  if ('live' in b) next.live = !!b.live;
   await env.DB.batch([
     env.DB.prepare('UPDATE tournaments SET data = ?, updated_at = ? WHERE id = ?').bind(JSON.stringify(strip(next)), nowIso(), id),
     audit(env, s, 'tournament.links', id), bump(env),

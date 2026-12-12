@@ -34,7 +34,7 @@ ok('/api/auth/me returns the role', (await call('GET', '/api/auth/me', { cookie:
 
 // editor: match update with scorers and cards
 const m = t17.D.matches.find(x => x.status === 'Đã kết thúc' && x.homeTeamId && x.awayTeamId);
-const patch = { status: 'Đã kết thúc', homeScore: 2, awayScore: 1, ht: [1, 1], youtubeUrl: 'https://www.youtube.com/watch?v=4eZX0Mo6OG8', photosUrl: 'https://drive.google.com/drive/folders/x',
+const patch = { homeScore: 2, awayScore: 1, ht: [1, 1], youtubeUrl: 'https://www.youtube.com/watch?v=4eZX0Mo6OG8', photosUrl: 'https://drive.google.com/drive/folders/x',
   events: [{ eventType: 'goal', side: 'home', playerName: 'Nguyễn A', playerNumber: 9 }, { eventType: 'goal', side: 'home', playerName: 'Nguyễn A', playerNumber: 9 }, { eventType: 'goal', side: 'away', playerName: 'Trần B' }, { eventType: 'yellow', side: 'away', playerName: 'Trần B' }, { eventType: 'goal', side: 'home', playerName: '' }] };
 ok('PATCH without the guard header is refused', (await call('PATCH', `/api/admin/matches/${m.id}`, { body: patch, cookie: editor, noGuard: true })).status === 403);
 ok('PATCH without login is refused', (await call('PATCH', `/api/admin/matches/${m.id}`, { body: patch })).status === 401);

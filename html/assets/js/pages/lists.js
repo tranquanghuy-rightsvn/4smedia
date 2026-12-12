@@ -43,8 +43,7 @@ function schedule(store, q) {
   const friendly = friendlyOf(q);
   const needle = fold(q.q || '');
   if (needle) {
-    const hit = store.matches({ sport, friendly }).filter(m => store.matchState(m) !== 'unplayed'
-      && fold(`${side(m, 'home', store).name} ${side(m, 'away', store).name} ${store.tournament(m.tournamentId)?.name || ''} ${m.pitch || ''}`).includes(needle));
+    const hit = store.matches({ sport, friendly }).filter(m => fold(`${side(m, 'home', store).name} ${side(m, 'away', store).name} ${store.tournament(m.tournamentId)?.name || ''} ${m.pitch || ''}`).includes(needle));
     return html`<div class="pt-wrap list-page">${title(`Kết quả tìm “${q.q}”`, `${hit.length} trận khớp với tên đội, giải đấu hoặc sân.`)}
     <div class="list-board">${hit.length ? byDate(hit, store) : empty('Không tìm thấy trận phù hợp.')}</div></div>`;
   }

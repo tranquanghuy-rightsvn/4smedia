@@ -21,6 +21,13 @@ function render() {
 }
 
 render();
+// Match states follow the clock: re-render when a match kicks off or ends, unless someone is
+// typing (admin, cart, checkout forms keep their state).
+setInterval(() => {
+  if (!store.tick?.() || location.pathname.startsWith('/quan-tri')) return;
+  if (document.activeElement?.closest?.('form, input, textarea, select')) return;
+  render();
+}, 60000);
 initBehaviours(document);
 initShell();
 // Keep cart badges in sync when another tab changes the cart.
