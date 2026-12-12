@@ -78,10 +78,13 @@ export function homeData(store) {
     } else {
       const all = store.matches({ sport: s.slug }).filter(x => order[store.matchState(x)] != null)
         .sort((a, b) => {
-          const A = store.matchState(a), B = store.matchState(b);
-          if (A !== B) return order[A] - order[B];
+          // live → just finished (last 3 days, with replay + photo links) → upcoming → older results
+          const recent = plus(store.today, -3);
+          const rank = x => { const s = store.matchState(x); return s === 'live' ? 0 : s === 'upcoming' ? 2 : x.matchDate >= recent ? 1 : 3; };
+          const A = rank(a), B = rank(b);
+          if (A !== B) return A - B;
           const k = (a.matchDate + a.matchTime).localeCompare(b.matchDate + b.matchTime);
-          return A === 'finished' ? -k : k;
+          return A === 1 || A === 3 ? -k : k;
         });
       for (const x of all) m[x.id] = { ...toX(x, store), tid: x.friendly ? 'gh' : String(x.tournamentId) };
       const st = x => store.matchState(x), id = x => x.id;
