@@ -1,5 +1,6 @@
 // Static build: pre-renders every concrete route to <path>/index.html plus a 404.html shell.
-// Run: node _src/build-db.mjs && node _src/build.mjs
+// Run: node html/_src/build.mjs            (data: html/assets/data/db.json, news: data/news*.json)
+//      DB_URL=https://4smedia.vn/api/db node html/_src/build.mjs   (pre-render from live D1 data)
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, rmSync, statSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -8,11 +9,26 @@ import { layout } from '../assets/js/ui/layout.js';
 import { resolve, fullTitle, DESC } from '../assets/js/routes.js';
 import { model, TAB_SLUG } from '../assets/js/render.js';
 import { esc } from '../assets/js/tpl.js';
+import { CMS_URL, SITE } from '../assets/js/config.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const SITE = 'https://4smedia.vn';
-const db = JSON.parse(readFileSync(join(ROOT, 'assets/data/db.json'), 'utf8'));
-const store = createStore(db, { now: Date.parse(db.anchor + 'T12:00:00+07:00'), storage: null });
+const DATA = join(ROOT, '..', 'data');
+const readJSON = (p, fallback) => { try { return JSON.parse(readFileSync(p, 'utf8')); } catch { return fallback; } };
+
+let db = readJSON(join(ROOT, 'assets/data/db.json'));
+if (process.env.DB_URL) {
+  try { const r = await fetch(process.env.DB_URL); if (!r.ok) throw new Error(r.status); db = await r.json(); console.log('data from', process.env.DB_URL); }
+  catch (e) { console.warn(`DB_URL không đọc được (${e.message}), dùng assets/data/db.json`); }
+}
+// News from the GAS CMS: data/news.json (list, newest first) + data/news/<slug>.json (full article).
+const SLUG = /^[a-z0-9-]{1,100}$/;
+const newsList = readJSON(join(DATA, 'news.json'), []).filter(a => a && SLUG.test(a.slug || ''));
+// CMS fields (gas/Code.js savePost): cover = "<slug>-cover.jpg" in html/images/, content_html.
+const imgPath = c => (!c ? '' : /^(https?:)?\//.test(c) ? c : '/images/' + c);
+const meta = a => ({ slug: a.slug, title: a.title, description: a.description || '', cover: imgPath(a.cover), date: a.date });
+const news = newsList.map(a => { const d = { ...a, ...readJSON(join(DATA, 'news', a.slug + '.json'), {}) }; return { ...meta({ ...d, slug: a.slug }), content: d.content_html ?? d.content ?? '' }; });
+writeFileSync(join(ROOT, 'assets/data/news.json'), JSON.stringify(newsList.map(meta)));
+const store = createStore(db, { now: Date.parse(db.anchor + 'T12:00:00+07:00'), storage: null, news });
 
 function page(path, view) {
   const title = fullTitle(view.title), desc = view.description || (view.title ? `${view.title} – ${DESC}` : DESC);
@@ -31,10 +47,11 @@ function page(path, view) {
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${canon}">
-<meta property="og:image" content="${SITE}/assets/brand/logo.png">
+<meta property="og:image" content="${view.image ? (view.image.startsWith('http') ? view.image : SITE + view.image) : SITE + '/assets/brand/logo.png'}">
 <link rel="icon" href="/assets/brand/4s-mark.png">
 <link rel="preload" href="/assets/data/db.json" as="fetch" crossorigin>
 <link rel="stylesheet" href="/assets/css/style.css">
+<link rel="stylesheet" href="/assets/css/app.css">
 <script type="module" src="/assets/js/router.js"></script>
 </head>
 <body class="home page-template-default page app-data">
@@ -45,8 +62,8 @@ function page(path, view) {
 }
 
 // ---- route list ----
-const paths = new Set(['/', '/lich-thi-dau', '/ket-qua', '/bang-xep-hang', '/giao-huu', '/highlight', '/anh', '/truyen-thong',
-  '/giai-dau', '/cau-lac-bo', '/shop', '/shop/gio-hang', '/shop/thanh-toan', '/shop/dat-hang-thanh-cong',
+const paths = new Set(['/', '/lich-thi-dau', '/bang-xep-hang', '/highlight', '/anh', '/truyen-thong', '/tin-tuc',
+  '/giai-dau', '/shop', '/shop/gio-hang', '/shop/thanh-toan', '/shop/dat-hang-thanh-cong',
   '/tuyen-dung', '/quan-tri', '/dang-nhap', '/dang-ky', '/quen-mat-khau']);
 for (const s of store.sports) if (s.slug !== 'bong-da') paths.add('/the-thao/' + s.slug);
 paths.add('/the-thao/bong-da');
@@ -66,6 +83,7 @@ for (const t of store.tournaments()) {
 for (const m of store.matches({})) paths.add('/truc-tiep/' + m.id);
 for (const p of store.products()) paths.add('/shop/' + p.slug);
 for (const j of store.jobs()) paths.add('/tuyen-dung/' + j.slug);
+for (const a of store.news()) paths.add('/tin-tuc/' + a.slug);
 
 // ---- write ----
 const written = new Set();
@@ -79,10 +97,15 @@ for (const path of paths) {
   if (view.redirect) redirects++;
   written.add(out);
 }
+// /quan-tri/tin-tuc: the GAS CMS embedded on our domain (pattern of the free-cms-static-site-pipeline skill).
+const cms = join(ROOT, 'quan-tri/tin-tuc/index.html');
+mkdirSync(dirname(cms), { recursive: true });
+writeFileSync(cms, readFileSync(join(ROOT, '_src/cms-embed.html'), 'utf8').replace('__CMS_URL__', CMS_URL));
+written.add(cms);
 writeFileSync(join(ROOT, '404.html'), page('/404', { title: 'Đang tải', body: null }).replace(/<link rel="canonical"[^>]*>\n/, ''));
 
 // ---- prune stale generated pages ----
-const KEEP = new Set(['assets', '_src', '.git', '.impeccable', '.superpowers', '.vercel', 'node_modules']);
+const KEEP = new Set(['assets', '_src', 'images', 'vendor', '.git', '.impeccable', '.superpowers', '.vercel', 'node_modules']);
 let pruned = 0;
 function walk(dir, top) {
   for (const name of readdirSync(dir)) {

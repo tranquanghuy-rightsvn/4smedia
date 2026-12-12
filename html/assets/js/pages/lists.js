@@ -1,4 +1,4 @@
-// /lich-thi-dau, /ket-qua, /bang-xep-hang, /giao-huu, /highlight, /anh, /truyen-thong
+// /lich-thi-dau (incl. results + friendlies), /bang-xep-hang, /highlight, /anh, /truyen-thong
 import { model, setImages, img as teamImg, fold } from '../render.js';
 import { html, str, safe, icon, dmyy } from '../html.js';
 import { crest, matchCard, side, scoreOf, contextLabel } from '../ui/match.js';
@@ -28,38 +28,50 @@ function byDate(list, store, newestFirst) {
 
 const empty = text => html`<p class="empty">${text}</p>`;
 
+// /lich-thi-dau: one page for fixtures and results (tab "Đã đá"), tournament matches and friendlies (loai).
+const KINDS = [['', 'Tất cả'], ['giai-dau', 'Trận thuộc giải'], ['giao-huu', 'Giao hữu']];
+const friendlyOf = q => (q.loai === 'giao-huu' ? true : q.loai === 'giai-dau' ? false : undefined);
+
+function scheduleTools(store, q, done) {
+  const tabs = html`<nav class="x-tabs" aria-label="Lịch hoặc kết quả"><a href="${navUrl('/lich-thi-dau', { ...q, all: undefined }, 'tab', null)}"${!done ? safe(' aria-current="page"') : ''}>Sắp &amp; đang đá</a><a href="${navUrl('/lich-thi-dau', { ...q, all: undefined }, 'tab', 'da-da')}"${done ? safe(' aria-current="page"') : ''}>Đã đá (kết quả)</a></nav>`;
+  const kinds = html`<nav class="chips" aria-label="Loại trận">${KINDS.map(([k, n]) => html`<a class="chip" href="${navUrl('/lich-thi-dau', q, 'loai', k || null)}"${(q.loai || '') === k ? safe(' aria-current="page"') : ''}>${n}</a>`)}</nav>`;
+  return html`${tabs}<div class="list-tools">${sportChips(store, '/lich-thi-dau', q)}${kinds}</div>`;
+}
+
 function schedule(store, q) {
   const sport = sportOk(store, q.mon) || undefined;
+  const friendly = friendlyOf(q);
   const needle = fold(q.q || '');
   if (needle) {
-    const hit = store.matches({ sport }).filter(m => store.matchState(m) !== 'unplayed'
+    const hit = store.matches({ sport, friendly }).filter(m => store.matchState(m) !== 'unplayed'
       && fold(`${side(m, 'home', store).name} ${side(m, 'away', store).name} ${store.tournament(m.tournamentId)?.name || ''} ${m.pitch || ''}`).includes(needle));
     return html`<div class="pt-wrap list-page">${title(`Kết quả tìm “${q.q}”`, `${hit.length} trận khớp với tên đội, giải đấu hoặc sân.`)}
     <div class="list-board">${hit.length ? byDate(hit, store) : empty('Không tìm thấy trận phù hợp.')}</div></div>`;
   }
-  const list = [...store.matches({ sport, state: 'live' }), ...store.matches({ sport, state: 'upcoming' })];
-  return html`<div class="pt-wrap list-page">${title('Lịch thi đấu', 'Trận đang diễn ra và sắp tới của tất cả các giải, bấm Xem live để xem ngay trên web.')}
-    ${sportChips(store, '/lich-thi-dau', q)}<div class="list-board">${list.length ? byDate(list, store) : empty('Chưa có trận nào sắp diễn ra.')}</div></div>`;
+  if (q.tab === 'da-da') return results(store, q, sport, friendly);
+  const list = [...store.matches({ sport, friendly, state: 'live' }), ...store.matches({ sport, friendly, state: 'upcoming' })];
+  return html`<div class="pt-wrap list-page">${title('Lịch thi đấu', 'Trận đang diễn ra và sắp tới. Bấm Xem live để xem ngay trên web, không cần mở YouTube.')}
+    ${scheduleTools(store, q, false)}<div class="list-board">${list.length ? byDate(list, store) : empty('Chưa có trận nào sắp diễn ra.')}</div></div>`;
 }
 
-function results(store, q) {
-  const sport = sportOk(store, q.mon) || undefined;
-  const ts = store.tournaments(sport).filter(t => t.format !== 'event');
+function results(store, q, sport, friendly) {
+  const ts = friendly ? [] : store.tournaments(sport).filter(t => t.format !== 'event');
   const tid = ts.some(t => String(t.id) === q.giai) ? Number(q.giai) : undefined;
-  let list = store.matches({ sport, state: 'finished' });
+  let list = store.matches({ sport, friendly, state: 'finished' });
   if (tid) list = list.filter(m => m.tournamentId === tid);
   const days = [...new Set(list.map(m => m.matchDate))].sort().reverse();
   const more = !tid && !q.all && days.length > 7;
   if (more) list = list.filter(m => m.matchDate >= days[6]);
+  const base = { ...q, tab: 'da-da' };
   return html`<div class="pt-wrap list-page">${title('Kết quả', 'Tỉ số các trận đã kết thúc, kèm link xem lại và ảnh trận đấu.')}
-    <div class="list-tools">${sportChips(store, '/ket-qua', q)}
-      <label class="pick"><span>Giải đấu</span><select data-nav-select>${safe(`<option value="${navUrl('/ket-qua', q, 'giai', null)}">Tất cả giải</option>`)}${ts.map(t => html`<option value="${navUrl('/ket-qua', q, 'giai', t.id)}"${t.id === tid ? safe(' selected') : ''}>${t.short || t.name}</option>`)}</select></label></div>
-    <div class="list-board">${list.length ? byDate(list, store) : empty('Chưa có kết quả.')}</div>${more ? html`<p class="list-more"><a class="btn" href="${navUrl('/ket-qua', q, 'all', 1)}">Xem tất cả kết quả</a></p>` : ''}</div>`;
+    ${scheduleTools(store, q, true)}
+    ${ts.length ? html`<div class="list-tools"><label class="pick"><span>Giải đấu</span><select data-nav-select>${safe(`<option value="${navUrl('/lich-thi-dau', base, 'giai', null)}">Tất cả giải</option>`)}${ts.map(t => html`<option value="${navUrl('/lich-thi-dau', base, 'giai', t.id)}"${t.id === tid ? safe(' selected') : ''}>${t.short || t.name}</option>`)}</select></label></div>` : ''}
+    <div class="list-board">${list.length ? byDate(list, store) : empty('Chưa có kết quả.')}</div>${more ? html`<p class="list-more"><a class="btn" href="${navUrl('/lich-thi-dau', base, 'all', 1)}">Xem tất cả kết quả</a></p>` : ''}</div>`;
 }
 
 function navUrl(base, q, key, val) {
-  const p = new URLSearchParams(q);
-  val == null ? p.delete(key) : p.set(key, val);
+  const p = new URLSearchParams(Object.entries(q).filter(([, v]) => v != null && v !== ''));
+  val == null || val === '' ? p.delete(key) : p.set(key, val);
   const s = p.toString();
   return base + (s ? '?' + s : '');
 }
@@ -91,15 +103,6 @@ function standings(store, q) {
   return html`<div class="pt-wrap list-page">${title('Bảng xếp hạng', 'Xem bảng xếp hạng của giải đang diễn ra và các giải đã kết thúc.')}
     <div class="list-tools"><label class="pick"><span>Giải đấu</span><select data-nav-select>${now.length ? html`<optgroup label="Đang và sắp diễn ra">${now.map(opt)}</optgroup>` : ''}${past.length ? html`<optgroup label="Đã kết thúc">${past.map(opt)}</optgroup>` : ''}</select></label></div>
     ${cur ? html`<section class="panel"><header class="panel-head"><h2>${cur.name}</h2><a href="/giai-dau/${cur.id}${cur.format === 'sets' ? '/bang-xep-hang' : '/bang-xep-hang'}">Trang giải</a></header>${standingsTable(cur, store)}</section>` : empty('Chưa có bảng xếp hạng.')}</div>`;
-}
-
-function friendlies(store, q) {
-  const sport = sportOk(store, q.mon) || undefined;
-  const all = store.matches({ sport, friendly: true });
-  const live = all.filter(m => store.matchState(m) === 'live'), up = all.filter(m => store.matchState(m) === 'upcoming'), done = all.filter(m => store.matchState(m) === 'finished');
-  return html`<div class="pt-wrap list-page">${title('Giao hữu', 'Các trận giao hữu do 4S Media phát sóng. Đội bạn muốn livestream trận giao hữu? Liên hệ Zalo 0905 056 188.')}
-    ${sportChips(store, '/giao-huu', q)}
-    <div class="list-board">${live.length + up.length ? byDate([...live, ...up], store) : ''}${done.length ? html`<h2 class="list-sub">Đã đá</h2>${byDate(done, store, true)}` : ''}${all.length ? '' : empty('Chưa có trận giao hữu.')}</div></div>`;
 }
 
 function highlights(store, q) {
@@ -155,7 +158,8 @@ function media() {
         <img class="hx-media-logo" src="/assets/brand/logo.png" alt="4S Media" width="480" height="100">
         <h1 id="hx-media-title">Trọn vẹn từng khoảnh khắc trên sân của bạn</h1>
         <p>4S Media lo phần hình ảnh và dữ liệu để ban tổ chức tập trung vào trận đấu.</p>
-        <a class="hx-cta" href="https://zalo.me/0905056188" target="_blank" rel="noopener noreferrer">Liên hệ hợp tác qua Zalo ${icon('arrow')}</a>
+        <p>Liên hệ truyền thông, đặt livestream, chụp ảnh và dựng highlight: <b>0905 056 188</b> (gọi điện hoặc Zalo).</p>
+        <p class="x-contact"><a class="call" href="tel:0905056188">Gọi 0905 056 188</a><a class="zalo" href="https://zalo.me/0905056188" target="_blank" rel="noopener noreferrer">Chat Zalo 0905 056 188</a></p>
       </div>
       <ol class="hx-services" aria-label="Dịch vụ">${SERVICES.map(([b, s]) => html`<li><b>${b}</b><small>${s}</small></li>`)}</ol>
     </div></section>`;
@@ -163,12 +167,10 @@ function media() {
 
 const PAGES = {
   'lich-thi-dau': ['Lịch thi đấu', schedule, '/lich-thi-dau'],
-  'ket-qua': ['Kết quả', results, '/ket-qua'],
   'bang-xep-hang': ['Bảng xếp hạng', standings, '/bang-xep-hang'],
-  'giao-huu': ['Giao hữu', friendlies, '/giao-huu'],
   highlight: ['Highlight', highlights, '/highlight'],
   anh: ['Xem ảnh', photos, '/anh'],
-  'truyen-thong': ['Truyền thông', () => media(), '/truyen-thong'],
+  'truyen-thong': ['Liên hệ truyền thông', () => media(), '/truyen-thong'],
 };
 
 export function view({ store, path = '', params = [], query }) {

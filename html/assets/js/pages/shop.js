@@ -66,18 +66,6 @@ function cartPage(store) {
     ${summary(store, html`<a class="btn btn-gold btn-block" href="/shop/thanh-toan">Thanh toán</a><a class="sum-back" href="/shop">Tiếp tục mua sắm</a>`)}</div></div>`;
 }
 
-// Illustrative QR-style pattern (not a real payment code).
-function demoQR() {
-  let seed = 4, cells = '';
-  const rnd = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280);
-  const finder = (x, y) => `<rect x="${x}" y="${y}" width="7" height="7"/><rect x="${x + 1}" y="${y + 1}" width="5" height="5" fill="#fff"/><rect x="${x + 2}" y="${y + 2}" width="3" height="3"/>`;
-  for (let y = 0; y < 25; y++) for (let x = 0; x < 25; x++) {
-    const inFinder = (x < 8 && y < 8) || (x > 16 && y < 8) || (x < 8 && y > 16);
-    if (!inFinder && rnd() > 0.52) cells += `<rect x="${x}" y="${y}" width="1" height="1"/>`;
-  }
-  return safe(`<svg class="qr" viewBox="-2 -2 29 29" role="img" aria-label="Mã QR minh hoạ"><rect x="-2" y="-2" width="29" height="29" fill="#fff"/><g fill="#10261b">${finder(0, 0)}${finder(18, 0)}${finder(0, 18)}${cells}</g></svg>`);
-}
-
 function checkout(store) {
   if (!store.cart().length) return { redirect: '/shop/gio-hang' };
   const t = totals(store);
@@ -90,8 +78,8 @@ function checkout(store) {
         <label><span>Ghi chú</span><textarea name="note" rows="3" placeholder="Giờ nhận hàng, size áo..."></textarea></label></fieldset>
       <fieldset class="pay"><legend>Phương thức thanh toán</legend>
         <label class="radio"><input type="radio" name="pay" value="cod" checked><span><b>Thanh toán khi nhận hàng (COD)</b><small>Trả tiền mặt cho shipper</small></span></label>
-        <label class="radio"><input type="radio" name="pay" value="bank"><span><b>Chuyển khoản</b><small>Quét mã QR bằng app ngân hàng</small></span></label>
-        <div class="qr-box" data-qr hidden>${demoQR()}<p><b>Số tiền: ${money(t.total)}</b><small>Mã QR minh hoạ – bản demo</small></p></div></fieldset>
+        <p class="hint">4S Media gọi xác nhận đơn trước khi giao. Cần hỗ trợ: 0905 056 188 (gọi hoặc Zalo).</p></fieldset>
+      <input class="hp-field" name="_hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
       <p class="co-err" data-co-err role="alert" hidden></p>
       <button class="btn btn-live btn-block" type="submit">Đặt hàng · ${money(t.total)}</button></form>
     ${summary(store, html`<ul class="sum-lines">${store.cart().map(l => html`<li><span>${l.product.name} × ${l.qty}</span><b>${money(store.price(l.product) * l.qty)}</b></li>`)}</ul>`)}</div></div>`;
@@ -103,7 +91,7 @@ function success(store, q) {
   const sub = o.lines.reduce((s, l) => s + l.price * l.qty, 0), ship = shippingFee(sub);
   return html`<div class="pt-wrap shop"><div class="shop-done">${icon('shield')}<h1>Đặt hàng thành công</h1><p>Mã đơn <b>${o.code}</b>. 4S Media sẽ gọi xác nhận qua số ${o.form.phone || ''} trong ít phút.</p>
     <ul class="sum-lines">${o.lines.map(l => html`<li><span>${l.name} × ${l.qty}</span><b>${money(l.price * l.qty)}</b></li>`)}<li><span>Phí giao hàng</span><b>${ship ? money(ship) : 'Miễn phí'}</b></li><li class="sum-total"><span>Tổng cộng</span><b>${money(sub + ship)}</b></li></ul>
-    <p class="done-pay">${o.form.pay === 'bank' ? 'Thanh toán: Chuyển khoản' : 'Thanh toán: COD khi nhận hàng'}</p>
+    <p class="done-pay">Thanh toán: COD khi nhận hàng</p>
     <a class="btn btn-gold" href="/shop">Tiếp tục mua sắm</a></div></div>`;
 }
 
@@ -146,7 +134,6 @@ export function mount(root, { store, refresh = () => location.reload(), go = u =
   root.addEventListener('change', e => {
     const line = e.target.closest('[data-line]');
     if (line && e.target.matches('input[type=number]')) { store.cartSet(Number(line.dataset.line), e.target.value === '' ? 1 : Math.max(0, Math.floor(Number(e.target.value)) || 0)); badge(); refresh(); return; }
-    if (e.target.name === 'pay') { const qr = root.querySelector('[data-qr]'); if (qr) qr.hidden = e.target.value !== 'bank'; }
   });
   root.addEventListener('submit', e => {
     const buy = e.target.closest('[data-buy]');
@@ -162,8 +149,14 @@ export function mount(root, { store, refresh = () => location.reload(), go = u =
       const f = Object.fromEntries(new FormData(co)), err = co.querySelector('[data-co-err]');
       const bad = !f.name?.trim() ? 'Vui lòng nhập họ tên.' : !/^0\d{9}$/.test((f.phone || '').replace(/\s/g, '')) ? 'Số điện thoại cần 10 số, bắt đầu bằng 0.' : !f.address?.trim() ? 'Vui lòng nhập địa chỉ nhận hàng.' : '';
       if (bad) { err.textContent = bad; err.hidden = false; return; }
-      const o = store.placeOrder({ ...f, phone: f.phone.replace(/\s/g, '') }); badge();
-      go('/shop/dat-hang-thanh-cong?ma=' + o.code);
+      const form = { ...f, phone: f.phone.replace(/\s/g, ''), pay: 'cod' };
+      if (!store.api) { const o = store.placeOrder(form); badge(); go('/shop/dat-hang-thanh-cong?ma=' + o.code); return; }
+      const btn = co.querySelector('[type=submit]'); btn.disabled = true; err.hidden = true;
+      fetch('/api/orders', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...form, lines: store.cart().map(l => ({ id: l.product.id, qty: l.qty })) }) })
+        .then(r => r.json()).then(r => {
+          if (!r.ok) throw new Error(r.error || 'Không đặt được hàng');
+          store.recordOrder(r.order); badge(); go('/shop/dat-hang-thanh-cong?ma=' + r.order.code);
+        }).catch(x => { err.textContent = x.message === 'Failed to fetch' ? 'Mất kết nối, vui lòng thử lại.' : x.message; err.hidden = false; btn.disabled = false; });
     }
   });
 }

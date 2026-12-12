@@ -1,0 +1,27 @@
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "4smedia",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./html",
+    "binding": "ASSETS",
+    // Worker handles: API, R2 media, old URLs, pages of records created in admin after the last build.
+    "not_found_handling": "none",
+    "html_handling": "drop-trailing-slash",
+    "run_worker_first": ["/api/*", "/media/*", "/ket-qua", "/giao-huu", "/cau-lac-bo"]
+  },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "4smedia", "database_id": "ed0887b8-8f3c-4191-9785-8f57c94b0181", "migrations_dir": "migrations" }
+  ],
+  "r2_buckets": [
+    // Ảnh tải lên từ trang quản trị (logo đội, ảnh giải, ảnh sản phẩm, banner), phục vụ ở /media/<key>
+    { "binding": "MEDIA", "bucket_name": "4smedia-media" }
+  ],
+  "vars": {
+    // URL /exec của Google Apps Script CMS: gửi OTP, xác nhận mã, tra quyền (root/admin/editor)
+    "GAS_URL": "https://script.google.com/macros/s/AKfycbwrc9AasZKYre726IgQjb63J97zAMc55ZnJ-l9TQs8JXxxsIT2r_tcaNuC_2iBiK_fDHg/exec"
+  },
+  "observability": { "enabled": true }
+  // Secret (wrangler secret put): AUTH_SECRET — chuỗi bí mật dùng chung với Script Property AUTH_SECRET của GAS
+}

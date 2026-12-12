@@ -11,6 +11,9 @@ export function initShell() {
       t.classList.toggle('show', open); tog.setAttribute('aria-expanded', open); tog.classList.toggle('collapsed', !open);
       return;
     }
+    const dd = e.target.closest('.x-dd-btn');
+    if (dd) { const li = dd.parentElement, open = !li.classList.contains('is-open'); document.querySelectorAll('.x-dd.is-open').forEach(x => x.classList.remove('is-open')); li.classList.toggle('is-open', open); dd.setAttribute('aria-expanded', open); return; }
+    if (!e.target.closest('.x-dd')) document.querySelectorAll('.x-dd.is-open').forEach(x => x.classList.remove('is-open'));
     const tab = e.target.closest('.sports-bars button.nav-link[data-slug]');
     if (tab && !document.getElementById('matches')) { location.assign(`/the-thao/${tab.dataset.slug}`); return; }
     if (!e.target.closest('.navbar-collapse')) document.querySelectorAll('.navbar-collapse.show').forEach(c => c.classList.remove('show'));

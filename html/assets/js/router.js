@@ -13,7 +13,9 @@ const shell = document.getElementById('shell');
 function render() {
   const { view, mod } = resolve(store, location.pathname + location.search, location.hash);
   if (view.redirect) return location.replace(view.redirect);
-  shell.innerHTML = layout({ active: view.active ?? location.pathname, sport: view.sport || '', home: view.home, store }, view.body);
+  // keep: the page body is only in the pre-rendered HTML (news articles); reuse it.
+  const body = view.keep ? document.getElementById('view')?.innerHTML ?? '' : view.body;
+  shell.innerHTML = layout({ active: view.active ?? location.pathname, sport: view.sport || '', home: view.home, store }, body);
   document.title = fullTitle(view.title);
   mod?.mount?.(document.getElementById('view'), { store, refresh: render, go: u => location.assign(u) });
 }

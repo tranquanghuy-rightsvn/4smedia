@@ -1,7 +1,5 @@
-.DS_Store
-.vercel
-.impeccable/
+.dev.vars
+.wrangler/
 node_modules/
-.env*
-.superpowers/
-_preview.html
+gas/
+.DS_Store

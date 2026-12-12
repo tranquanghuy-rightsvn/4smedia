@@ -1,0 +1,12 @@
+{
+  "name": "4smedia",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node html/_src/build.mjs",
+    "build:live": "DB_URL=https://4smedia.vn/api/db node html/_src/build.mjs",
+    "test": "node --test html/_src/test/*.test.mjs",
+    "dev": "npx wrangler dev",
+    "deploy": "node html/_src/build.mjs && npx wrangler deploy"
+  }
+}

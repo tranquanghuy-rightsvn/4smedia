@@ -8,13 +8,23 @@ import * as shop from './pages/shop.js';
 import * as jobs from './pages/jobs.js';
 import * as admin from './pages/admin.js';
 import * as auth from './pages/auth.js';
+import * as news from './pages/news.js';
 import { html, str } from './html.js';
+
+// Old URLs merged into other pages (requirement.md "Trang cũ không có trên menu").
+const MOVED = [
+  [/^\/ket-qua$/, q => '/lich-thi-dau?' + new URLSearchParams({ ...q, tab: 'da-da' })],
+  [/^\/giao-huu$/, q => '/lich-thi-dau?' + new URLSearchParams({ ...q, loai: 'giao-huu' })],
+  [/^\/cau-lac-bo$/, () => '/giai-dau'],
+];
+export const movedTo = (path, query = {}) => MOVED.find(([re]) => re.test(path))?.[1](query) || null;
 
 const ROUTES = [
   [/^\/$|^\/the-thao\/[^/]+$/, home],
   [/^\/truc-tiep\/[^/]+$/, live],
-  [/^\/(giai-dau|cau-lac-bo)(\/|$)/, tournament],
-  [/^\/(lich-thi-dau|ket-qua|bang-xep-hang|giao-huu|highlight|anh|truyen-thong)$/, lists],
+  [/^\/giai-dau(\/|$)/, tournament],
+  [/^\/(lich-thi-dau|bang-xep-hang|highlight|anh|truyen-thong)$/, lists],
+  [/^\/tin-tuc(\/|$)/, news],
   [/^\/shop(\/|$)/, shop],
   [/^\/tuyen-dung(\/|$)/, jobs],
   [/^\/quan-tri$/, admin],
@@ -33,6 +43,8 @@ export function resolve(store, url, hash = '') {
   const path = raw.length > 1 ? raw.replace(/\/+$/, '') : raw;
   const query = Object.fromEntries(new URLSearchParams(qs));
   const params = path.split('/').filter(Boolean);
+  const moved = movedTo(path, query);
+  if (moved) return { view: { redirect: moved }, mod: null };
   const hit = ROUTES.find(([re]) => re.test(path));
   const mod = hit?.[1];
   const view = mod && mod.view({ store, path, params, query, hash });

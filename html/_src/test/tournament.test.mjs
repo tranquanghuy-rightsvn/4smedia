@@ -47,11 +47,6 @@ test('tournament list filters by sport', () => {
   assert.ok((tn.match(/class="tc /g) || []).length === store.tournaments('tennis').length);
 });
 
-test('clubs page groups teams by tournament', () => {
-  const out = view({ store, path: '/cau-lac-bo', params: ['cau-lac-bo'] }).body;
-  assert.match(out, /href="\/giai-dau\/6\/doi-bong\/33"/);
-  assert.match(out, /Câu lạc bộ/);
-});
 
 test('unknown tournament is not found', () => {
   assert.match(page('/giai-dau/999').body, /Không tìm thấy giải đấu/);

@@ -1,4 +1,4 @@
-// /giai-dau, /giai-dau/{id}/..., /cau-lac-bo on the portal layout.
+// /giai-dau, /giai-dau/{id}/... on the portal layout.
 import { model, tournamentBody, setImages, SLUG_TAB, url as tUrl, customCSV } from '../render.js';
 import { html, str, safe, icon, dmyy } from '../html.js';
 import { crest, matchCard } from '../ui/match.js';
@@ -69,13 +69,13 @@ function setsPage(t, store, slug) {
 // ---- pickleball: event page, no matches ----
 function eventPage(t, store) {
   const id = ytId(t.watchUrl);
-  const btns = html`<p class="th-btns">${t.watchUrl ? html`<a class="btn btn-live" href="${t.watchUrl}" target="_blank" rel="noopener">${icon('play')}${t.live ? 'Xem trực tiếp' : t.endDate < store.today ? 'Xem lại' : 'Xem trực tiếp'}</a>` : ''}${t.photosUrl ? html`<a class="btn btn-gold" href="${t.photosUrl}" target="_blank" rel="noopener">${icon('photo')}Xem ảnh</a>` : ''}</p>`;
+  const btns = html`<p class="th-btns">${t.watchUrl ? html`<a class="btn btn-live" href="${ytId(t.watchUrl) ? '#xem' : t.watchUrl}"${ytId(t.watchUrl) ? '' : safe(' target="_blank" rel="noopener"')}>${icon('play')}${t.live ? 'Xem trực tiếp' : t.endDate < store.today ? 'Xem lại' : 'Xem trực tiếp'}</a>` : ''}${t.photosUrl ? html`<a class="btn btn-gold" href="${t.photosUrl}" target="_blank" rel="noopener">${icon('photo')}Xem ảnh</a>` : ''}</p>`;
   return html`${hero(t, store, btns)}<div class="pt-wrap ev-grid">
-    ${id ? html`<div class="player"><iframe src="https://www.youtube-nocookie.com/embed/${id}" title="${t.name}" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>` : ''}
+    ${id ? html`<div class="player" id="xem"><iframe src="https://www.youtube-nocookie.com/embed/${id}" title="${t.name}" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>` : ''}
     <section class="panel"><header class="panel-head"><h2>Thông tin giải</h2></header><p class="ev-info">${t.info || ''}</p></section></div>`;
 }
 
-// ---- list + clubs ----
+// ---- list ----
 function card(t, store) {
   const k = tState(t, store);
   return html`<a class="tc tc-${t.sport}" href="/giai-dau/${t.id}">
@@ -92,17 +92,9 @@ function listPage(store, sport) {
     <div class="tc-grid">${list.map(t => card(t, store))}</div></div>`;
 }
 
-function clubsPage(store) {
-  const groups = store.tournaments().filter(t => t.D?.teams?.length && (t.format === 'sets' || t.D.teamListVisible !== false));
-  return html`<div class="pt-wrap"><header class="page-title"><h1>Câu lạc bộ</h1><p>Đội bóng và vận động viên tham dự các giải của 4S Media.</p></header>
-    <div class="club-groups">${groups.map(t => html`<section class="panel"><header class="panel-head"><h2>${t.short || t.name}</h2><a href="/giai-dau/${t.id}">Trang giải</a></header>
-      <ul class="club-list">${t.D.teams.map(team => html`<li><a href="${t.format === 'sets' ? `/giai-dau/${t.id}` : `/giai-dau/${t.id}/doi-bong/${team.id}`}">${teamCrest(team, t)}<span>${team.name}</span>${icon('arrow')}</a></li>`)}</ul></section>`)}</div></div>`;
-}
-
 const queryOf = (path, query) => query || Object.fromEntries(new URLSearchParams((path || '').split('?')[1] || ''));
 
 export function view({ store, path = '', params = [], query }) {
-  if (params[0] === 'cau-lac-bo') return { body: str(clubsPage(store)), title: 'Câu lạc bộ', active: '/giai-dau' };
   if (!params[1]) {
     const sport = queryOf(path, query).mon;
     const ok = store.sports.some(s => s.slug === sport) ? sport : null;
