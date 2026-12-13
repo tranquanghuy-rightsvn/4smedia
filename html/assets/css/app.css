@@ -9,7 +9,27 @@
 .x-dd-menu a { display: block; padding: 8px 16px; color: #b8c2c5; font-family: Barlow, sans-serif; font-size: 13px; font-weight: 500; text-transform: uppercase; white-space: nowrap; }
 .x-dd-menu a:hover, .x-dd-menu a[aria-current] { color: #2fb925; background: rgba(47,185,37,.08); }
 .x-dd:hover .x-dd-menu, .x-dd:focus-within .x-dd-menu, .x-dd.is-open .x-dd-menu { display: block; }
-.navbar-nav .x-sub .nav-link { padding-left: 34px; font-size: 13px; opacity: .9; }
+
+/* ---- mobile menu (hamburger panel) ----
+   The cloned style.css lost the gradient of .nav-mobile .nav-link but kept
+   -webkit-text-fill-color: transparent, so every label except the active one was invisible. */
+.nav-mobile .navbar-collapse { padding: 8px 12px 12px; max-height: calc(100vh - 70px); overflow-y: auto; border-top: 1px solid #2c3034; box-shadow: 0 14px 30px rgba(0,0,0,.5); }
+.nav-mobile .navbar-nav { display: flex; flex-direction: column; gap: 2px; margin: 0; padding: 0; }
+.nav-mobile .navbar-nav .nav-item { width: 100%; }
+.nav-mobile .nav-link, .nav-mobile .nav-item.active .nav-link {
+  -webkit-text-fill-color: currentColor; background: none; color: #d6dde0 !important;
+  width: 100%; min-height: 44px; padding: 10px 12px; gap: 12px; border-radius: 8px; font-size: 14px; letter-spacing: .02em; }
+.nav-mobile .nav-link img { width: 20px; height: 20px; flex: none; }
+.nav-mobile .nav-link:hover, .nav-mobile .nav-link:focus-visible { background: rgba(255,255,255,.05); color: #fff !important; }
+.nav-mobile .nav-item.active .nav-link { background: rgba(47,185,37,.12); color: #3ed46a !important; }
+.nav-mobile .nav-item.active .nav-link::before { display: none; }
+/* sub items of "Giải đấu": indented under a guide line */
+.nav-mobile .navbar-nav .x-sub { padding-left: 22px; position: relative; }
+.nav-mobile .navbar-nav .x-sub::before { content: ""; position: absolute; left: 22px; top: 6px; bottom: 6px; border-left: 1px solid #3a4046; }
+.nav-mobile .navbar-nav .x-sub .nav-link { min-height: 40px; padding-left: 16px; font-size: 13px; text-transform: none; font-weight: 500; color: #b8c2c5 !important; }
+.nav-mobile .navbar-nav .x-sub.active .nav-link { color: #3ed46a !important; }
+.nav-mobile .navbar-nav .x-sub .nav-link img { display: none; }
+.nav-mobile .navbar-nav .nav-item:not(.x-sub) + .nav-item:not(.x-sub) { border-top: 1px solid rgba(255,255,255,.04); }
 
 /* ---- generic tabs used by schedule / admin ---- */
 .x-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 14px; }
@@ -62,3 +82,20 @@
 .adm-busy { opacity: .6; pointer-events: none; }
 .adm-iframe { width: 100%; height: calc(100vh - 180px); min-height: 620px; border: 0; border-radius: 8px; background: #fff; }
 @media (max-width: 480px) { .adm-ev { grid-template-columns: 1fr 1fr 34px; grid-template-areas: "type side del" "name name name" "num min min"; } }
+
+/* ---- phones: keep the important columns and stack crowded headers ---- */
+@media (max-width: 575.98px) {
+  /* standings: hide W/D/L/GF/GA so Points (the column that matters) stays on screen */
+  .op-table .op-extra { display: none; }
+  .op-table-wrap { overflow-x: auto; }
+  .op-table th, .op-table td { padding-left: 4px !important; padding-right: 4px !important; }
+  .op-table-team { white-space: normal !important; line-height: 1.25; }
+  .op-table td:first-child, .op-table th:first-child { width: 30px; }
+  .list-page .tbl th:nth-child(n+4):nth-child(-n+8), .list-page .tbl td:nth-child(n+4):nth-child(-n+8) { display: none; }
+  .list-page .tbl .tn { white-space: normal; }
+  /* page title: heading above the lead text, not beside it */
+  .page-title { display: block !important; }
+  .page-title h1 { white-space: nowrap; margin-bottom: 6px; }
+  /* standings card: long tournament name, link under it */
+  .panel-head { flex-direction: column; align-items: flex-start !important; gap: 4px; }
+}
