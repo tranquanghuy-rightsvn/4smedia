@@ -116,3 +116,7 @@
   /* standings card: long tournament name, link under it */
   .panel-head { flex-direction: column; align-items: flex-start !important; gap: 4px; }
 }
+
+/* Inner pages: the shell's `.x-page { margin: 0 }` cancels the container's centring, so on screens
+   wider than the container (1691px) the content hugged the left edge and missed the header/banners. */
+.container.x-page { margin-inline: auto; }
