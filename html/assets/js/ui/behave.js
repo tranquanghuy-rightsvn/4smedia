@@ -35,7 +35,7 @@ export function initBehaviours(root = document) {
     const hl = e.target.closest('[data-hl]');
     if (hl) {
       const f = document.createElement('iframe');
-      f.src = `https://www.youtube-nocookie.com/embed/${hl.dataset.hl}?autoplay=1&rel=0`;
+      f.src = `https://www.youtube-nocookie.com/embed/${hl.dataset.hl}?autoplay=1&playsinline=1&rel=0`;
       f.title = hl.getAttribute('aria-label') || 'Video';
       f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
       f.className = 'hl-frame'; hl.replaceWith(f); return;

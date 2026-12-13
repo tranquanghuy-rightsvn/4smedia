@@ -9,7 +9,7 @@ export function ytId(u) {
 
 // The video starts by itself. Browsers only allow that muted, so the viewer turns the sound on in the player.
 // A replay skips the pre-match minutes; a live (or waiting) stream gets no start time, so YouTube opens it at the live edge.
-const REPLAY_START = 180;
+const REPLAY_START = 300;
 export const playerSrc = (id, state) => `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&playsinline=1&rel=0${state === 'finished' ? `&start=${REPLAY_START}` : ''}`;
 
 // Watch links that cannot be embedded (Facebook posts…) open on their own site.

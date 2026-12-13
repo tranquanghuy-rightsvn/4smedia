@@ -65,9 +65,9 @@ test('watch page embeds nocookie player', () => {
   assert.match(out, /title="/);
 });
 
-test('player autoplays; only a replay starts at minute 3', () => {
+test('player autoplays; only a replay starts at minute 5', () => {
   for (const st of ['live', 'upcoming', 'finished']) assert.match(playerSrc('abcDEF12345', st), /\?autoplay=1&mute=1/);
-  assert.match(playerSrc('abcDEF12345', 'finished'), /&start=180$/);
+  assert.match(playerSrc('abcDEF12345', 'finished'), /&start=300$/);
   assert.doesNotMatch(playerSrc('abcDEF12345', 'live'), /start=/);
   assert.doesNotMatch(playerSrc('abcDEF12345', 'upcoming'), /start=/);
 });
