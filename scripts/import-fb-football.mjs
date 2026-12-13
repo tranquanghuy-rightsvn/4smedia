@@ -12,6 +12,56 @@ const PAGE = '61560925283652';
 const fb = id => id.startsWith('r:') ? `https://www.facebook.com/reel/${id.slice(2)}` : `https://www.facebook.com/${PAGE}/posts/${id}`;
 const gp = id => `https://photos.app.goo.gl/${id}`;
 const yt = id => `https://www.youtube.com/watch?v=${id}`;
+// YouTube video linked from each Facebook post (read from the post's link preview, 13/12/2026).
+// Posts not listed here are photo posts, notices or Facebook-only lives: their link stays the Facebook post.
+const YT = {
+  pfbid02ngfinkYhVC7RqBoMbnriaXkgep2jvZv4K9UH8nxuWqtUb67yLNY4wuKL163gfV9Nl: 'iroiBLF8e9U',
+  pfbid02xShosBLbDzJksuVCYm1ru293okeDjXqRN5EBwUkqqaA1CfPBcDpvdS9UHt8txRZol: 'eYHEmYLUN-E',
+  pfbid0REmNgMNkwzHTMzZKeJtRPZs35UeH1u1frE6P36pGb7M8vKSYoBCDdZSNF6ki498zl: 'Kb4QEuLxuqc',
+  pfbid02jk5hQx1dXocywcuy3EWetpQMqpi5d48eaxkLEpyiZ3kvhnWXKae7mkxyASpkg355l: 'gc5Zcq4v9o8',
+  pfbid036qtb83a6quKaqm9CfJAYpAaQWf1WFdUCnm1E3wjDSwazXV2H53vrjBry16NYB3PYl: 'jl4bbx1wvgI',
+  pfbid0zTfktDvH6qaYSUiCPZ9mfzEBpWShQnTb7QGr8YhJYobeyrozGLaTy18K1Y67eXujl: 'KRec67TWx-k',
+  pfbid0AjxUU1fuRyC8cVam924QdJstDwR7M1cxgcsp5iQJ2ntnTqMjB9ZKSdKcgjJvCFxDl: 'kWtPkuKVaXc',
+  pfbid034ZXabeUMVsWnBbKNftBwoZzCbjF7GyEAbEM9r2p2cnNFBueeLcnaPzzEvCYrGpe3l: 'q4iZtI1ekMM',
+  pfbid02xLv59ChSBbt5sX7LCoqqKuvoL1ooyzZsRzNeNuC4qsd3MpEUpUeANaJHEXDFZwjRl: 'Q29_ILq_Pak',
+  pfbid0nD9YMfcZ8PK2S8vZ9eNVfiZNFPiagtM2p5G3S3fuwkfz4rGWPAwiSUxNebFjcqAKl: 'oercIztnhhI',
+  pfbid02XsBegX9HNxLR3WV1Vjab7DmAYoxrbpCBsKaN7sc8z7bo2bxZw18vCmrKL9TtxnEwl: 'A8ddP1zSV90',
+  pfbid029rJLvvnLt1BK1n4JscJquommf2j3SXAtbE6rredjPiXDULPCBmUu3d91HeaPsc1dl: 'Ch5xznSj88A',
+  pfbid0FduPCBd32vXVfCVaH4DK7e5JxmCESjgysaLKACtgmMH6vwQzums1cQTDJXkdKjftl: 'IBJu73omxD0',
+  pfbid0k3ZE8bfjW9aqtgjAbtE5FBmHVLYdG56PGGhXpHt1hJq88ofrvzJGYC3m2mLjYyvvl: 'Z7_3m27mQ8Y',
+  pfbid0yy4Cb8BKsQcTS7pSvkcewbJtE2FzP3nG2dnthSABjC22PAfuYPbW4zceogtDrNbrl: 'cEdB3gWJ7_k',
+  pfbid0tcToKyMPRet6csvcGNJQXhV9BuuNNy8BVa1zvYdSotu6fVwGpkm9Hs4Mv3SJmiCsl: 'yZPvu7sCei8',
+  pfbid02dy2SQQ8B8kKHLbDfw79NfpMMYM7LMAjKeDbAP8hMMaFmwivVW2qXBbmuY6nb9mo3l: 'dhewUR6mQ-Q',
+  pfbid02jdxyybkFYZBLgGt8dSJ4V38hoJdxbCQRVcHB1fcjNZzbRdPK7ZijFY81UGuNi9dzl: '_CdIEJ7n0XE',
+  pfbid0U8J3LUn8uZHxFpYya9AUsNyiRW5AG1csQ4xiwN4H4bjLQC8z6cknRahpi6tpuhdbl: 'hRxQ7-y1rfE',
+  pfbid0ya1iFbZypmNuLyVHdncQ425mLbz3XEuD8hukhRAQ9Z7dBLod3q2rftJNLnd95ALMl: 'p2aQEfZ1JdI',
+  pfbid02jRxFJYN9GGykdus4aBmD2ewePrV9Bzbz5SS8Z6vPXDnskCWnApqL9PAuKxsrAY1Kl: '2qmSopXB1N8',
+  pfbid02Rh5rTyNHFou6NAv3BnpA8hPhnyQxE6amff2p4BGPt6FSBkCHEQJQx7Ko7stNi35gl: '463e6W6Rk_s',
+  pfbid02njBPABGQzrtBu2qf4rGGUoKBRziVueePkUBJa2RmjxbQh6csPcyh2gZxGSGeYtvpl: 'oOvaDmhAvso',
+  pfbid02Qcj4KV44zkV9sNnvf5mvc4cCNJeUt2f7EhTjT3jKX2Kts2L2vVLVsb7x4QGFsdxHl: '_apk0dfXLWk',
+  pfbid0bdAkEGVbqRf6RKpx6d6YTJeDeqXHtEu2FRSJefMkhFoVv2rgh4urUtuVzTcR6TQUl: 'jJDdmZRdZ0M',
+  pfbid0RFXiMmfBSzRB8zjfkFgGrAprJBEaXwbjNHfBniqWDsGo7Qr42MWYB9KnN2XC9WoBl: 'Xx0cc7Zxeco',
+  pfbid0YxJsQtHBQg2asaUEJ5GGmxLLmz4cPKSbN3zYTsuWUUki7BySNVaorNGm6vEMb6uCl: '4wPbPyU2Nn4',
+  pfbid0VFpXaqyp6Dun56w5pjPqQ6XrGs14Q8Wy5YLqvkKYsaQnqRWnt1bjEVygVqotLT7Cl: '-Yrm8JA04_0',
+  pfbid0LuoQzczfZ9BiGnQitV4WFKcNYweBriyuV4evje5S1AgZ49pwWjrBh5nTqF61MvKvl: '7esNxvNIjYE',
+  pfbid02kau5XYNtWs5BAXc42phTSyumHwX92rsFvu4H8r2uP91Q1qmkKNNmVqMaE15GEB6Nl: 'bVJzEj6B574',
+  pfbid02pf7wy9WWRFx5hRrqK6knhMoBPJQiwib4KqZFS5HLRUjEFxJ5guWirZvF7HTm7BzQl: '79UI_bQy9Dc',
+  pfbid027bMgPAVfc83sqjRzLXWpmRQj6DPtm2YKMC5d8r4Ds2Kxrf2RpDWRWx1UvscQBxeol: 'XCaEDe3hcsE',
+  pfbid02iAZed7YVZRhJ3kkqC1aSKYYJHKg7xcoFuo7R9cM2kcvRoAYMNSa4sY6so9o657aZl: 'I__03sEIlv0',
+  pfbid0mwXn3vKtDJFiZ5Z1GnTZAGDDH5NQK8apHP1s738yqHi27evsptPrP6izF6jVBLdXl: '73rxEysCO3A',
+  pfbid0yZgi6zJf3BXKGqvGbURDEy4Zohu4Dr15oCzKBtdJti2xUhfD1nXghLUEka1KpY2ml: 'bK19F85PT3c',
+  pfbid024PGCeanbppXW3gaBAP54hsEVk6UWRUELKsVs53TUYLrk5gsbVFVyYDo7sTuaEygyl: 'cazs2Kr8yMs',
+  pfbid02GjMThUaq9ErYonef6g4ufJDPEaKmfskKbMQvcVoe92ChnwnQTfCJ7F4CKqyFXG6nl: 'DYFWJsB4YXc',
+  pfbid0m3L1dovWcYSKPiA1TAvLLd3YsSG13fCzA8H2QdiSrWobR2MNrx5NWeTJm27c9J9Kl: 'Lhp-nFoTjVc',
+  pfbid02ReFAWhk97m5nw4yoF8yoTG5xiR7spn5dVKKU1xnKgvqNCeMvDs2HhpwKoa4GtVYdl: 'x7F_FOik61A',
+  pfbid02eDYrt7s6mUAcab2y1ypri1upnh7PM73S6k83B4vprLtn87j5f3Zpy5o97GBc3YjWl: 'JDnwKPM8jxE',
+  pfbid02xTU87MyutGrc2XNV76TeZivh37UbfaV5kvsxmP58Dx6quSp3krRRpjUDynJz2HjPl: 'CzpcSWceUPU',
+  pfbid031mZyu6Caj9Cfq2d6x6cBQdi5wdjVuJ1Az7Vd9bPfkDnTWKJSa6B3WUXxdeohypYkl: 'IkKxMZja2XQ',
+  pfbid036BLeRjnky9etdDkY9q5SrsbdWhHaPXtqgLAKa6EwvYJJU2PXzSUzu1LuMBz76wFLl: 'tL1u3mryWsg',
+  pfbid0projxpXTLyYuv2yiPoxSf8Tiv2eCLsRZeWXjq1bDchEUiBVbQWxSc5dAVZyDQ3Hal: 'eruppvhYRuE',
+  pfbid02Mfp4EJtn6TPELXQUqhu4R6QbMQEKCjJEY5fF17nhadBMjKdshVxKiQ3joe4dyAEZl: '3amc3ZwKiZI',
+};
+const watch = (post, ytId) => (ytId || YT[post]) ? yt(ytId || YT[post]) : fb(post);
 const COLORS = ['#1f7a3a', '#b3261e', '#1d4ed8', '#c2410c', '#6d28d9', '#0f766e', '#a16207', '#be185d', '#334155', '#15803d', '#9f1239', '#0369a1', '#7c2d12', '#4d7c0f', '#86198f', '#155e75'];
 
 // [round, home, away, date, time, watch post, photos album?, youtube?]
@@ -165,7 +215,7 @@ for (const t of T) {
   t.matches.forEach(([round, h, a, date, time, post, photos, ytId], i) => {
     const m = {
       id: mid, homeTeamId: team(h).id, awayTeamId: team(a).id, homeLabel: null, awayLabel: null, matchDate: date, matchTime: time, pitch: t.venue,
-      round, customStage: null, placementKey: null, sortOrder: i, broadcastType: 'livestream', youtubeUrl: ytId ? yt(ytId) : fb(post),
+      round, customStage: null, placementKey: null, sortOrder: i, broadcastType: 'livestream', youtubeUrl: watch(post, ytId),
       homeScore: 0, awayScore: 0, homePenalty: null, awayPenalty: null, status: 'Đã kết thúc', sport: 'bong-da', tournamentId: id, friendly: false,
       live: false, sets: null, photosUrl: photos ? gp(photos) : null, ht: null, cards: null,
     };
@@ -177,7 +227,7 @@ for (const [h, a, date, time, pitch, post, photos] of FRIENDLIES) {
   const m = {
     id: fid, sport: 'bong-da', tournamentId: null, friendly: true, matchTime: time, pitch, round: 'Giao hữu', homeTeamId: null, awayTeamId: null,
     homeLabel: h, awayLabel: a, homeScore: 0, awayScore: 0, sets: null, status: 'Đã kết thúc', live: false, ht: null, cards: null,
-    youtubeUrl: fb(post), photosUrl: photos ? gp(photos) : null, matchDate: date,
+    youtubeUrl: watch(post), photosUrl: photos ? gp(photos) : null, matchDate: date,
   };
   sql.push(`INSERT INTO matches (id, tournament_id, sport, match_date, data, updated_at) VALUES (${fid}, NULL, 'bong-da', ${q(date)}, ${q(JSON.stringify(m))}, ${q(now)});`);
   fid++;
