@@ -10,26 +10,43 @@
 .x-dd-menu a:hover, .x-dd-menu a[aria-current] { color: #2fb925; background: rgba(47,185,37,.08); }
 .x-dd:hover .x-dd-menu, .x-dd:focus-within .x-dd-menu, .x-dd.is-open .x-dd-menu { display: block; }
 
-/* ---- mobile menu (hamburger panel) ----
-   The cloned style.css lost the gradient of .nav-mobile .nav-link but kept
-   -webkit-text-fill-color: transparent, so every label except the active one was invisible. */
-.nav-mobile .navbar-collapse { padding: 8px 12px 12px; max-height: calc(100vh - 70px); overflow-y: auto; border-top: 1px solid #2c3034; box-shadow: 0 14px 30px rgba(0,0,0,.5); }
-.nav-mobile .navbar-nav { display: flex; flex-direction: column; gap: 2px; margin: 0; padding: 0; }
-.nav-mobile .navbar-nav .nav-item { width: 100%; }
-.nav-mobile .nav-link, .nav-mobile .nav-item.active .nav-link {
+/* ---- mobile menu: off-canvas drawer sliding in from the left ----
+   The burger opens #navbarNavMobile.x-drawer; "Đặt livestream" lives at the top of the drawer
+   (it used to sit in the header bar and covered the logo on narrow phones).
+   The cloned style.css also left -webkit-text-fill-color: transparent on the links without the
+   gradient, which hid every label except the active one: reset it here. */
+.nav-mobile .navbar-collapse.x-drawer {
+  display: flex !important; flex-direction: column; align-items: stretch !important; justify-content: flex-start !important; position: fixed !important; top: 0; bottom: 0; left: 0; right: auto;
+  width: min(86vw, 330px); height: 100vh; height: 100dvh; padding: 0 0 16px; margin: 0; z-index: 10001;
+  background: #15171b; border-right: 1px solid #2c3034; box-shadow: 12px 0 40px rgba(0,0,0,.55);
+  overflow-y: auto; overscroll-behavior: contain; transform: translateX(-105%); visibility: hidden;
+  transition: transform .28s ease, visibility 0s linear .28s; }
+.nav-mobile .navbar-collapse.x-drawer.show { transform: none; visibility: visible; transition: transform .28s ease; }
+.x-drawer-bg { position: fixed; inset: 0; z-index: 10000; background: rgba(0,0,0,.6); opacity: 0; pointer-events: none; transition: opacity .28s ease; }
+.x-menu-open .x-drawer-bg { opacity: 1; pointer-events: auto; }
+.x-menu-open, .x-menu-open body { overflow: hidden; }
+.x-drawer-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 14px 12px 16px; border-bottom: 1px solid #2c3034; position: sticky; top: 0; background: #15171b; z-index: 1; }
+.x-drawer-head .logo { max-width: 150px; height: auto; display: block; }
+.x-drawer-x { width: 40px; height: 40px; flex: none; border: 1px solid #2c3034; border-radius: 8px; background: #1d1f22; color: #d6dde0; font-size: 16px; line-height: 1; cursor: pointer; }
+.x-drawer-x:hover { color: #fff; border-color: #3a4046; }
+.nav-mobile .x-drawer .x-drawer-cta { position: relative !important; inset: auto !important; display: block; margin: 14px 16px 10px; padding: 11px 12px; text-align: center; font-size: 16px; letter-spacing: .03em; border-radius: 8px; }
+.nav-mobile .x-drawer .navbar-nav { display: flex; flex-direction: column; gap: 2px; margin: 0; padding: 4px 10px; }
+.nav-mobile .x-drawer .nav-item { width: 100%; }
+.nav-mobile .x-drawer .nav-link, .nav-mobile .x-drawer .nav-item.active .nav-link {
   -webkit-text-fill-color: currentColor; background: none; color: #d6dde0 !important;
-  width: 100%; min-height: 44px; padding: 10px 12px; gap: 12px; border-radius: 8px; font-size: 14px; letter-spacing: .02em; }
-.nav-mobile .nav-link img { width: 20px; height: 20px; flex: none; }
-.nav-mobile .nav-link:hover, .nav-mobile .nav-link:focus-visible { background: rgba(255,255,255,.05); color: #fff !important; }
-.nav-mobile .nav-item.active .nav-link { background: rgba(47,185,37,.12); color: #3ed46a !important; }
-.nav-mobile .nav-item.active .nav-link::before { display: none; }
+  width: 100%; min-height: 46px; padding: 10px 12px; gap: 12px; border-radius: 8px; font-size: 14px; letter-spacing: .02em; }
+.nav-mobile .x-drawer .nav-link img { width: 20px; height: 20px; flex: none; }
+.nav-mobile .x-drawer .nav-link:hover, .nav-mobile .x-drawer .nav-link:focus-visible { background: rgba(255,255,255,.05); color: #fff !important; }
+.nav-mobile .x-drawer .nav-item.active .nav-link { background: rgba(47,185,37,.12); color: #3ed46a !important; }
+.nav-mobile .x-drawer .nav-item.active .nav-link::before { display: none; }
 /* sub items of "Giải đấu": indented under a guide line */
-.nav-mobile .navbar-nav .x-sub { padding-left: 22px; position: relative; }
-.nav-mobile .navbar-nav .x-sub::before { content: ""; position: absolute; left: 22px; top: 6px; bottom: 6px; border-left: 1px solid #3a4046; }
-.nav-mobile .navbar-nav .x-sub .nav-link { min-height: 40px; padding-left: 16px; font-size: 13px; text-transform: none; font-weight: 500; color: #b8c2c5 !important; }
-.nav-mobile .navbar-nav .x-sub.active .nav-link { color: #3ed46a !important; }
-.nav-mobile .navbar-nav .x-sub .nav-link img { display: none; }
-.nav-mobile .navbar-nav .nav-item:not(.x-sub) + .nav-item:not(.x-sub) { border-top: 1px solid rgba(255,255,255,.04); }
+.nav-mobile .x-drawer .x-sub { padding-left: 22px; position: relative; }
+.nav-mobile .x-drawer .x-sub::before { content: ""; position: absolute; left: 22px; top: 6px; bottom: 6px; border-left: 1px solid #3a4046; }
+.nav-mobile .x-drawer .x-sub .nav-link { min-height: 40px; padding-left: 16px; font-size: 13px; text-transform: none; font-weight: 500; color: #b8c2c5 !important; }
+.nav-mobile .x-drawer .x-sub.active .nav-link { color: #3ed46a !important; }
+.nav-mobile .x-drawer .x-sub .nav-link img { display: none; }
+.nav-mobile .x-drawer .nav-item:not(.x-sub) + .nav-item:not(.x-sub) { border-top: 1px solid rgba(255,255,255,.04); }
+@media (prefers-reduced-motion: reduce) { .nav-mobile .navbar-collapse.x-drawer, .x-drawer-bg { transition: none; } }
 
 /* ---- generic tabs used by schedule / admin ---- */
 .x-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 14px; }
