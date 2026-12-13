@@ -142,9 +142,9 @@ const T = [
     photosUrl: gp('VfF61U54j8CNcgdW9'),
     matches: [
       ['Giai đoạn 1 · Lượt 1', 'HOÀNG DUY PHÁT', 'GIA ĐÌNH PHÁT', '2026-11-17', '18:30', 'pfbid02iAZed7YVZRhJ3kkqC1aSKYYJHKg7xcoFuo7R9cM2kcvRoAYMNSa4sY6so9o657aZl', '6AdBDYzapUK4sHcQ8'],
-      ['Giai đoạn 1 · Lượt 1', 'CFO ĐÀ NẴNG', 'CEO HÒA KHÁNH', '2026-11-17', '19:30', 'pfbid0mwXn3vKtDJFiZ5Z1GnTZAGDDH5NQK8apHP1s738yqHi27evsptPrP6izF6jVBLdXl', 'E6Uky8FLVDayz2BU9'],
+      ['Giai đoạn 1 · Lượt 1', 'CEO ĐÀ NẴNG', 'CEO HÒA KHÁNH', '2026-11-17', '19:30', 'pfbid0mwXn3vKtDJFiZ5Z1GnTZAGDDH5NQK8apHP1s738yqHi27evsptPrP6izF6jVBLdXl', 'E6Uky8FLVDayz2BU9'],
       ['Giai đoạn 2 · Chung kết Serie A', 'HOÀNG DUY PHÁT', 'CEO HÒA KHÁNH', '2026-11-19', '16:30', 'pfbid0yZgi6zJf3BXKGqvGbURDEy4Zohu4Dr15oCzKBtdJti2xUhfD1nXghLUEka1KpY2ml'],
-      ['Giai đoạn 2 · Chung kết Serie B', 'GIA ĐÌNH PHÁT', 'CFO ĐÀ NẴNG', '2026-11-19', '16:30', 'pfbid02CqQ2gA38M2NHdGQs8ezHfZg8YdpBb8iLzxTb5hTiM2nVMQDGtWKfvtXpfJwA5zkMl', 'vR4oosUXaoc7TFxC7'],
+      ['Giai đoạn 2 · Chung kết Serie B', 'GIA ĐÌNH PHÁT', 'CEO ĐÀ NẴNG', '2026-11-19', '16:30', 'pfbid02CqQ2gA38M2NHdGQs8ezHfZg8YdpBb8iLzxTb5hTiM2nVMQDGtWKfvtXpfJwA5zkMl', 'vR4oosUXaoc7TFxC7'],
     ],
   },
   {
