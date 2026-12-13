@@ -7,6 +7,11 @@ export function ytId(u) {
   return m ? m[1] : null;
 }
 
+// The video starts by itself. Browsers only allow that muted, so the viewer turns the sound on in the player.
+// A replay skips the pre-match minutes; a live (or waiting) stream gets no start time, so YouTube opens it at the live edge.
+const REPLAY_START = 180;
+export const playerSrc = (id, state) => `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&playsinline=1&rel=0${state === 'finished' ? `&start=${REPLAY_START}` : ''}`;
+
 // Watch links that cannot be embedded (Facebook posts…) open on their own site.
 const linkHost = u => /facebook\.com|fb\.watch/.test(u) ? 'Facebook' : /tiktok\.com/.test(u) ? 'TikTok' : 'trang phát sóng';
 
@@ -24,7 +29,7 @@ export function view({ store, params }) {
   const body = html`<div class="pt-wrap live-grid">
   <div class="live-main">
     <div class="player">${id
-      ? html`<iframe src="https://www.youtube-nocookie.com/embed/${id}" title="${st === 'finished' ? 'Xem lại' : 'Trực tiếp'}: ${title}" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`
+      ? html`<iframe src="${playerSrc(id, st)}" title="${st === 'finished' ? 'Xem lại' : 'Trực tiếp'}: ${title}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`
       : m.youtubeUrl ? html`<div class="player-empty">${icon('play')}<p>${st === 'finished' ? 'Xem lại trận đấu' : 'Trận đấu phát trực tiếp'} trên ${linkHost(m.youtubeUrl)}</p><a class="btn btn-gold" href="${m.youtubeUrl}" target="_blank" rel="noopener">${st === 'finished' ? 'Xem lại' : 'Xem live'} trên ${linkHost(m.youtubeUrl)}</a></div>`
       : html`<div class="player-empty">${icon('play')}<p>Trận đấu chưa có link phát sóng</p></div>`}</div>
     <section class="board mc-${st}" aria-label="Tỉ số">
@@ -41,4 +46,15 @@ export function view({ store, params }) {
   <aside class="pt-col">${others.length ? html`<section class="panel"><header class="panel-head"><h2>Trận khác</h2><a href="/lich-thi-dau">Lịch</a></header><div class="side-cards">${others.map(o => miniCard(o, store))}</div></section>` : ''}</aside>
 </div>`;
   return { body: str(body), title: `${st === 'finished' ? 'Xem lại' : 'Trực tiếp'} ${title}`, active: '/truc-tiep', sport: m.sport };
+}
+
+// Clock re-render: refresh the score and the side list but leave a running player alone,
+// otherwise the video would reload and lose the viewer's position and sound.
+export function update(root, body) {
+  if (!root?.querySelector('.player iframe')) return false;
+  const next = document.createElement('template');
+  next.innerHTML = body;
+  if (!next.content.querySelector('.player iframe')) return false;
+  for (const sel of ['.board', '.live-grid > .pt-col']) root.querySelector(sel).replaceWith(next.content.querySelector(sel));
+  return true;
 }

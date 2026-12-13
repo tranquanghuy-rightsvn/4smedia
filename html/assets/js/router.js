@@ -26,6 +26,8 @@ render();
 setInterval(() => {
   if (!store.tick?.() || location.pathname.startsWith('/quan-tri')) return;
   if (document.activeElement?.closest?.('form, input, textarea, select')) return;
+  const { view, mod } = resolve(store, location.pathname + location.search, location.hash);
+  if (mod?.update?.(document.getElementById('view'), view.body)) { document.title = fullTitle(view.title); return; }
   render();
 }, 60000);
 initBehaviours(document);

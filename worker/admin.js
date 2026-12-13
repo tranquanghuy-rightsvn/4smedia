@@ -333,7 +333,7 @@ export async function placeOrder(req, env) {
   if (!address) throw bad('Vui lòng nhập địa chỉ nhận hàng.');
   if (!Array.isArray(b.lines) || !b.lines.length || b.lines.length > 30) throw bad('Giỏ hàng trống');
   const recent = await env.DB.prepare('SELECT COUNT(*) AS n FROM orders WHERE phone = ? AND created_at > ?').bind(phone, new Date(Date.now() - 600000).toISOString()).first();
-  if (recent?.n >= 5) throw new HttpError(429, 'Bạn đặt quá nhiều đơn, vui lòng gọi 0905 056 188.');
+  if (recent?.n >= 5) throw new HttpError(429, 'Bạn đặt quá nhiều đơn, vui lòng gọi 0935.111.552.');
   const rows = await env.DB.prepare("SELECT key, data FROM items WHERE kind = 'product'").all();
   const byId = new Map(rows.results.map(r => [Number(r.key), JSON.parse(r.data)]));
   const lines = b.lines.map(l => {

@@ -51,7 +51,7 @@ test('upcoming shows VS', () => {
   assert.match(matchCard(up, store), />\s*VS\s*</);
 });
 
-import { ytId, view as liveView } from '../../assets/js/pages/live.js';
+import { ytId, playerSrc, view as liveView } from '../../assets/js/pages/live.js';
 
 test('ytId parses the four URL forms', () => {
   for (const u of ['https://www.youtube.com/watch?v=abcDEF12345&t=3', 'https://youtu.be/abcDEF12345', 'https://www.youtube.com/live/abcDEF12345?si=x', 'https://www.youtube.com/embed/abcDEF12345'])
@@ -61,8 +61,15 @@ test('ytId parses the four URL forms', () => {
 
 test('watch page embeds nocookie player', () => {
   const out = liveView({ store, params: ['truc-tiep', '190'] }).body;
-  assert.match(out, /<iframe[^>]+src="https:\/\/www\.youtube-nocookie\.com\/embed\/[\w-]{11}"[^>]*allowfullscreen/);
+  assert.match(out, /<iframe[^>]+src="https:\/\/www\.youtube-nocookie\.com\/embed\/[\w-]{11}\?[^"]*"[^>]*allowfullscreen/);
   assert.match(out, /title="/);
+});
+
+test('player autoplays; only a replay starts at minute 3', () => {
+  for (const st of ['live', 'upcoming', 'finished']) assert.match(playerSrc('abcDEF12345', st), /\?autoplay=1&mute=1/);
+  assert.match(playerSrc('abcDEF12345', 'finished'), /&start=180$/);
+  assert.doesNotMatch(playerSrc('abcDEF12345', 'live'), /start=/);
+  assert.doesNotMatch(playerSrc('abcDEF12345', 'upcoming'), /start=/);
 });
 
 test('watch page without video shows fallback', () => {

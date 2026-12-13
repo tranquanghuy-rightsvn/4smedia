@@ -5,7 +5,7 @@ import { I } from './icons.js';
 
 export const BRAND = { name: '4S Media', logo: '/assets/brand/logo.png', mark: '/assets/brand/4s-mark.png', tag: 'Trọn vẹn từng khoảnh khắc' };
 export const IMG = '/assets/static/images';
-export const ZALO = 'https://zalo.me/0905056188';
+export const ZALO = 'https://zalo.me/0935111552';
 
 // Our four sports, keyed the xoilac way (tab ids / pane ids) with the store slug alongside.
 export const SPORTS = [
@@ -75,7 +75,7 @@ export function footer(store) {
 <li class="nav-item menu-item"><a class="nav-link" href="/shop">Shop Thể Thao</a></li>
 <li class="nav-item menu-item"><a class="nav-link" href="/truyen-thong">Liên Hệ Truyền Thông</a></li>
 <li class="nav-item menu-item"><a class="nav-link" href="/tuyen-dung">Tuyển Dụng</a></li>
-</ul> <p class="text-gray mb-0">Địa chỉ: Đà Nẵng, Việt Nam</p> <p>Hotline/Zalo đặt livestream: 0905 056 188</p> <p>Email: lienhe@4smedia.vn</p> <p>Thời gian hoạt động: 24h từ Thứ 2 - Chủ Nhật (Bao gồm cả ngày nghỉ lễ)</p> <div class="sosial_footer mb-2"> ${SOCIAL.map(s => `<a href="#" rel="nofollow"> <img src="${IMG}/social/icon-${s}.svg" class="lazy" width="25px" height="25px" alt="${s}"> </a>`).join(' ')} </div> </div> <div class="footer-coop text-center mt-1 mb-1"></div> </div> <div class="container"><p class="mt-3 text-light ps-3 d-block text-center">Lưu ý: 4S Media chỉ cung cấp thông tin và hình ảnh thể thao, không liên quan đến cá cược dưới mọi hình thức. Nội dung livestream thuộc về ban tổ chức các giải đấu. Mọi yêu cầu gỡ bỏ hoặc chỉnh sửa nội dung, vui lòng liên hệ 4S Media qua email hoặc Zalo.</p></div> <div class="footer-copyright text-center py-3">Copyright © ${store.today.slice(0, 4)} 4S Media. All rights reserved </div> </footer>`;
+</ul> <p class="text-gray mb-0">Địa chỉ: Đà Nẵng, Việt Nam</p> <p>Hotline/Zalo đặt livestream: 0935.111.552</p> <p>Email: lienhe@4smedia.vn</p> <p>Thời gian hoạt động: 24h từ Thứ 2 - Chủ Nhật (Bao gồm cả ngày nghỉ lễ)</p> <div class="sosial_footer mb-2"> ${SOCIAL.map(s => `<a href="#" rel="nofollow"> <img src="${IMG}/social/icon-${s}.svg" class="lazy" width="25px" height="25px" alt="${s}"> </a>`).join(' ')} </div> </div> <div class="footer-coop text-center mt-1 mb-1"></div> </div> <div class="container"><p class="mt-3 text-light ps-3 d-block text-center">Lưu ý: 4S Media chỉ cung cấp thông tin và hình ảnh thể thao, không liên quan đến cá cược dưới mọi hình thức. Nội dung livestream thuộc về ban tổ chức các giải đấu. Mọi yêu cầu gỡ bỏ hoặc chỉnh sửa nội dung, vui lòng liên hệ 4S Media qua email hoặc Zalo.</p></div> <div class="footer-copyright text-center py-3">Copyright © ${store.today.slice(0, 4)} 4S Media. All rights reserved </div> </footer>`;
 }
 
 export function bottom(store) {

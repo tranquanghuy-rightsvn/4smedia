@@ -157,8 +157,8 @@ function media() {
         <img class="hx-media-logo" src="/assets/brand/logo.png" alt="4S Media" width="480" height="100">
         <h1 id="hx-media-title">Trọn vẹn từng khoảnh khắc trên sân của bạn</h1>
         <p>4S Media lo phần hình ảnh và dữ liệu để ban tổ chức tập trung vào trận đấu.</p>
-        <p>Liên hệ truyền thông, đặt livestream, chụp ảnh và dựng highlight: <b>0905 056 188</b> (gọi điện hoặc Zalo).</p>
-        <p class="x-contact"><a class="call" href="tel:0905056188">Gọi 0905 056 188</a><a class="zalo" href="https://zalo.me/0905056188" target="_blank" rel="noopener noreferrer">Chat Zalo 0905 056 188</a></p>
+        <p>Liên hệ truyền thông, đặt livestream, chụp ảnh và dựng highlight: <b>0935.111.552</b> (gọi điện hoặc Zalo).</p>
+        <p class="x-contact"><a class="call" href="tel:0935111552">Gọi 0935.111.552</a><a class="zalo" href="https://zalo.me/0935111552" target="_blank" rel="noopener noreferrer">Chat Zalo 0935.111.552</a></p>
       </div>
       <ol class="hx-services" aria-label="Dịch vụ">${SERVICES.map(([b, s]) => html`<li><b>${b}</b><small>${s}</small></li>`)}</ol>
     </div></section>`;

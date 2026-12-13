@@ -229,7 +229,7 @@ function schedulePanel(M) {
       H('div', { className: 'away' }, raw(teamBadge(M, m.awayTeamId)), raw(teamName(M, m.awayTeamId, m.awayLabel))),
       m.youtubeUrl || (done(m) && m.photosUrl) ? H('span', { className: 'op-links' }, m.youtubeUrl && H('a', { className: 'op-live', href: '/truc-tiep/' + m.id }, icon('Truyền thông'), done(m) ? 'Xem lại' : 'Xem live'), done(m) && m.photosUrl && H('a', { className: 'op-photos', href: m.photosUrl, target: '_blank', rel: 'noopener' }, 'Ảnh trận'))
         : m.broadcastType === 'livestream' ? H('span', { className: 'op-live' }, 'Livestream')
-          : done(m) ? null : H('a', { className: 'op-book', href: 'https://zalo.me/0905056188', target: '_blank', rel: 'noopener noreferrer', title: 'Liên hệ Zalo 0905 056 188 để đặt livestream', 'aria-label': `Đặt livestream trận ${M.tname(m.homeTeamId, m.homeLabel)} gặp ${M.tname(m.awayTeamId, m.awayLabel)} qua Zalo 0905 056 188` }, 'Đặt Livestream')),
+          : done(m) ? null : H('a', { className: 'op-book', href: 'https://zalo.me/0935111552', target: '_blank', rel: 'noopener noreferrer', title: 'Liên hệ Zalo 0935.111.552 để đặt livestream', 'aria-label': `Đặt livestream trận ${M.tname(m.homeTeamId, m.homeLabel)} gặp ${M.tname(m.awayTeamId, m.awayLabel)} qua Zalo 0935.111.552` }, 'Đặt Livestream')),
     H('span', { className: 'op-pitch' }, m.pitch),
     H('div', { className: 'op-result' }, H('span', { className: `op-status ${done(m) ? 'done' : /Đang|Trực tiếp/i.test(m.status) ? 'live' : ''}` }, m.status),
       H('a', { href: url(M.V.id, null, 'tran-dau', m.id) }, H('small', null, 'Xem chi tiết'))));

@@ -16,7 +16,7 @@ Script ID: 17IKY7VldeysQtqLopX_ptwOfUDplc2-d5ZpMVk6f2Yn9OzNvNAuvm3GO
 Trang chủ · Giải đấu ▾ · Tin tức · Tuyển dụng · Shop thể thao · Liên hệ truyền thông
 
 - **Giải đấu ▾** là menu thả xuống gồm: Lịch thi đấu · Highlight · Bảng xếp hạng.
-- **Liên hệ truyền thông** mở trang `/truyen-thong` như hiện tại, có SĐT và Zalo **0905 056 188**. Không dùng menu thả xuống.
+- **Liên hệ truyền thông** mở trang `/truyen-thong` như hiện tại, có SĐT và Zalo **0935.111.552**. Không dùng menu thả xuống.
 - Vẫn giữ dãy tab môn (Bóng đá, Pickleball, Tennis, Bóng chuyền) như cũ.
 - Menu trên điện thoại và thanh dưới cùng sắp xếp theo cùng cấu trúc.
 

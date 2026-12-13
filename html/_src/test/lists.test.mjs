@@ -61,8 +61,8 @@ test('results tab shows recent days with a see-all link; all=1 shows everything'
 
 test('/truyen-thong shows phone and Zalo', () => {
   const body = page('/truyen-thong').body;
-  assert.match(body, /href="tel:0905056188"/);
-  assert.match(body, /zalo\.me\/0905056188/);
+  assert.match(body, /href="tel:0935111552"/);
+  assert.match(body, /zalo\.me\/0935111552/);
 });
 
 import { resolve, movedTo } from '../../assets/js/routes.js';

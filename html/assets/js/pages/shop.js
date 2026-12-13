@@ -78,7 +78,7 @@ function checkout(store) {
         <label><span>Ghi chú</span><textarea name="note" rows="3" placeholder="Giờ nhận hàng, size áo..."></textarea></label></fieldset>
       <fieldset class="pay"><legend>Phương thức thanh toán</legend>
         <label class="radio"><input type="radio" name="pay" value="cod" checked><span><b>Thanh toán khi nhận hàng (COD)</b><small>Trả tiền mặt cho shipper</small></span></label>
-        <p class="hint">4S Media gọi xác nhận đơn trước khi giao. Cần hỗ trợ: 0905 056 188 (gọi hoặc Zalo).</p></fieldset>
+        <p class="hint">4S Media gọi xác nhận đơn trước khi giao. Cần hỗ trợ: 0935.111.552 (gọi hoặc Zalo).</p></fieldset>
       <input class="hp-field" name="_hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
       <p class="co-err" data-co-err role="alert" hidden></p>
       <button class="btn btn-live btn-block" type="submit">Đặt hàng · ${money(t.total)}</button></form>

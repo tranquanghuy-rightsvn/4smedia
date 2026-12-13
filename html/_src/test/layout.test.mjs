@@ -40,5 +40,5 @@ test('top banners advertise sports gear and link into the shop', () => {
 test('every image has alt, body is inside main#view', () => {
   for (const tag of out.match(/<img[^>]*>/g) || []) assert.match(tag, /\balt="/);
   assert.match(out, /<main id="view"[^>]*><p>body<\/p><\/main>/);
-  assert.match(out, /0905 056 188/);
+  assert.match(out, /0935\.111\.552/);
 });

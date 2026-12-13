@@ -71,7 +71,7 @@ IV. Đối với xoá tin:
    - Có popup xác nhận Huỷ/Xoá trước khi xoá.
 
 V. Form công khai Liên hệ: Không áp dụng. Trang /truyen-thong chỉ có số điện thoại/Zalo
-   0905 056 188.
+   0935.111.552.
 
 VI. Form công khai Đơn hàng: Không áp dụng ở GAS. Đơn shop (COD) do Worker nhận
    (POST /api/orders, lưu D1, honeypot _hp, tối đa 5 đơn/10 phút/số điện thoại).
