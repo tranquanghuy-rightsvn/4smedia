@@ -7,6 +7,9 @@ export function ytId(u) {
   return m ? m[1] : null;
 }
 
+// Watch links that cannot be embedded (Facebook posts…) open on their own site.
+const linkHost = u => /facebook\.com|fb\.watch/.test(u) ? 'Facebook' : /tiktok\.com/.test(u) ? 'TikTok' : 'trang phát sóng';
+
 export const notFound = (msg = 'Không tìm thấy trận đấu') => str(html`<div class="pt-wrap nf"><h1>${msg}</h1><p>Trận này không còn hoặc chỉ có trên thiết bị đã tạo nó.</p><a class="btn btn-gold" href="/">Về trang chủ</a></div>`);
 
 export function view({ store, params }) {
@@ -22,6 +25,7 @@ export function view({ store, params }) {
   <div class="live-main">
     <div class="player">${id
       ? html`<iframe src="https://www.youtube-nocookie.com/embed/${id}" title="${st === 'finished' ? 'Xem lại' : 'Trực tiếp'}: ${title}" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`
+      : m.youtubeUrl ? html`<div class="player-empty">${icon('play')}<p>${st === 'finished' ? 'Xem lại trận đấu' : 'Trận đấu phát trực tiếp'} trên ${linkHost(m.youtubeUrl)}</p><a class="btn btn-gold" href="${m.youtubeUrl}" target="_blank" rel="noopener">${st === 'finished' ? 'Xem lại' : 'Xem live'} trên ${linkHost(m.youtubeUrl)}</a></div>`
       : html`<div class="player-empty">${icon('play')}<p>Trận đấu chưa có link phát sóng</p></div>`}</div>
     <section class="board mc-${st}" aria-label="Tỉ số">
       <p class="board-ctx">${contextLabel(m, store)}${m.round && !m.friendly ? ` · ${m.round}` : ''}</p>

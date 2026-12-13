@@ -16,8 +16,10 @@ const DATA = join(ROOT, '..', 'data');
 const readJSON = (p, fallback) => { try { return JSON.parse(readFileSync(p, 'utf8')); } catch { return fallback; } };
 
 let db = readJSON(join(ROOT, 'assets/data/db.json'));
-if (process.env.DB_URL) {
-  try { const r = await fetch(process.env.DB_URL); if (!r.ok) throw new Error(r.status); db = await r.json(); console.log('data from', process.env.DB_URL); }
+// Cloudflare Workers Builds sets WORKERS_CI: pre-render from the live D1 data, not the demo file.
+const DB_URL = process.env.DB_URL || (process.env.WORKERS_CI ? 'https://4smedia.web100-vn.workers.dev/api/db' : '');
+if (DB_URL) {
+  try { const r = await fetch(DB_URL); if (!r.ok) throw new Error(r.status); db = await r.json(); console.log('data from', DB_URL); }
   catch (e) { console.warn(`DB_URL không đọc được (${e.message}), dùng assets/data/db.json`); }
 }
 // News from the GAS CMS: data/news.json (list, newest first) + data/news/<slug>.json (full article).

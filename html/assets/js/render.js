@@ -489,7 +489,7 @@ export function matchModal(M, m) {
       m.homePenalty != null && H('p', { className: 'public-result-penalty' }, 'Luân lưu: ', m.homePenalty, ' – ', m.awayPenalty),
       H('div', { className: 'public-result-events' }, H('section', null, H('h3', null, M.tname(m.homeTeamId, m.homeLabel)), H('ul', null, side(m.homeTeamId))),
         H('section', null, H('h3', null, M.tname(m.awayTeamId, m.awayLabel)), H('ul', null, side(m.awayTeamId)))),
-      H('footer', null, m.matchDate.split('-').reverse().join('/'), ' · ', m.matchTime, ' · ', m.pitch, ' · ', m.status, m.youtubeUrl && [' · ', H('a', { href: '/truc-tiep/' + m.id }, 'Xem trên YouTube')]))));
+      H('footer', null, m.matchDate.split('-').reverse().join('/'), ' · ', m.matchTime, ' · ', m.pitch, ' · ', m.status, m.youtubeUrl && [' · ', H('a', { href: '/truc-tiep/' + m.id }, 'Xem video')]))));
 }
 export function scorerModal(M, key) {
   const s = M.scorers.find(x => scorerKey(x) === key); if (!s) return '';
