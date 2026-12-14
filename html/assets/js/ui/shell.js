@@ -29,8 +29,5 @@ export function initShell() {
       e.preventDefault(); const l = document.querySelector('.toc_list'), hide = l.style.display !== 'none';
       l.style.display = hide ? 'none' : ''; toc.textContent = hide ? 'show' : 'hide'; return;
     }
-    if (e.target.closest('.cbb')) { document.querySelector('.banner_ads-bdn-cofr').style.display = 'block'; return; }
-    if (e.target.closest('[data-ad-yes]')) { document.getElementById('wap_bottombanner_content')?.remove(); return; }
-    if (e.target.closest('[data-ad-no]')) document.querySelector('.banner_ads-bdn-cofr').style.display = 'none';
   });
 }
